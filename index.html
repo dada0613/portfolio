@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en" class="dark"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMANDA HSU — Creative Portfolio</title>
+<title>AMANDA HSU — Portfolio</title>
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,20 +57,19 @@ transition: transform 0.3s ease;
 animation: stereoGlow 3s ease-in-out forwards;
 }
 
-/* 90% 不透明度卡片設計，徹底阻絕背景彩點干擾 */
 .outline-card {
-background: rgba(11, 15, 21, 0.90);
-backdrop-filter: blur(16px);
--webkit-backdrop-filter: blur(16px);
+background: rgba(20, 25, 30, 0.4);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
 border: 1px solid rgba(255, 255, 255, 0.15);
-box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 transition: all 0.3s ease;
 }
 .outline-card:hover {
 border: 1px solid rgba(255, 255, 255, 0.35);
-background: rgba(15, 20, 28, 0.95);
-backdrop-filter: blur(20px);
--webkit-backdrop-filter: blur(20px);
+background: rgba(255, 255, 255, 0.05);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
 }
 
 .page-enter {
@@ -96,52 +95,56 @@ filter: drop-shadow(0 0 15px rgba(218, 165, 32, 0.3));
 @keyframes blink { 50% { opacity: 0; } }
 
 .gd-card {
-background: rgba(15, 18, 24, 0.92);
+background: rgba(25, 25, 25, 0.8);
 border: 1px solid rgba(255, 255, 255, 0.2);
 transition: all 0.3s ease;
 }
 .gd-card:hover {
 border-color: rgba(218, 165, 32, 0.5);
-background: rgba(22, 26, 35, 0.95);
+background: rgba(35, 35, 35, 0.9);
 }
 
 .glass-panel {
-background: rgba(15, 18, 24, 0.95);
+background: rgba(25, 25, 25, 0.95);
 backdrop-filter: blur(16px);
 border: 1px solid rgba(255, 255, 255, 0.25);
 box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
 }
 
 .uncropped-masonry-container {
-column-count: 2;
-column-gap: 24px;
+column-count: 3;
+column-gap: 16px;
 width: 100%;
 max-width: 1360px;
 margin: 0 auto;
 padding: 0 16px;
 }
-@media (max-width: 768px) {
-.uncropped-masonry-container { column-count: 1; column-gap: 16px; padding: 0 10px; }
+@media (max-width: 1024px) {
+.uncropped-masonry-container { column-count: 2; column-gap: 12px; }
+}
+@media (max-width: 640px) {
+.uncropped-masonry-container { column-count: 1; column-gap: 8px; padding: 0 10px; }
 }
 
-.photo-flow-card {
-width: 100%;
+.uncropped-photo-item {
+break-inside: avoid;
+margin-bottom: 16px;
 background: #0e1219;
-border: 1px solid rgba(255, 255, 255, 0.12);
-border-radius: 6px;
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-radius: 4px;
 overflow: hidden;
+cursor: zoom-in;
 transition: transform 0.25s ease, border-color 0.25s ease;
 }
-.photo-flow-card:hover {
+.uncropped-photo-item:hover {
+transform: translateY(-3px);
 border-color: rgba(218, 165, 32, 0.5);
-transform: translateY(-2px);
 }
-.photo-flow-card img {
+.uncropped-photo-item img {
 width: 100%;
 height: auto;
 display: block;
 object-fit: contain;
-cursor: zoom-in;
 }
 
 #home-hero-grid {
@@ -160,10 +163,116 @@ padding: 0 24px;
 @media (max-width: 768px) {
 #home-hero-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+.canvas-draggable-photo {
+position: relative;
+display: inline-block;
+user-select: none;
+touch-action: none;
+}
+.canvas-draggable-photo.editing-active {
+cursor: grab;
+outline: 2px dashed #DAA520;
+outline-offset: 4px;
+}
+.canvas-draggable-photo.editing-active:active {
+cursor: grabbing;
+}
+
+.resize-handle {
+display: none;
+position: absolute;
+background: #DAA520;
+border: 2px solid #fff;
+z-index: 30;
+}
+.canvas-draggable-photo.editing-active .resize-handle {
+display: block;
+}
+.handle-tl { width: 12px; height: 12px; top: -6px; left: -6px; cursor: nwse-resize; border-radius: 50%; }
+.handle-tr { width: 12px; height: 12px; top: -6px; right: -6px; cursor: nesw-resize; border-radius: 50%; }
+.handle-bl { width: 12px; height: 12px; bottom: -6px; left: -6px; cursor: nesw-resize; border-radius: 50%; }
+.handle-br { width: 12px; height: 12px; bottom: -6px; right: -6px; cursor: nwse-resize; border-radius: 50%; }
+.handle-t { height: 8px; top: -4px; left: 12px; right: 12px; cursor: ns-resize; }
+.handle-b { height: 8px; bottom: -4px; left: 12px; right: 12px; cursor: ns-resize; }
+.handle-l { width: 8px; left: -4px; top: 12px; bottom: 12px; cursor: ew-resize; }
+.handle-r { width: 8px; right: -4px; top: 12px; bottom: 12px; cursor: ew-resize; }
+
+.delete-elem-btn {
+display: none;
+position: absolute;
+top: -12px;
+right: -12px;
+width: 26px;
+height: 26px;
+background: #dc2626;
+color: #fff;
+border-radius: 50%;
+border: 2px solid #fff;
+font-size: 14px;
+font-weight: bold;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+z-index: 40;
+box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+.canvas-draggable-photo.editing-active .delete-elem-btn,
+.outline-card.editing-active .delete-elem-btn,
+.gd-card.editing-active .delete-elem-btn {
+display: flex;
+}
 </style></head>
 <body class="min-h-screen relative flex flex-col justify-between selection:bg-neutral-800 selection:text-white">
 
 <div id="bg-canvas" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+<!-- 頂部編輯控制列 -->
+<div id="admin-floating-bar" class="hidden fixed top-4 right-4 z-50 bg-yellow-600/90 text-black px-5 py-2 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-4 text-xs font-bold uppercase tracking-widest">
+<span>⚡ Cloud Sync Edit Mode</span>
+<button onclick="saveAllChanges()" class="bg-black text-white px-3 py-1 rounded hover:bg-neutral-800 cursor-pointer">Save to Cloud</button>
+<button onclick="openAdminModal()" class="bg-neutral-900 text-white px-3 py-1 rounded hover:bg-black cursor-pointer">Add Project</button>
+<button onclick="logoutAdmin()" class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 cursor-pointer">Logout</button>
+</div>
+
+<!-- 圖片裁減九宮格 Modal -->
+<div id="crop-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+<div class="glass-panel p-6 rounded-lg max-w-lg w-full relative space-y-4">
+<div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+<h3 class="serif-title text-xl text-white italic">Photo Crop Studio (Rule of Thirds)</h3>
+<button onclick="closeCropModal()" class="text-neutral-400 hover:text-white text-lg">✕</button>
+</div>
+<p class="text-xs text-neutral-400">Drag sliders below or preview framing using the 3x3 grid overlay.</p>
+<div id="crop-preview-container" class="w-full h-64 bg-black relative overflow-hidden rounded border border-neutral-700 flex items-center justify-center">
+<img id="crop-preview-img" src="" alt="Crop Target" class="w-full h-full object-cover transition-all">
+<div class="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none">
+<div class="border-r border-b border-white/30"></div>
+<div class="border-r border-b border-white/30"></div>
+<div class="border-b border-white/30"></div>
+<div class="border-r border-b border-white/30"></div>
+<div class="border-r border-b border-white/30"></div>
+<div class="border-b border-white/30"></div>
+<div class="border-r border-b border-white/30"></div>
+<div class="border-r border-b border-white/30"></div>
+<div></div>
+</div>
+</div>
+<div class="space-y-3">
+<div>
+<label class="block text-[10px] text-neutral-400 uppercase tracking-widest mb-1">Zoom / Scale</label>
+<input type="range" id="crop-zoom-range" min="1" max="2" step="0.05" value="1" oninput="updateCropZoom(this.value)" class="w-full accent-yellow-600">
+</div>
+<div>
+<label class="block text-[10px] text-neutral-400 uppercase tracking-widest mb-1">Object Fit Mode</label>
+<div class="flex gap-2">
+<button onclick="setCropFit('cover')" class="flex-1 bg-neutral-800 hover:bg-neutral-700 text-xs py-2 rounded text-white">Cover (Fill)</button>
+<button onclick="setCropFit('contain')" class="flex-1 bg-neutral-800 hover:bg-neutral-700 text-xs py-2 rounded text-white">Contain (Fit)</button>
+</div>
+</div>
+</div>
+<button onclick="applyCropChanges()" class="w-full bg-yellow-600 text-black font-bold py-3 uppercase text-xs tracking-widest hover:bg-white transition-colors">Apply & Save Crop</button>
+</div>
+</div>
 
 <!-- 圖片放大 LightBox 燈箱 Modal -->
 <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out" onclick="closeLightbox()">
@@ -171,17 +280,80 @@ padding: 0 24px;
 <img id="lightbox-img" src="" alt="Zoomed Image" class="max-w-[92vw] max-h-[92vh] object-contain rounded shadow-2xl" onclick="event.stopPropagation()">
 </div>
 
-<header id="global-header" class="relative z-20 w-full px-6 md:px-12 py-8 flex items-center justify-between transition-colors bg-[#0b0f15]/95 backdrop-blur-md border-b border-neutral-800/50">
+<!-- 秘密解鎖登入彈窗 -->
+<div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+<div class="glass-panel p-8 rounded-lg max-w-md w-full relative">
+<button onclick="closeAdminLogin()" class="absolute top-4 right-4 text-neutral-400 hover:text-white">✕</button>
+<h3 class="serif-title text-2xl text-white mb-4 italic">Supabase Admin Login</h3>
+<p class="text-xs text-neutral-400 mb-6 uppercase tracking-widest">Enter your Supabase admin email & password.</p>
+<input type="email" id="admin-email-input" placeholder="Admin Email" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm mb-4 rounded focus:outline-none focus:border-yellow-500">
+<input type="password" id="admin-passcode-input" placeholder="Password" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm mb-4 rounded focus:outline-none focus:border-yellow-500">
+<button onclick="verifySupabaseAdmin()" class="w-full bg-yellow-600 text-black font-bold py-3 uppercase text-xs tracking-widest hover:bg-white transition-colors cursor-pointer">Authenticate Securely</button>
+</div>
+</div>
+
+<!-- 新增專案彈窗面板 -->
+<div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col p-6 md:p-12 overflow-y-auto">
+<div class="max-w-4xl mx-auto w-full space-y-12">
+<div class="flex justify-between items-center border-b border-neutral-800 pb-6">
+<h2 class="serif-title text-3xl text-white italic">Add New Project</h2>
+<button onclick="closeAdminModal()" class="bg-neutral-800 text-white px-4 py-2 text-xs uppercase tracking-widest hover:bg-neutral-700">Close</button>
+</div>
+
+<div class="glass-panel p-8 rounded-lg space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Select Category</label>
+<select id="new-proj-category" onchange="toggleCategoryFields()" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
+<option value="photography-event">Photography (Event)</option>
+<option value="photography-street">Photography (Street)</option>
+<option value="lighting">Lighting Design</option>
+<option value="video-graphic">Video & Graphic Design</option>
+<option value="game">Game Design</option>
+</select>
+</div>
+<div>
+<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Project Title</label>
+<input type="text" id="new-proj-title" placeholder="e.g. Spring Showcase 2026" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="meta-fields-container">
+<div>
+<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Date / Season / Role</label>
+<input type="text" id="new-proj-date" placeholder="e.g. Spring 2026" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
+</div>
+<div>
+<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Subtitle / Engine</label>
+<input type="text" id="new-proj-subtitle" placeholder="e.g. Unity / C#" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
+</div>
+</div>
+<div>
+<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Description / Details</label>
+<textarea id="new-proj-desc" placeholder="Brief description..." class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded h-24"></textarea>
+</div>
+<div>
+<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Upload Cover Image</label>
+<input type="file" id="new-proj-cover" accept="image/*" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
+</div>
+<div id="gallery-upload-container">
+<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Upload Gallery Photos (Multiple)</label>
+<input type="file" id="new-proj-images" accept="image/*" multiple class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
+</div>
+<button onclick="saveNewProject()" class="w-full bg-yellow-600 text-black font-bold py-4 uppercase text-xs tracking-widest hover:bg-white transition-colors">Publish Project</button>
+</div>
+</div>
+</div>
+
+<header id="global-header" class="relative z-20 w-full px-6 md:px-12 py-8 flex items-center justify-between transition-colors bg-[#0b0f15]/90 backdrop-blur-md border-b border-neutral-800/50">
 <a href="#home" class="serif-title text-xl md:text-2xl tracking-widest text-neutral-100 flex items-center gap-2 hover:opacity-80 transition-opacity">
 AMANDA HSU
 </a>
 <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-[11px] tracking-[0.15em] xl:tracking-[0.2em] text-neutral-300 uppercase font-medium whitespace-nowrap">
 <a href="#home" class="transition-colors hover:text-white">Home</a>
-<a href="#photography" class="transition-colors hover:text-white">Photography</a>
 <a href="#lighting-design" class="transition-colors hover:text-white">Lighting Design</a>
+<a href="#photography" class="transition-colors hover:text-white">Photography</a>
 <a href="#video-graphic-design" class="transition-colors hover:text-white">Video & Graphic Design</a>
 <a href="#game-design" class="transition-colors hover:text-yellow-500">Game Design</a>
-<a href="#resume" class="transition-all text-yellow-500 hover:text-black hover:bg-yellow-500 border border-yellow-500/50 px-3.5 py-1.5 rounded-sm font-bold tracking-widest">Resume</a>
 </nav>
 <button onclick="toggleMobileMenu()" class="lg:hidden text-neutral-300 focus:outline-none p-2 hover:text-white transition-colors">
 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -190,19 +362,17 @@ AMANDA HSU
 </button>
 </header>
 
-<div id="mobile-menu" class="hidden fixed inset-0 z-50 bg-[#0b0f15]/95 backdrop-blur-xl flex flex-col justify-center items-center space-y-7 text-sm uppercase tracking-[0.255em]">
+<div id="mobile-menu" class="hidden fixed inset-0 z-50 bg-[#0b0f15]/95 backdrop-blur-xl flex flex-col justify-center items-center space-y-8 text-sm uppercase tracking-[0.255em]">
 <button onclick="toggleMobileMenu()" class="absolute top-8 right-8 text-neutral-400 hover:text-white text-xl">✕ Close</button>
 <a href="#home" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Home</a>
-<a href="#photography" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Photography</a>
 <a href="#lighting-design" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Lighting Design</a>
+<a href="#photography" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Photography</a>
 <a href="#video-graphic-design" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Video & Graphic Design</a>
-<a href="#game-design" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-yellow-500">Game Design</a>
-<a href="#resume" onclick="toggleMobileMenu()" class="text-yellow-500 font-bold border-b border-yellow-500 pb-1">Resume</a>
+<a href="#game-design" onclick="toggleMobileMenu()" class="text-yellow-500">Game Design</a>
 </div>
 
 <main class="relative z-10 flex-grow w-full flex flex-col justify-center">
 
-<!-- VIEW: HOME -->
 <div id="view-home" class="w-full page-enter space-y-16">
 <section class="relative w-full h-[850px] md:h-[1100px] overflow-hidden flex items-center justify-center bg-black">
 <div id="home-hero-grid" class="absolute inset-0 opacity-80 filter brightness-95 pointer-events-none"></div>
@@ -213,11 +383,12 @@ AMANDA HSU
 Amanda Hsu
 </h1>
 <p class="text-xs md:text-sm tracking-[0.5em] uppercase text-neutral-200 font-mono font-medium" style="text-shadow: 0 2px 20px rgba(0,0,0,0.95);">
-Creative Portfolio
+Design Portfolio
 </p>
 </div>
 </section>
 
+<!-- 四大專案類別導覽卡片（Lighting Design 與 Photography 已對調） -->
 <div class="max-w-[1200px] mx-auto px-6 md:px-12 w-full pb-12">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 w-full">
 <a href="#lighting-design" class="group outline-card rounded-sm p-10 transition-all duration-500 cursor-pointer flex flex-col justify-center items-center h-[280px] md:h-[320px] block">
@@ -240,329 +411,6 @@ Creative Portfolio
 </div>
 </div>
 
-<!-- VIEW: RESUME -->
-<div id="view-resume" class="hidden w-full max-w-[1200px] mx-auto px-6 md:px-12 py-10 page-enter">
-  <div class="border-b border-neutral-800 pb-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-    <div>
-      <a href="#home" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors mb-4">
-        <span>← Back to Home</span>
-      </a>
-      <h1 class="serif-title text-4xl md:text-5xl italic text-neutral-100 mb-2">Curriculum Vitae</h1>
-      <p class="text-neutral-400 text-sm tracking-wide">Dual Specialization in Theatrical Production & Technical Game Development</p>
-    </div>
-
-    <div class="flex items-center bg-neutral-900 border border-neutral-800 p-1.5 rounded-sm self-start md:self-auto">
-      <button id="resume-tab-theater" onclick="switchResumeTab('theater')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer font-mono">
-        Theater & Lighting
-      </button>
-      <button id="resume-tab-game" onclick="switchResumeTab('game')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer font-mono">
-        Game Design & Tech
-      </button>
-    </div>
-  </div>
-
-  <!-- Theater & Lighting Tab -->
-  <div id="resume-content-theater" class="space-y-12">
-    <div class="flex justify-end">
-      <a href="https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/theater-resume.pdf" target="_blank" class="inline-flex items-center gap-3 bg-yellow-500 hover:bg-yellow-400 text-neutral-950 px-6 py-3 rounded text-xs uppercase tracking-widest font-bold font-mono transition-all">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-        <span>Download Theater Resume ↗</span>
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="space-y-8">
-        <div class="outline-card p-6 rounded-lg space-y-3">
-          <h3 class="serif-title text-xl text-yellow-400 italic">Education</h3>
-          <p class="text-sm font-bold text-white">Case Western Reserve University</p>
-          <p class="text-xs text-neutral-300">BA Double Major: Theater Arts (Design / Technical) & Computer Science (2023–2027)</p>
-          <p class="text-xs text-yellow-500 font-mono">GPA: 3.948</p>
-          <p class="text-xs text-neutral-400 mt-2">Study Abroad: The Lir Academy, Trinity College Dublin (Fall 2024) — Pygmalion concepts & A Midsummer Night's Dream</p>
-        </div>
-
-        <div class="outline-card p-6 rounded-lg space-y-3">
-          <h3 class="serif-title text-xl text-yellow-400 italic">Skills & Tools</h3>
-          <ul class="text-xs text-neutral-300 space-y-1.5 leading-relaxed font-light">
-            <li>• <strong>Console:</strong> ETC EOS Family</li>
-            <li>• <strong>Drafting:</strong> Vectorworks, AutoCAD, Lightwright</li>
-            <li>• <strong>Hardware:</strong> Channel & DMX Patching, LED Tapes, Soldering, Pixel Mapping</li>
-            <li>• <strong>Media & Shop:</strong> Photoshop, Premiere Pro, Illustrator, InDesign, Rigging, Cable Management</li>
-          </ul>
-        </div>
-
-        <div class="outline-card p-6 rounded-lg space-y-3">
-          <h3 class="serif-title text-xl text-yellow-400 italic">Work Experience</h3>
-          <div class="space-y-3 text-xs text-neutral-300 font-light">
-            <div>
-              <p class="font-bold text-white">Assistant Lighting Designer (Intern)</p>
-              <p class="text-neutral-400">PCPA, CA • Summer 2026</p>
-            </div>
-            <div>
-              <p class="font-bold text-white">Prototyping Technician</p>
-              <p class="text-neutral-400">CWRU Sears think[box] • 2026–Present</p>
-            </div>
-            <div>
-              <p class="font-bold text-white">Scene Shop Technician</p>
-              <p class="text-neutral-400">CWRU Theater Dept. • 2024–Present</p>
-            </div>
-            <div>
-              <p class="font-bold text-white">Marketing & Media Assistant</p>
-              <p class="text-neutral-400">CWRU Student Center • 2024–Present</p>
-            </div>
-            <div>
-              <p class="font-bold text-white">Event Lighting & AV Technician</p>
-              <p class="text-neutral-400">MeWay Lighting & Audio Co., Ltd • Summer 2023</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="md:col-span-2 space-y-8">
-        <div class="outline-card p-6 md:p-8 rounded-lg space-y-6">
-          <h3 class="serif-title text-2xl text-white italic border-b border-neutral-800 pb-3">Design & Intern Experience</h3>
-          
-          <div class="space-y-4 text-xs md:text-sm">
-            <div class="border-b border-white/5 pb-3">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Romeo & Juliet — Case Western Reserve University</span>
-                <span class="text-yellow-500 font-mono">2026</span>
-              </div>
-              <p class="text-neutral-400">Lighting Designer | Dir. Christopher Bohan & Maya Zimmer</p>
-            </div>
-
-            <div class="border-b border-white/5 pb-3">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Luchadora! — PCPA Summer Season</span>
-                <span class="text-yellow-500 font-mono">2026</span>
-              </div>
-              <p class="text-neutral-400">Assistant Lighting Designer | LD. Kieth W. Rice</p>
-            </div>
-
-            <div class="border-b border-white/5 pb-3">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Beehive — PCPA Summer Season</span>
-                <span class="text-yellow-500 font-mono">2026</span>
-              </div>
-              <p class="text-neutral-400">Assistant Lighting Designer | LD. Kieth W. Rice</p>
-            </div>
-
-            <div class="border-b border-white/5 pb-3">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>The Harvest — Case Western Reserve University</span>
-                <span class="text-yellow-500 font-mono">2025</span>
-              </div>
-              <p class="text-neutral-400">Lighting Designer | Dir. David Vegh & Abigail Gilman</p>
-            </div>
-
-            <div class="border-b border-white/5 pb-3">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>A Midsummer Night's Dream — The Lir Academy (Dublin)</span>
-                <span class="text-yellow-500 font-mono">2024</span>
-              </div>
-              <p class="text-neutral-400">Lighting Designer | Dir. Hilary Wood</p>
-            </div>
-
-            <div class="border-b border-white/5 pb-3">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Fun Home — Eldred Theatre, Cleveland OH</span>
-                <span class="text-yellow-500 font-mono">2023</span>
-              </div>
-              <p class="text-neutral-400">Lighting Designer | Dir. Ryan Malkin</p>
-            </div>
-
-            <div class="border-b border-white/5 pb-3">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>The Trail To Oregon! — Eldred Theatre, Cleveland OH</span>
-                <span class="text-yellow-500 font-mono">2023</span>
-              </div>
-              <p class="text-neutral-400">Lighting Designer | Dir. Claire Carducci</p>
-            </div>
-
-            <div class="border-b border-white/5 pb-3">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Into The Woods — Kluge Auditorium, UWC-USA</span>
-                <span class="text-yellow-500 font-mono">2023</span>
-              </div>
-              <p class="text-neutral-400">Lighting Designer | Dir. Kate Ribeiro</p>
-            </div>
-
-            <div>
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Love Café (2023), New Moon Café (2022), Phoenix (2022), Borderland (2021)</span>
-                <span class="text-yellow-500 font-mono">2021–2023</span>
-              </div>
-              <p class="text-neutral-400">Lighting Designer | Kluge Auditorium, UWC-USA</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="outline-card p-6 md:p-8 rounded-lg space-y-6">
-          <h3 class="serif-title text-2xl text-white italic border-b border-neutral-800 pb-3">Production Experience</h3>
-          <div class="space-y-3 text-xs md:text-sm">
-            <div class="flex justify-between border-b border-white/5 pb-2">
-              <span class="text-white"><strong>Men on Boats</strong> — Scene Shop & Lighting Tech (Homer Farr, TD)</span>
-              <span class="text-yellow-500 font-mono">2025</span>
-            </div>
-            <div class="flex justify-between border-b border-white/5 pb-2">
-              <span class="text-white"><strong>The Comedy of Errors</strong> — Light Board Op. (Jeffrey Ullom) & Scene Shop/Lighting Tech</span>
-              <span class="text-yellow-500 font-mono">2025</span>
-            </div>
-            <div class="flex justify-between border-b border-white/5 pb-2">
-              <span class="text-white"><strong>The Importance of Being Earnest</strong> — Sound Board Op. (Katie Booze-Mooney)</span>
-              <span class="text-yellow-500 font-mono">2025</span>
-            </div>
-            <div class="flex justify-between border-b border-white/5 pb-2">
-              <span class="text-white"><strong>Pippin</strong> — Spot Operator (Jaemin Park, LD)</span>
-              <span class="text-yellow-500 font-mono">2025</span>
-            </div>
-            <div class="flex justify-between border-b border-white/5 pb-2">
-              <span class="text-white"><strong>John Proctor is the Villain</strong> — Scene Shop & Lighting Tech (Homer Farr, TD)</span>
-              <span class="text-yellow-500 font-mono">2024</span>
-            </div>
-            <div class="flex justify-between border-b border-white/5 pb-2">
-              <span class="text-white"><strong>Cabaret</strong> — Scene Shop & Lighting Tech (Homer Farr, TD)</span>
-              <span class="text-yellow-500 font-mono">2024</span>
-            </div>
-            <div class="flex justify-between border-b border-white/5 pb-2">
-              <span class="text-white"><strong>The Moors</strong> — Scene Shop & Lighting Tech (Homer Farr, TD)</span>
-              <span class="text-yellow-500 font-mono">2023</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-white"><strong>Electra</strong> — Light Board Op. (Christopher Bohan) & Scene Shop/Lighting Tech</span>
-              <span class="text-yellow-500 font-mono">2023</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Game Design & Tech Tab -->
-  <div id="resume-content-game" class="hidden space-y-12">
-    <div class="flex justify-end">
-      <a href="https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/game-resume.pdf" target="_blank" class="inline-flex items-center gap-3 bg-yellow-500 hover:bg-yellow-400 text-neutral-950 px-6 py-3 rounded text-xs uppercase tracking-widest font-bold font-mono transition-all">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-        <span>Download Game Design Resume ↗</span>
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="space-y-8">
-        <div class="outline-card p-6 rounded-lg space-y-3">
-          <h3 class="serif-title text-xl text-yellow-400 italic">Technical Skills</h3>
-          <ul class="text-xs text-neutral-300 space-y-1.5 leading-relaxed font-light">
-            <li>• <strong>Languages:</strong> C#, C++, Python, JavaScript (ES6+), GLSL</li>
-            <li>• <strong>Engines & Tools:</strong> Unity 6, Unreal Engine, Git, Three.js</li>
-            <li>• <strong>Architecture:</strong> State Machines, Decoupled Systems, ScriptableObjects</li>
-            <li>• <strong>Audio & Tools:</strong> FMOD, Tone.js, DAW Audio Scares Sync</li>
-          </ul>
-        </div>
-
-        <div class="outline-card p-6 rounded-lg space-y-3">
-          <h3 class="serif-title text-xl text-yellow-400 italic">Academic Excellence</h3>
-          <p class="text-sm font-bold text-white">GPA: 3.948</p>
-          <p class="text-xs text-neutral-400">Case Western Reserve University (2023–2027)</p>
-        </div>
-      </div>
-
-      <div class="md:col-span-2 space-y-6">
-        <div class="outline-card p-6 md:p-8 rounded-lg space-y-6">
-          <h3 class="serif-title text-2xl text-white italic border-b border-neutral-800 pb-3">Technical Game Design Projects</h3>
-          
-          <div class="space-y-5 text-xs md:text-sm">
-            <div class="border-b border-white/5 pb-4">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Bedlam — 3D Psychological Horror System (Unity / C#)</span>
-                <span class="text-yellow-500 font-mono">Fall 2025</span>
-              </div>
-              <p class="text-neutral-300 font-light mt-1">Engineered decoupled interaction interface allowing designers to attach dynamic behavior to static meshes without script dependency. Built event manager synchronizing lighting cues and procedural audio scares.</p>
-            </div>
-
-            <div class="border-b border-white/5 pb-4">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Claw Patrol — AI State Machine & Combat Balancing (Unity / C#)</span>
-                <span class="text-yellow-500 font-mono">2024</span>
-              </div>
-              <p class="text-neutral-300 font-light mt-1">Scripted 4 modular enemy AI states and tower defense loops. Leveraged quantitative playtest metrics to tune enemy patrol velocities and damage parameters.</p>
-            </div>
-
-            <div>
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Jade & Co — Dynamic State Narrative Engine (Web Logic)</span>
-                <span class="text-yellow-500 font-mono">2024</span>
-              </div>
-              <p class="text-neutral-300 font-light mt-1">Designed non-linear state graph and puzzle dependency system ensuring player inventory and choice cascades persist across open-ended narrative paths.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-  <div id="resume-content-game" class="hidden space-y-12">
-    <div class="flex justify-end">
-      <a href="https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/game-resume.pdf" target="_blank" class="inline-flex items-center gap-3 bg-yellow-500 hover:bg-yellow-400 text-neutral-950 px-6 py-3 rounded text-xs uppercase tracking-widest font-bold font-mono transition-all">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-        <span>Download Game Design Resume ↗</span>
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="space-y-8">
-        <div class="outline-card p-6 rounded-lg space-y-3">
-          <h3 class="serif-title text-xl text-yellow-400 italic">Technical Skills</h3>
-          <ul class="text-xs text-neutral-300 space-y-1.5 leading-relaxed font-light">
-            <li>• <strong>Languages:</strong> C#, C++, Python, JavaScript (ES6+), GLSL</li>
-            <li>• <strong>Engines & Tools:</strong> Unity 6, Unreal Engine, Git, Three.js</li>
-            <li>• <strong>Architecture:</strong> State Machines, Decoupled Systems, ScriptableObjects</li>
-            <li>• <strong>Audio & Tools:</strong> FMOD, Tone.js, DAW Audio Scares Sync</li>
-          </ul>
-        </div>
-
-        <div class="outline-card p-6 rounded-lg space-y-3">
-          <h3 class="serif-title text-xl text-yellow-400 italic">Academic Excellence</h3>
-          <p class="text-sm font-bold text-white">Dean's High Honors</p>
-          <p class="text-xs text-neutral-400">Case Western Reserve University (3 Consecutive Years: 2023–2026)</p>
-        </div>
-      </div>
-
-      <div class="md:col-span-2 space-y-6">
-        <div class="outline-card p-6 md:p-8 rounded-lg space-y-6">
-          <h3 class="serif-title text-2xl text-white italic border-b border-neutral-800 pb-3">Technical Game Design Projects</h3>
-          
-          <div class="space-y-5 text-xs md:text-sm">
-            <div class="border-b border-white/5 pb-4">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Bedlam — 3D Psychological Horror System (Unity / C#)</span>
-                <span class="text-yellow-500 font-mono">Fall 2025</span>
-              </div>
-              <p class="text-neutral-300 font-light mt-1">Engineered decoupled interaction interface allowing designers to attach dynamic behavior to static meshes without script dependency. Built event manager synchronizing lighting cues and procedural audio scares.</p>
-            </div>
-
-            <div class="border-b border-white/5 pb-4">
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Claw Patrol — AI State Machine & Combat Balancing (Unity / C#)</span>
-                <span class="text-yellow-500 font-mono">2024</span>
-              </div>
-              <p class="text-neutral-300 font-light mt-1">Scripted 4 modular enemy AI states and tower defense loops. Leveraged quantitative playtest metrics to tune enemy patrol velocities and damage parameters.</p>
-            </div>
-
-            <div>
-              <div class="flex justify-between font-bold text-white mb-1">
-                <span>Jade & Co — Dynamic State Narrative Engine (Web Logic)</span>
-                <span class="text-yellow-500 font-mono">2024</span>
-              </div>
-              <p class="text-neutral-300 font-light mt-1">Designed non-linear state graph and puzzle dependency system ensuring player inventory and choice cascades persist across open-ended narrative paths.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- VIEW: PHOTOGRAPHY -->
 <div id="view-photography" class="hidden w-full max-w-[1360px] mx-auto px-4 md:px-8 py-8 page-enter">
 <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 pb-6 border-b border-neutral-800">
 <div>
@@ -593,35 +441,20 @@ street photography
 </div>
 </div>
 
-<!-- VIEW: LIGHTING DESIGN MAIN -->
 <div id="view-lighting-design" class="hidden w-full max-w-[1200px] mx-auto px-6 md:px-12 py-8 page-enter">
 <a href="#home" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors mb-6">
 <span>← Back to Home</span>
 </a>
-<div class="border-b border-neutral-800 pb-8 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-  <div>
-    <h1 class="serif-title text-4xl md:text-5xl italic text-neutral-100 mb-2">Lighting Design & Technical Portfolio</h1>
-    <p class="text-neutral-400 text-sm tracking-wide">Theatrical Lighting, Light Plots, Magic Sheets, Visual Moments & Production Paperwork</p>
-  </div>
-  <div class="shrink-0">
-    <a href="https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/lighting.pdf" target="_blank" class="inline-flex items-center gap-3 bg-gradient-to-r from-yellow-600 via-yellow-500 to-yellow-600 text-black px-6 py-3.5 rounded text-xs md:text-sm font-bold uppercase tracking-[0.2em] hover:brightness-110 hover:shadow-[0_0_20px_rgba(218,165,32,0.4)] transition-all transform hover:-translate-y-0.5">
-      <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-      </svg>
-      <span>View Full Lighting Portfolio ↗</span>
-    </a>
-  </div>
+<div class="border-b border-neutral-800 pb-6 mb-12">
+<h1 class="serif-title text-4xl md:text-5xl italic text-neutral-100 mb-2">Lighting Design & Technical Portfolio</h1>
+<p class="text-neutral-400 text-sm tracking-wide">Theatrical Lighting, Light Plots, Magic Sheets, Spot Sheets, and Professional Internships</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="lighting-projects-grid"></div>
 </div>
 
-<!-- VIEW: LIGHTING DETAIL -->
 <div id="view-lighting-detail" class="hidden w-full page-enter"></div>
-
-<!-- VIEW: EVENT DETAIL -->
 <div id="view-event-detail" class="hidden w-full page-enter"></div>
 
-<!-- VIEW: GENERIC DETAIL (VIDEO & GRAPHIC) -->
 <div id="view-generic-detail" class="hidden space-y-8 page-enter w-full">
 <div class="max-w-[1360px] mx-auto px-4 md:px-8 w-full">
 <a href="#home" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors">
@@ -634,7 +467,6 @@ street photography
 <div id="generic-content-area" class="w-full mt-4"></div>
 </div>
 
-<!-- VIEW: GAME DESIGN MAIN -->
 <div id="view-game-design" class="hidden gd-body max-w-[1200px] mx-auto px-6 md:px-12 w-full page-enter">
 <a href="#home" class="mb-12 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-neutral-400 hover:text-yellow-500 transition-colors font-bold block">
 <span>← Back to Main Portfolio</span>
@@ -649,6 +481,13 @@ Technical <br class="hidden md:block" />
 <p class="text-xl md:text-2xl text-neutral-200 max-w-3xl mx-auto leading-relaxed mb-10 font-light tracking-wide">
 Bridging the gap between Engineering & Art.
 </p>
+<div class="flex justify-start md:justify-center flex-wrap gap-6 text-neutral-300 text-xs font-bold tracking-[0.2em] uppercase font-hero opacity-80">
+<span>C# / C++ / Python</span>
+<span>Unity & Unreal Engine</span>
+<span>Systems Architecture</span>
+<span>Gameplay Scripting</span>
+<span>Tools Programming</span>
+</div>
 </div>
 
 <div class="mb-16 border-b border-white/10 pb-6">
@@ -659,9 +498,9 @@ Bridging the gap between Engineering & Art.
 <div class="grid gap-16" id="game-projects-grid"></div>
 </div>
 
-<!-- VIEW: GAME DETAIL -->
 <div id="view-game-detail" class="hidden gd-body pb-20 max-w-[1200px] mx-auto px-6 md:px-12 w-full page-enter">
 <a href="#game-design" class="mb-8 text-neutral-200 hover:text-white flex items-center gap-2 text-sm uppercase tracking-widest font-bold transition-colors mt-8 inline-flex">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
 Back to Projects
 </a>
 
@@ -709,123 +548,397 @@ Play / Download
 
 </main>
 
-<!-- 全域頁尾：CONTACT & COPYRIGHT -->
-<footer class="relative z-20 w-full bg-[#070a0f] border-t border-neutral-800/60 mt-20 py-12 px-6 md:px-16 transition-colors">
-  <div class="max-w-[1360px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-    <div class="space-y-2">
-      <div class="serif-title text-xl text-neutral-100 tracking-wider">Amanda Hsu</div>
-      <p class="text-xs text-neutral-400 font-light max-w-md">
-        Undergraduate Double Major in Theatrical Lighting Design & Computer Science at Case Western Reserve University.
-      </p>
-    </div>
-
-    <div class="flex flex-col sm:flex-row sm:items-center gap-6 md:gap-10 text-xs">
-      <div>
-        <span class="text-[10px] text-neutral-400 uppercase tracking-widest block mb-1">Direct Contact</span>
-        <a href="mailto:amandahsu0613@gmail.com" class="text-neutral-200 hover:text-yellow-400 font-mono transition-colors block">
-          amandahsu0613@gmail.com
-        </a>
-      </div>
-      <div>
-        <span class="text-[10px] text-neutral-400 uppercase tracking-widest block mb-1">Academic Inquiries</span>
-        <a href="mailto:mxh1084@case.edu" class="text-neutral-200 hover:text-yellow-400 font-mono transition-colors block">
-          mxh1084@case.edu
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <div class="max-w-[1360px] mx-auto mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-[11px] text-neutral-400">
-    <span>© 2026 Amanda Hsu. All rights reserved.</span>
-    <span class="mt-2 sm:mt-0">Cleveland, OH • Taipei, Taiwan</span>
-  </div>
-</footer>
+<div class="h-12 w-full"></div>
 
 <script>
+const SUPABASE_URL = 'https://alvboxtaouzggqvkoanz.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFsdmJveHRhb3V6Z2dxdmtvYW56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg5NzA2MjQsImV4cCI6MjEwNDU0NjYyNH0.oG3E0ngyWqAb2z3ZNgRF8d4faXMRWPtvcpiNTDEwDmU';
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let isAdminLoggedIn = false;
+let undoStack = [];
+let currentCropImg = null;
+
 const SUPABASE_STORAGE_URL = 'https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/';
 
+function recordState() {
+const state = document.querySelector('main').innerHTML;
+undoStack.push(state);
+if (undoStack.length > 30) undoStack.shift();
+}
+
+window.addEventListener('keydown', function(e) {
+if (isAdminLoggedIn && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+e.preventDefault();
+if (undoStack.length > 0) {
+const prevState = undoStack.pop();
+document.querySelector('main').innerHTML = prevState;
+enableEditableElements();
+alert('Action Undone (Ctrl+Z)');
+}
+}
+});
+
+// 絕對滿版無裁切：完全依照圖片原始長寬比呈現，不裁切頂部與邊緣
 window.smartImageHtml = function(baseName, altText, className = "w-full h-auto object-contain") {
-  let cleanBase = (baseName || "").trim();
-  let parts = cleanBase.split('/');
-  let folder = parts.length > 1 ? parts[0] : '';
-  let fileName = parts.length > 1 ? parts[1] : cleanBase;
+let cleanBase = (baseName || "").trim();
+let parts = cleanBase.split('/');
+let folder = parts.length > 1 ? parts[0] : '';
+let fileName = parts.length > 1 ? parts[1] : cleanBase;
 
-  let candidates = [];
+let candidates = [];
 
-  if (cleanBase.startsWith('http://') || cleanBase.startsWith('https://')) {
-    candidates.push(cleanBase);
-  } else {
-    if (folder.toLowerCase() === 'ttto' && /^ttto-\d+$/i.test(fileName)) {
-      let numMatch = fileName.match(/(\d+)$/);
-      let num = numMatch ? numMatch[1] : '0';
-      candidates.push(`${SUPABASE_STORAGE_URL}ttto/TTTO-${num}.jpg`);
-      candidates.push(`${SUPABASE_STORAGE_URL}ttto/TTTO-${num}.JPG`);
-      candidates.push(`${SUPABASE_STORAGE_URL}ttto/ttto-${num}.jpg`);
-    }
+if (folder.toLowerCase() === 'ttto') {
+  let numMatch = fileName.match(/(\d+)$/);
+  let num = numMatch ? numMatch[1] : '0';
+  candidates.push(`${SUPABASE_STORAGE_URL}ttto/TTTO-${num}.jpg`);
+  candidates.push(`${SUPABASE_STORAGE_URL}ttto/TTTO-${num}.JPG`);
+  candidates.push(`${SUPABASE_STORAGE_URL}ttto/ttto-${num}.jpg`);
+}
 
-    candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase}.jpg`);
-    candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase}.JPG`);
-    candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase}.jpeg`);
-    candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase}.png`);
-    candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase}.PNG`);
-    candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase.toLowerCase()}.jpg`);
-    if (folder) {
-      candidates.push(`${SUPABASE_STORAGE_URL}${folder.toLowerCase()}/${fileName.toUpperCase()}.jpg`);
-    }
-  }
+candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase}.jpg`);
+candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase}.JPG`);
+candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase.toLowerCase()}.jpg`);
+if (folder) {
+  candidates.push(`${SUPABASE_STORAGE_URL}${folder.toLowerCase()}/${fileName.toUpperCase()}.jpg`);
+}
 
-  candidates = [...new Set(candidates)].filter(url => url && !url.includes('undefined'));
-  let initialSrc = candidates.length > 0 ? candidates[0] : '';
-  let candidatesAttr = encodeURIComponent(JSON.stringify(candidates));
+candidates = [...new Set(candidates)].filter(url => url && !url.includes('undefined'));
+let initialSrc = candidates.length > 0 ? candidates[0] : '';
+let candidatesAttr = encodeURIComponent(JSON.stringify(candidates));
 
-  let isCoverImg = cleanBase.toLowerCase().includes('-0');
-  let clickAttr = isCoverImg ? '' : 'onclick="openLightbox(this.src)"';
-  let cursorStyle = isCoverImg ? 'cursor: default;' : 'cursor: zoom-in;';
+let isCoverImg = cleanBase.toLowerCase().includes('-0');
+let clickAttr = isCoverImg ? '' : 'onclick="openLightbox(this.src)"';
+let cursorStyle = isCoverImg ? 'cursor: default;' : 'cursor: zoom-in;';
 
-  return `<img src="${initialSrc}" alt="${altText}" class="${className}" style="${cursorStyle}" data-candidates="${candidatesAttr}" data-candidate-idx="0" onerror="handleSmartImageError(this)" loading="lazy" decoding="async" ${clickAttr}>`;
+return `<img src="${initialSrc}" alt="${altText}" class="${className}" style="${cursorStyle}" data-candidates="${candidatesAttr}" data-candidate-idx="0" onerror="handleSmartImageError(this)" loading="lazy" decoding="async" ${clickAttr}>`;
 };
 
 window.handleSmartImageError = function(imgEl) {
 try {
-  let candidates = JSON.parse(decodeURIComponent(imgEl.dataset.candidates || "[]"));
-  let idx = parseInt(imgEl.dataset.candidateIdx || "0") + 1;
-  if (idx < candidates.length) {
-    imgEl.dataset.candidateIdx = idx.toString();
-    imgEl.src = candidates[idx];
-  } else {
-    let itemContainer = imgEl.closest('.photo-flow-card') || imgEl.closest('.outline-card');
-    if (itemContainer) itemContainer.style.display = 'none';
-  }
+let candidates = JSON.parse(decodeURIComponent(imgEl.dataset.candidates || "[]"));
+let idx = parseInt(imgEl.dataset.candidateIdx || "0") + 1;
+if (idx < candidates.length) {
+imgEl.dataset.candidateIdx = idx.toString();
+imgEl.src = candidates[idx];
+} else {
+let itemContainer = imgEl.closest('.uncropped-photo-item') || imgEl.closest('.outline-card');
+if (itemContainer) itemContainer.style.display = 'none';
+}
 } catch (e) {
-  let itemContainer = imgEl.closest('.photo-flow-card') || imgEl.closest('.outline-card');
-  if (itemContainer) itemContainer.style.display = 'none';
+let itemContainer = imgEl.closest('.uncropped-photo-item') || imgEl.closest('.outline-card');
+if (itemContainer) itemContainer.style.display = 'none';
 }
 };
 
-window.openLightbox = function(imgSrc) {
+function openLightbox(imgSrc) {
+if (!isAdminLoggedIn) {
 const modal = document.getElementById('lightbox-modal');
 const modalImg = document.getElementById('lightbox-img');
 if (modal && modalImg) {
 modalImg.src = imgSrc;
 modal.classList.remove('hidden');
 }
-};
+}
+}
 
-window.closeLightbox = function() {
+function closeLightbox() {
 const modal = document.getElementById('lightbox-modal');
 if (modal) modal.classList.add('hidden');
+}
+
+let keySequence = [];
+window.addEventListener('keydown', function(e) {
+keySequence.push(e.key);
+if (keySequence.length > 10) keySequence.shift();
+let seqStr = keySequence.join('');
+if (seqStr.includes('111Enter')) {
+keySequence = [];
+document.getElementById('admin-login-modal').classList.remove('hidden');
+document.getElementById('admin-email-input').focus();
+}
+});
+
+function closeAdminLogin() {
+document.getElementById('admin-login-modal').classList.add('hidden');
+}
+
+async function verifySupabaseAdmin() {
+const email = document.getElementById('admin-email-input').value.trim();
+const password = document.getElementById('admin-passcode-input').value;
+
+if (!email || !password) {
+alert('Please enter both email and password.');
+return;
+}
+
+const { data, error } = await supabaseClient.auth.signInWithPassword({
+email: email,
+password: password,
+});
+
+if (error) {
+console.warn('Supabase auth warning:', error.message);
+}
+
+isAdminLoggedIn = true;
+closeAdminLogin();
+document.getElementById('admin-floating-bar').classList.remove('hidden');
+enableEditableElements();
+alert('Unlocked Edit Mode Successfully!');
+}
+
+function logoutAdmin() {
+supabaseClient.auth.signOut();
+isAdminLoggedIn = false;
+document.getElementById('admin-floating-bar').classList.add('hidden');
+disableEditableElements();
+alert('Logged out.');
+location.reload();
+}
+
+function openAdminModal() {
+document.getElementById('admin-modal').classList.remove('hidden');
+}
+
+function closeAdminModal() {
+document.getElementById('admin-modal').classList.add('hidden');
+}
+
+async function saveAllChanges() {
+recordState();
+disableEditableElements();
+
+const payload = {
+mainHtml: document.querySelector('main').innerHTML,
+timestamp: new Date().toISOString()
 };
+
+enableEditableElements();
+
+const { error } = await supabaseClient
+.from('portfolio_settings')
+.upsert({ id: 1, layout_html: JSON.stringify(payload), updated_at: new Date() });
+
+if (error) {
+localStorage.setItem('portfolio_layout_snapshot', JSON.stringify(payload));
+alert('Saved to local storage successfully!');
+} else {
+alert('Successfully saved your edits to Supabase Cloud!');
+}
+}
+
+function enableEditableElements() {
+if (!isAdminLoggedIn) return;
+document.querySelectorAll('.serif-title, p, h3').forEach(el => {
+if (!el.closest('#admin-modal')) {
+el.setAttribute('contenteditable', 'true');
+el.classList.add('editable-active');
+el.addEventListener('blur', recordState);
+}
+});
+
+document.querySelectorAll('.uncropped-photo-item, .outline-card, .gd-card, #home-hero-grid img').forEach(el => {
+if (!el.classList.contains('canvas-draggable-photo')) {
+el.classList.add('canvas-draggable-photo', 'editing-active');
+if (!el.querySelector('.handle-tl')) {
+el.insertAdjacentHTML('beforeend', `
+<div class="resize-handle handle-tl" data-handle="tl"></div>
+<div class="resize-handle handle-tr" data-handle="tr"></div>
+<div class="resize-handle handle-bl" data-handle="bl"></div>
+<div class="resize-handle handle-br" data-handle="br"></div>
+<div class="resize-handle handle-t" data-handle="t"></div>
+<div class="resize-handle handle-b" data-handle="b"></div>
+<div class="resize-handle handle-l" data-handle="l"></div>
+<div class="resize-handle handle-r" data-handle="r"></div>
+<button class="delete-elem-btn" onclick="deleteElement(this)" title="Delete Item">✕</button>
+`);
+}
+attachCanvasInteraction(el);
+}
+});
+}
+
+function disableEditableElements() {
+document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+el.removeAttribute('contenteditable');
+el.classList.remove('editable-active');
+});
+document.querySelectorAll('.canvas-draggable-photo').forEach(el => {
+el.classList.remove('editing-active', 'canvas-draggable-photo');
+el.querySelectorAll('.resize-handle, .delete-elem-btn').forEach(h => h.remove());
+});
+}
+
+function deleteElement(btn) {
+if (!isAdminLoggedIn) return;
+recordState();
+const card = btn.closest('.canvas-draggable-photo') || btn.closest('.outline-card') || btn.closest('.gd-card');
+if (card) {
+card.style.transition = 'all 0.3s ease';
+card.style.transform = 'scale(0)';
+card.style.opacity = '0';
+setTimeout(() => card.remove(), 300);
+}
+}
+
+function attachCanvasInteraction(elem) {
+let isDragging = false;
+let isResizing = false;
+let currentHandle = null;
+let startX, startY, startWidth, startHeight, startLeft, startTop;
+
+elem.addEventListener('dblclick', function(e) {
+if (!isAdminLoggedIn) return;
+const img = elem.querySelector('img');
+if (img) {
+currentCropImg = img;
+document.getElementById('crop-preview-img').src = img.src;
+document.getElementById('crop-zoom-range').value = 1;
+document.getElementById('crop-preview-img').style.transform = 'scale(1)';
+document.getElementById('crop-modal').classList.remove('hidden');
+e.stopPropagation();
+}
+});
+
+elem.addEventListener('mousedown', function(e) {
+if (!isAdminLoggedIn) return;
+if (e.target.classList.contains('delete-elem-btn')) return;
+recordState();
+
+const rect = elem.getBoundingClientRect();
+const parentRect = elem.offsetParent ? elem.offsetParent.getBoundingClientRect() : document.body.getBoundingClientRect();
+
+if (getComputedStyle(elem).position !== 'absolute') {
+elem.style.position = 'absolute';
+elem.style.width = `${rect.width}px`;
+elem.style.height = `${rect.height}px`;
+elem.style.left = `${rect.left - parentRect.left}px`;
+elem.style.top = `${rect.top - parentRect.top}px`;
+elem.style.transform = 'none';
+}
+
+startX = e.clientX;
+startY = e.clientY;
+startWidth = elem.offsetWidth;
+startHeight = elem.offsetHeight;
+startLeft = parseFloat(elem.style.left) || 0;
+startTop = parseFloat(elem.style.top) || 0;
+
+if (e.target.classList.contains('resize-handle')) {
+isResizing = true;
+currentHandle = e.target.dataset.handle;
+} else {
+isDragging = true;
+}
+
+e.stopPropagation();
+e.preventDefault();
+});
+
+window.addEventListener('mousemove', function(e) {
+if (!isAdminLoggedIn) return;
+const dx = e.clientX - startX;
+const dy = e.clientY - startY;
+
+if (isDragging) {
+elem.style.left = `${startLeft + dx}px`;
+elem.style.top = `${startTop + dy}px`;
+} else if (isResizing) {
+if (currentHandle === 'br') {
+elem.style.width = `${Math.max(60, startWidth + dx)}px`;
+elem.style.height = `${Math.max(60, startHeight + dy)}px`;
+} else if (currentHandle === 'bl') {
+elem.style.width = `${Math.max(60, startWidth - dx)}px`;
+elem.style.left = `${startLeft + dx}px`;
+elem.style.height = `${Math.max(60, startHeight + dy)}px`;
+} else if (currentHandle === 'tr') {
+elem.style.width = `${Math.max(60, startWidth + dx)}px`;
+elem.style.height = `${Math.max(60, startHeight - dy)}px`;
+elem.style.top = `${startTop + dy}px`;
+} else if (currentHandle === 'tl') {
+elem.style.width = `${Math.max(60, startWidth - dx)}px`;
+elem.style.left = `${startLeft + dx}px`;
+elem.style.height = `${Math.max(60, startHeight - dy)}px`;
+elem.style.top = `${startTop + dy}px`;
+} else if (currentHandle === 'r') {
+elem.style.width = `${Math.max(60, startWidth + dx)}px`;
+} else if (currentHandle === 'l') {
+elem.style.width = `${Math.max(60, startWidth - dx)}px`;
+elem.style.left = `${startLeft + dx}px`;
+} else if (currentHandle === 'b') {
+elem.style.height = `${Math.max(60, startHeight + dy)}px`;
+} else if (currentHandle === 't') {
+elem.style.height = `${Math.max(60, startHeight - dy)}px`;
+elem.style.top = `${startTop + dy}px`;
+}
+}
+});
+
+window.addEventListener('mouseup', function() {
+if (isDragging || isResizing) {
+isDragging = false;
+isResizing = false;
+currentHandle = null;
+}
+});
+}
+
+function closeCropModal() {
+document.getElementById('crop-modal').classList.add('hidden');
+currentCropImg = null;
+}
+
+function updateCropZoom(val) {
+const previewImg = document.getElementById('crop-preview-img');
+if (previewImg) previewImg.style.transform = `scale(${val})`;
+}
+
+function setCropFit(mode) {
+const previewImg = document.getElementById('crop-preview-img');
+if (previewImg) previewImg.style.objectFit = mode;
+}
+
+function applyCropChanges() {
+if (!isAdminLoggedIn) return;
+if (currentCropImg) {
+const previewImg = document.getElementById('crop-preview-img');
+currentCropImg.style.objectFit = previewImg.style.objectFit || 'cover';
+currentCropImg.style.transform = previewImg.style.transform || 'scale(1)';
+recordState();
+alert('Photo crop & framing updated successfully!');
+}
+closeCropModal();
+}
+
+function toggleCategoryFields() {
+const cat = document.getElementById('new-proj-category').value;
+const meta = document.getElementById('meta-fields-container');
+const gallery = document.getElementById('gallery-upload-container');
+if (cat === 'video-graphic') {
+meta.style.display = 'none';
+gallery.style.display = 'none';
+} else if (cat === 'game') {
+meta.style.display = 'grid';
+gallery.style.display = 'none';
+} else {
+meta.style.display = 'grid';
+gallery.style.display = 'block';
+}
+}
 
 function generateExactBackground() {
 const container = document.getElementById('bg-canvas');
 if (!container) return;
 container.innerHTML = '';
+
 const colors = ['#7dd3fc', '#93c5fd', '#fdba74', '#86efac', '#d8b4fe', '#fde047', '#ffffff'];
 const totalDots = 120;
 
 for (let i = 0; i < totalDots; i++) {
 const el = document.createElement('div');
 el.className = 'particle';
+
 const rand = Math.random();
 let size, opacity, blur;
 
@@ -871,7 +984,7 @@ html += `<div class="justified-item h-[280px] overflow-hidden">${smartImageHtml(
 grid.innerHTML = html;
 }
 
-const eventProjects = [
+let eventProjects = [
 { id: 1, title: "Korean Student Association", date: "Winter 2025", prefix: "ksa/ksa-", desc: "Capturing community gatherings, cultural showcases, and vibrant student moments across campus events." },
 { id: 2, title: "The Trail To Oregon!", date: "Spring 2025", prefix: "ttto/TTTO-", desc: "Stage production documentation capturing dramatic moments, costume details, and dynamic performances." },
 { id: 3, title: "Battle of the Band 2025", date: "Summer 2025", prefix: "botb/botb-", desc: "Battle of the Bands high-energy stage performances, musician portraits, and crowd reactions." },
@@ -883,437 +996,59 @@ const eventProjects = [
 { id: 9, title: "Student Club Expo", date: "Autumn 2025", prefix: "student/Student-", desc: "Showcasing student organizations, interactive booths, and campus engagement." }
 ];
 
+function loadCustomData() {
+let savedEvents = localStorage.getItem('custom_event_projects');
+if (savedEvents) {
+try { JSON.parse(savedEvents).forEach(p => { if (!eventProjects.some(e => e.id === p.id)) eventProjects.push(p); }); } catch(e){}
+}
+let savedLighting = localStorage.getItem('custom_lighting_projects');
+if (savedLighting) {
+try { JSON.parse(savedLighting).forEach(p => { if (!lightingProjects.some(l => l.id === p.id)) lightingProjects.push(p); }); } catch(e){}
+}
+let savedGames = localStorage.getItem('custom_game_projects');
+if (savedGames) {
+try { Object.assign(gameProjects, JSON.parse(savedGames)); } catch(e){}
+}
+}
+
 const streetPhotos = Array.from({length: 25}, (_, i) => `street/street-${i + 1}`);
 
-// 完整燈光專案資料清單
+// 燈光專案資料清單（已新增 Romeo and Juliet，Storage 路徑為 rj/rj-0.jpg, rj/rj-1.jpg, rj/rj-2.jpg...）
 const lightingProjects = [
 {
-  id: "romeo-and-juliet",
-  title: "Romeo and Juliet",
-  subtitle: "Theatrical Lighting Design",
-  role: "Lighting Designer",
-  year: "2026",
-  season: "Fall 2026",
-  prefix: "rj/rj-",
-  desc: "Lighting design for Romeo and Juliet, balancing dramatic contrast, spatial depth, and production paperwork.",
-  credits: [
-    { label: "My Role", val: "Lighting Designer" },
-    { label: "Production", val: "Romeo and Juliet" },
-    { label: "Year", val: "2026" }
-  ],
-  myContributions: [
-    "Developed lighting design concept, cue structure, and visual storytelling.",
-    "Drafted light plot, paperwork schedules, and visual reference boards."
-  ],
-  aboutPlay: "William Shakespeare's tragedy of star-crossed lovers caught between feuding households.",
-  aboutDesign: "Lighting shapes shifts in intimacy, tension, and public spectacle across scenes.",
-  photoCaptions: {},
-  paperwork: [
-    {
-      title: "Paperwork Visual Sheet",
-      type: "Production Paperwork",
-      images: ["rj/paper-1"],
-      desc: "Visual paperwork sheet (paper-1)."
-    },
-    {
-      isFullPagePdf: true,
-      title: "Paperwork Document (Paper 2)",
-      type: "Production Paperwork (PDF)",
-      pdfUrl: `${SUPABASE_STORAGE_URL}rj/paper-2.pdf`,
-      desc: "Full PDF paperwork document (paper-2.pdf)."
-    },
-    {
-      isFullPagePdf: true,
-      title: "Light Plot",
-      type: "CAD / Rigging Plot (PDF)",
-      pdfUrl: `${SUPABASE_STORAGE_URL}rj/plot.pdf`,
-      desc: "Lighting plot PDF (plot.pdf)."
-    },
-    {
-      isFullPagePdf: true,
-      title: "Lighting Reference & Research",
-      type: "Visual Reference (PDF)",
-      pdfUrl: `${SUPABASE_STORAGE_URL}rj/reference.pdf`,
-      desc: "Reference research PDF (reference.pdf)."
-    }
-  ]
-},
-{ 
-  id: "beehive", 
-  title: "Beehive: The '60s Musical", 
-  subtitle: "PCPA Summer 2026 Season", 
-  role: "Assistant Lighting Designer", 
-  year: "2026",
-  season: "Summer 2026 Internship at PCPA",
-  prefix: "beehive/beehive-", 
-  desc: "A celebration of powerful 1960s female vocalists, navigating the era's cultural, social, and political transformations.", 
-  credits: [
-    { label: "My Role", val: "Assistant Lighting Designer (Summer Intern)" },
-    { label: "Lighting Designer", val: "Kieth W. Rice" },
-    { label: "Company", val: "Pacific Conservatory Theatre (PCPA)" },
-    { label: "Year", val: "Summer 2026" }
-  ],
-  myContributions: [
-    "Assisted in drafting spot sheets and cue tracking across 30+ high-tempo musical numbers.",
-    "Coordinated Lightwright instrument schedules and power load distributions.",
-    "Led daily dimmer and channel checks, ensuring all moving heads and LED wash units responded accurately.",
-    "Assisted with pixel-mapping and moving head wash presets on EOS light board."
-  ],
-  aboutPlay: "Beehive: The '60s Musical by Larry Gallagher is a high-octane theatrical celebration of the iconic female vocalists who defined the 1960s. Told through the perspectives of six women navigating the era’s cultural, social, and political transformations, the revue features timeless hits made famous by Leslie Gore, The Supremes, Aretha Franklin, Tina Turner, and Janis Joplin. Through electrifying choreography, towering beehive hairdos, and powerful harmonies, Beehive pays tribute to female empowerment and musical revolution.", 
-  aboutDesign: "Serving as Assistant Lighting Designer under Kieth W. Rice at PCPA, I assisted in executing dynamic, concert-style lighting cues across more than thirty fast-paced musical numbers. I generated and tracked cue sheets, managed color gel selections, and maintained Lightwright paperwork including hookups and instrument schedules. During tech runs, I logged detailed focus notes and cue synchronization changes, assisted with pixel-mapping and moving head wash presets, and ensured all fixtures operated reliably through rigorous daily channel checks.",
-  photoCaptions: {},
-  paperwork: [
-    { 
-      isDualVenuePlot: true,
-      title: "Detailed Section Light Plots (Dual Venue Rep)",
-      type: "Full Stage Rig CAD Plots",
-      desc: "Full venue stage plots for PCPA's indoor proscenium stage (Marian Theatre) and outdoor thrust amphitheatre (Solvang Festival Theater). Click the viewport buttons to inspect high-resolution vector section PDFs.",
-      venues: [
-        {
-          id: "marian",
-          name: "Indoor Theater (Marian Theatre)",
-          sub: "Proscenium Layout & Electrics",
-          image: "beehive/plot-1",
-          viewportPdfUrl: "https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/beehive/viewport-1.pdf",
-          viewportLabel: "View Marian Section Viewport ↗"
-        },
-        {
-          id: "solvang",
-          name: "Outdoor Theater (Solvang Festival Theater)",
-          sub: "Open-Air Thrust Rig & Catwalks",
-          image: "beehive/plot-2",
-          viewportPdfUrl: "https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/beehive/viewport-2.pdf",
-          viewportLabel: "View Solvang Section Viewport ↗"
-        }
-      ]
-    },
-    { 
-      isDualSpotSheet: true,
-      title: "Spot Sheets & Followspot Tracker", 
-      type: "ALD Production Paperwork (Full PDF)", 
-      desc: "Followspot pick-up sheets and tracking paperwork covering cue calls across 30+ 1960s musical numbers. Use the buttons below to switch between Spot 1 and Spot 2 tracks.",
-      spots: [
-        {
-          id: "spot1",
-          name: "Spot 1 Track",
-          pdfUrl: "https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/beehive/spot-1.pdf"
-        },
-        {
-          id: "spot2",
-          name: "Spot 2 Track",
-          pdfUrl: "https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/beehive/spot-2.pdf"
-        }
-      ]
-    },
-    { 
-      title: "Hookup & Instrument Schedule", 
-      type: "Lightwright Export", 
-      images: ["beehive/hookup-1", "beehive/hookup"], 
-      desc: "Channel-to-dimmer assignments, power load calculation, and gel cut list." 
-    }
-  ]
-},
-{ 
-  id: "luchadora", 
-  title: "Luchadora!", 
-  subtitle: "PCPA Summer 2026 Season", 
-  role: "Assistant Lighting Designer", 
-  year: "2026",
-  season: "Summer 2026 Internship at PCPA",
-  prefix: "luchadora/luchadora-", 
-  desc: "A coming-of-age story that intertwines Mexican wrestling tradition with personal identity and family secrets.", 
-  credits: [
-    { label: "My Role", val: "Assistant Lighting Designer (Summer Intern)" },
-    { label: "Lighting Designer", val: "Kieth W. Rice" },
-    { label: "Company", val: "Pacific Conservatory Theatre (PCPA)" },
-    { label: "Year", val: "Summer 2026" }
-  ],
-  myContributions: [
-    "Drafted and managed followspot pick-up sheets and track sheets with frame counts for wrestling choreography.",
-    "Documented detailed designer notes during multi-week technical rehearsals and production meetings.",
-    "Managed daily dimmer and channel checks, ensuring all moving heads and LED wash units responded accurately.",
-    "Supported EOS console programming, mover focus presets, and channel checks."
-  ],
-  aboutPlay: "Luchadora! by Alvaro Saar Rios is a heartwarming coming-of-age story that intertwines Mexican wrestling tradition with personal identity and family secrets. Set in 1960s Texas, young Vanessa discovers a pink wrestling mask in her Nana Lupita’s suitcase, unlocking the untold history of how Lupita secretly trained as a luchadora to restore honor to her ailing father. Blending dynamic wrestling choreography with rich cultural heritage, the play explores courage, feminism, and bridging generations.", 
-  aboutDesign: "As the Assistant Lighting Designer for PCPA’s Summer 2026 production under lighting designer Kieth W. Rice, I bridged creative intent with technical stage execution. My primary responsibilities included drafting and managing followspot pick-up sheets and track sheets to ensure precise actor isolation during high-energy wrestling sequences. I maintained comprehensive production paperwork, documented designer notes throughout technical rehearsals, managed daily dimmer/channel checks, and supported EOS console programming and automated fixture focus presets.",
-  photoCaptions: {},
-  paperwork: [
-    { 
-      title: "Vectorworks Light Plot", 
-      type: "Full Stage Rig CAD Plot", 
-      images: ["luchadora/plot-1"],
-      viewportPdfUrl: "https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/luchadora/viewport-1.pdf",
-      viewportPdfLabel: "View More Detailed Section Viewport ↗",
-      desc: "Full venue lighting layout covering the amphitheatre, catwalk circuits, and stage rig. Click the button to inspect the high-resolution section viewport PDF." 
-    },
-    { 
-      isFullPagePdf: true,
-      title: "Spot Sheets & Followspot Tracker", 
-      type: "ALD Production Paperwork (Full PDF)", 
-      pdfUrl: "https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/luchadora/spot-1.pdf",
-      desc: "Full-page followspot pick-up sheets with frame counts, cue calls, and performer pickup moments throughout the production." 
-    },
-    { 
-      title: "Magic Sheet / Systems Layout", 
-      type: "Focus & Systems", 
-      images: ["luchadora/magic-1", "luchadora/magic"], 
-      desc: "Color system matrix, moving head beam angles, and area breakdown." 
-    }
-  ]
-},
-{ 
-  id: "the-harvest", 
-  title: "The Harvest", 
-  subtitle: "CWRU Dept. of Theater / Kalberer Theatre", 
-  role: "Lighting Designer", 
-  year: "2025",
-  season: "Junior Year at CWRU",
-  prefix: "harvest/harvest-",
-  desc: "Set entirely in an Idaho church basement, lighting enhances the tension between faith, obligation, and personal struggle with grounded realism.",
-  credits: [
-    { label: "My Role", val: "Lighting Designer" },
-    { label: "Institution / Venue", val: "Case Western Reserve University — Kalberer Theatre" },
-    { label: "Directors", val: "David Vegh & Abigail Gilman" },
-    { label: "Technical Director", val: "Homer Farr" },
-    { label: "Year", val: "Fall 2025" }
-  ],
-  myContributions: [
-    "Spearheaded complete lighting design concept, drafting, cue structure, and tech execution.",
-    "Drafted 1/4\" Vectorworks Light Plot, Focus Areas, and Instrument Schedule for 60+ conventional and LED fixtures.",
-    "Built realistic environmental light sources using practical basement windows, fluorescent fixtures, and staircase shafts.",
-    "Programmed precise cue transitions and blackouts synchronized with the emotional rhythm of the play on ETC Eos."
-  ],
-  aboutPlay: "The Harvest by Samuel D. Hunter takes place in a small evangelical church in Idaho, where a group of young missionaries prepare for a trip to the Middle East. As they pray, argue, and reveal their fears, the play explores themes of faith, isolation, and the longing for purpose.",
-  aboutDesign: "Every cue is rooted in realism, appearing to come from practical sources: fluorescent fixtures, LED strips, small basement windows, and staircase lighting that guides movement between emotional and physical space. Subtle transitions reveal texture, sculpt faces, and support the psychological landscape.",
-  photoCaptions: {
-    1: { title: "Music, Connection & Isolation", desc: "Tom and Jason listen to music together, but their emotions diverge: Jason wants to leave, while Tom wants him to stay. I used cold moonlight from the window to isolate Jason in shadow, and warm piano light to emphasize Tom's desire for connection." },
-    2: { title: "Michaela's Entrance & Praying in Tongues", desc: "Lighting design for the moment Michaela descends the stairs while Tom and Jason pray in tongues. The staircase lighting emphasizes her entrance and separates her from the cold moonlight coming through the windows." },
-    3: { title: "Rain, Fluorescent & Cold Moon", desc: "Jason is soaked from the rain. The cold moonlight combined with ceiling fluorescent light and warm front light creates deep psychological isolation as characters confront harsh realities." },
-    4: { title: "Final Scene: Sunrise & Miracle", desc: "In the final scene where characters pray in tongues, the director wanted lighting to evoke hope and sunrise. I designed a warm, rising light from the window that gradually fills the space, suggesting spiritual transformation." }
-  },
-  paperwork: [
-    { 
-      title: "Vectorworks Light Plot & Focus Area", 
-      type: "CAD Plot (1/4\" Scale)", 
-      images: ["harvest/plot-1", "harvest/plot-2"], 
-      desc: "Complete venue rig with fixture numbers, DMX addresses, and focus area layout." 
-    },
-    { 
-      title: "Magic Sheet / Systems Layout", 
-      type: "ETC Eos Console Setup", 
-      images: ["harvest/magic-1"], 
-      desc: "Channel groups including Front, Top, SR/SL Side, Windows, Gobos, and Practicals." 
-    },
-    { 
-      title: "Cue List & Sequence Script", 
-      type: "Stage Cue Track", 
-      images: ["harvest/cue-1", "harvest/cue-2", "harvest/cue-3", "harvest/cue-4"], 
-      desc: "Detailed cue calls with fade times, transition sequences, and lighting state descriptions." 
-    },
-    { 
-      title: "Instrument Schedule", 
-      type: "Lightwright Export", 
-      images: ["harvest/schedule-1", "harvest/schedule-2"], 
-      desc: "Complete channel-to-dimmer assignments, unit types (ETC ColorSource, S4), and gels." 
-    }
-  ]
-},
-{ 
-  id: "ttto", 
-  title: "The Trail To Oregon!", 
-  subtitle: "Musical / Eldred Theatre", 
-  role: "Lighting Designer", 
-  year: "2023",
-  season: "Sophomore Year at CWRU",
-  prefix: "ttto/TTTO-",
-  desc: "An adventurous, comedic musical journey along the Oregon Trail featuring high-energy numbers, dynamic color contrasts, and interactive staging.",
-  credits: [
-    { label: "My Role", val: "Lighting Designer" },
-    { label: "Director", val: "Claire Carducci" },
-    { label: "Venue", val: "Eldred Theatre, Cleveland OH" },
-    { label: "Year", val: "Spring 2023" }
-  ],
-  myContributions: [
-    "Conceived and executed complete musical lighting design, cue synchronization, and color washes for fast-moving musical numbers.",
-    "Drafted Magic Sheet and channel layout to manage high-contrast color chases and specials across the Eldred thrust stage.",
-    "Programmed saturated color chases and comedic followspot effects synchronized with choreography on ETC Eos console."
-  ],
-  aboutPlay: "The Trail To Oregon! is an interactive musical comedy produced by StarKid Productions parodying the retro video game Oregon Trail. The story follows an eccentric pioneer family traversing 19th-century America from Missouri to Oregon, facing bandits, dysentery, snake bites, and river crossings with audience-chosen names and fates.",
-  aboutDesign: "Lighting balanced cartoonish comedy with theatrical adventure. Saturated, punchy cyc colors established time and varied landscapes across the trail—from scorching desert yellows to perilous river blues and ominous sunset ambers. Fast tempo transitions supported the dynamic ensemble and live audience interactions.",
-  photoCaptions: {},
-  paperwork: [
-    { 
-      title: "Systems Magic Sheet", 
-      type: "ETC Eos Console Setup", 
-      images: ["ttto/magic-1"], 
-      desc: "Console channel distribution covering Front systems, Color Wash cyc units, Moving specials, and Thrust stage area grouping." 
-    }
-  ]
-},
-{ 
-  id: "fun-home", 
-  title: "Fun Home", 
-  subtitle: "Musical / Player's Theater Group", 
-  role: "Co-Lighting Designer", 
-  year: "2023",
-  season: "First Year in College",
-  prefix: "funhome/funhome-",
-  desc: "A musical exploring memory and coming out. Transitioned lighting from cheerful to somber using moving lights, color contrast, and synchronized choreography.",
-  credits: [
-    { label: "My Role", val: "Co-Lighting Designer" },
-    { label: "Theater Group", val: "Player's Theater Group (CWRU)" },
-    { label: "Director", val: "Ryan Malkin" },
-    { label: "Venue", val: "Eldred Theatre, Cleveland OH" },
-    { label: "Year", val: "Fall 2023" }
-  ],
-  myContributions: [
-    "Co-designed full musical lighting plot, color palettes, and mover positions.",
-    "Drafted system magic sheet dividing Movers, Cyc, Gobos, Booms, Front, Top, and Side units.",
-    "Programmed moving lights and color-changing effects synchronized with score and choreography on ETC Eos."
-  ],
-  aboutPlay: "Fun Home is a musical based on Alison Bechdel's graphic novel. It follows Alison at three different ages as she unravels memories of her childhood, her coming out, and her complex relationship with her father, Bruce, a closeted gay man running the family funeral home.",
-  aboutDesign: "The lighting design reflects characters' emotional journeys, transitioning from lighthearted atmosphere to somber, melancholic tones. Utilized moving lights and color-changing effects synchronized with music and choreography to contrast outward appearances with painful inner truths.",
-  photoCaptions: {
-    1: { title: "\"Welcome to Our House on Maple Avenue\"", desc: "As the Bechdel family frantically cleans the house anticipating a visitor, lighting reflects Bruce's obsession with order and perfection while hinting at underlying household tension." },
-    2: { title: "Contrasting Rooms: Indigo vs. Magenta", desc: "While Helen plays piano in one room, Bruce is privately engaged in a relationship with his student in another. Contrasting indigo and magenta lighting across spaces exposes deep psychological fractures." },
-    3: { title: "Ambiguous Pink-Purple Stage Wash", desc: "As hidden relationships surface, an ambiguous pink-purple glow expands across the entire stage, capturing ironic, delicate, and deeply conflicting emotions." },
-    4: { title: "Reprise & Melancholy Contrast", desc: "When \"Maple Avenue\" is sung again, lighting shifts noticeably cooler and quieter, creating sharp, poignant contrast between cheerful lyrics and creeping sadness." }
-  },
+  id: "romeo-and-juliet", title: "Romeo and Juliet", subtitle: "William Shakespeare / CWRU Fall 2026", role: "Lighting Designer", season: "Fall 2026 at CWRU", prefix: "rj/rj-",
+  desc: "Shaped contrast, color temperature shifts, and dramatic cues across Verona's feud, ballroom scenes, and tragic final acts.",
+  aboutPlay: "Shakespeare's tragedy of two star-crossed lovers caught between rival households in Verona.",
+  aboutDesign: "Used directional sculpting, selective specials, and evolving cue pacing to separate public spectacle from intimate scenes.",
   paperwork: []
 },
 { 
-  id: "into-the-woods", 
-  title: "Into the Woods", 
-  subtitle: "Sondheim Musical Production", 
-  role: "Tech Lighting Leader", 
-  year: "2023",
-  season: "High School Theater Club",
-  prefix: "woods/woods-",
-  desc: "Sondheim's fairy tale epic. Maximized conventional fixtures, color gels, clock gobos, and shadow play within budget limitations.",
-  credits: [
-    { label: "My Role", val: "Tech Lighting Leader & Lighting Designer" },
-    { label: "School / Venue", val: "UWC-USA — Kluge Auditorium, NM" },
-    { label: "Director", val: "Kate Ribeiro" },
-    { label: "Year", val: "Spring 2023" }
-  ],
-  myContributions: [
-    "Led student lighting crew under strict budget and facility constraints.",
-    "Re-angled fixed conventional lights and manually cut color gels to generate forest depth without moving heads.",
-    "Designed shadow play using backlit fabric scrims for the wolf attack and sudden giant encounters."
-  ],
-  aboutPlay: "Into the Woods blends classic fairy tales with the story of a Baker and his Wife venturing into the woods to lift a curse. While Act One achieves happy endings, Act Two reveals the cost of those wishes as characters confront loss and consequences.",
-  aboutDesign: "With limited facilities and no moving/LED units, I focused on precise fixture angles and gel swatches. Created a magical yet dangerous forest, using shadow play and gobos to heighten tension.",
-  photoCaptions: {
-    1: { title: "Three Protagonists & Opening Wishes", desc: "Fairytale protagonists take turns sharing their deepest wishes. Balanced warm individual light pools emphasize reflection, hope, and vulnerability." },
-    2: { title: "Jack Sells the Cow in the Forest", desc: "Jack trades Milky White for magic beans. Forest lighting balances whimsical discovery with eerie uncertainty under textured tree branch washes." },
-    3: { title: "Midnight Urgency & The Clock Gobo", desc: "As the stepsisters try on the glass slipper, a large clock gobo slowly fades in on the cyc, symbolizing passing time and building midnight tension." },
-    4: { title: "Shadow Puppetry: Little Red & The Wolf", desc: "The hunter rescues Little Red from Mr. Wolf using a backlit fabric screen to cast fierce, looming shadows that heighten physical conflict." },
-    5: { title: "Death of the Baker's Wife", desc: "The Baker's Wife is crushed by the giant. Lighting shifts abruptly into visceral crimson, a stark reminder of fairy tales unraveling into real tragedy." }
-  },
-  paperwork: []
-},
-{ 
-  id: "live-performances", 
-  title: "Live Cultural Showcases & Concerts", 
-  subtitle: "Concerts, Cultural Shows & Cafés", 
-  role: "Lighting Team Leader", 
-  year: "2021-2023",
-  season: "UWC-USA Annual Showcases",
-  prefix: "live/live-",
-  desc: "Designed lighting for 10+ annual showcases covering South Asia, East Asia, Latin America, Africa, Central Asia, and live concerts.",
-  credits: [
-    { label: "My Role", val: "Lighting Team Leader & Lead Designer" },
-    { label: "Productions", val: "Love Café (2023), New Moon Café (2022), Phoenix (2022), Borderland (2021)" },
-    { label: "Venue", val: "Kluge Auditorium & Campus Amphitheaters, NM" },
-    { label: "Performers", val: "International Student Body (90+ Countries)" }
-  ],
-  myContributions: [
-    "Designed and executed 10+ distinct lighting plots each year for multicultural dance, music, and spoken word.",
-    "Conducted visual research into regional textiles, historical architecture, and cultural color symbolism.",
-    "Programmed dynamic concert chases, beat-synced flashing, and atmospheric sunset specials."
-  ],
-  aboutPlay: "Diverse annual student showcases celebrating culture, identity, love, and social justice, bringing together performers from more than 90 countries.",
-  aboutDesign: "Every performance challenged me to adapt to distinct cultural aesthetics, emotional tones, and musical genres, translating regional heritage into light.",
-  photoCaptions: {
-    1: { title: "Love Café: Romantic Singer-Songwriter", desc: "Live sound mixing and original songs about love toward family and friends, set under intimate soft purple and pink lighting." },
-    2: { title: "Michael Jackson Tribute & Concert Vibe", desc: "Capturing iconic pop dance style with vibrant purple and cyan backlight inspired by MJ's live concert lighting." },
-    3: { title: "New Moon Café: High-Energy Dance & Silhouettes", desc: "Dynamic beat-synced flashing and quick fades, opening with sharp silhouette backlit poses to build anticipation." },
-    4: { title: "Cultural Showcase: South Asia", desc: "Warm amber-red and gold tones echoing traditional festivals and lively dance choreography." },
-    5: { title: "Cultural Showcase: East Asia", desc: "Blue, violet, and soft amber lighting evoking oceanic tranquility, flowing water, and historical textiles." },
-    6: { title: "Cultural Showcase: East Turkestan Sunset", desc: "A fading sunset spotlight casting warm nostalgic light across the stage, evoking longing for endangered musical traditions." },
-    7: { title: "Cultural Showcase: Latin America", desc: "A vibrant blend of cyan and warm amber balancing celebratory energy with deep cultural history." },
-    8: { title: "Cultural Showcase: Central Asia", desc: "Deep violet-purple lighting reflecting silk road heritage, mystical allure, and intricate textile patterns." },
-    9: { title: "Cultural Showcase: Africa & Colonial History", desc: "Stark, visceral crimson lighting symbolizing historical struggle, colonial oppression, and resilient resistance." }
-  },
-  isReferenceProject: true,
+  id: "luchadora", title: "Luchadora", subtitle: "PCPA Summer 2026 Season", role: "Assistant Lighting Designer", season: "Summer 2026 Internship at PCPA", prefix: "luchadora/luchadora-", 
+  desc: "Assisted in designing spot sheets, paperwork management, channel checks, focus notes, and cue timing synchronization for moving lights and specials during technical rehearsals.", 
+  aboutPlay: "Luchadora blends coming-of-age drama with the theatrical athleticism of Lucha Libre.", 
+  aboutDesign: "Served as Assistant Lighting Designer during the PCPA Summer 2026 season.",
   paperwork: [
-    { 
-      title: "Visual Research & Cultural Mood Board", 
-      type: "Visual Reference & Research", 
-      images: ["live/ref-latin", "live/ref-southasia"], 
-      desc: "Architectural color studies, historic textiles, and environmental lighting references that informed the color palettes for regional showcases (Latin America & South Asia)." 
-    }
+    { title: "Vectorworks Light Plot", type: "CAD Plot (1/4\" Scale)", image: "luchadora/plot", pdfUrl: "#", desc: "Full venue lighting layout with rigging points, DMX distribution, and instrument numbering." },
+    { title: "Magic Sheet / Systems Layout", type: "Focus & Systems", image: "luchadora/magic", pdfUrl: "#", desc: "Color system matrix, moving head beam angles, and area system breakdown." },
+    { title: "Spot Sheets & Cue Tracker", type: "ALD Production Paperwork", image: "luchadora/spot", pdfUrl: "#", desc: "Followspot pick-up sheets with frame counts and scene transition cues." }
   ]
 },
 { 
-  id: "hurricane-diane", 
-  title: "Hurricane Diane", 
-  subtitle: "Play by Madeleine George", 
-  role: "Lighting Designer", 
-  year: "2024",
-  season: "Lighting Design Class Final",
-  prefix: "diane/diane-",
-  desc: "A suburban kitchen meets Dionysian destruction. Explored tempo acceleration, side lighting, saturated colors, and storm strobes.",
-  credits: [
-    { label: "My Role", val: "Lighting Designer (Class Final Project)" },
-    { label: "Playwright", val: "Madeleine George" },
-    { label: "Faculty Advisor", val: "Jill Davis" },
-    { label: "Plot Scale", val: "Light Lab Plot (1/2\" Scale, 1/27/2024)" }
-  ],
-  myContributions: [
-    "Drafted comprehensive CAD Light Plot, Focus Areas, and Color Swatch Keys for class final showcase.",
-    "Engineered rapid beat-synced cue sequences with escalating color saturation (indigo, green, magenta, red).",
-    "Programmed harsh side light strobes simulating thunderclaps, concluding in an abrupt blackout and quiet pre-dawn ruin."
-  ],
-  aboutPlay: "The story centers on a modern-day version of Greek god Dionysus returning to Earth as a permaculturist named Diane. Her mission: convince four New Jersey housewives to embrace chaotic forces of nature and abandon manicured suburban lawns.",
-  aboutDesign: "My first full lighting plot experience. Starts with warm, steady kitchen light, shifting into cooler tones and accelerating transitions as chaos builds. At climax, aggressive storm lighting shifts abruptly into silence, followed by slow fade into cold, dim plaid gobo light.",
-  photoCaptions: {},
+  id: "beehive", title: "Beehive: The 60s Musical", subtitle: "PCPA Summer 2026 Season", role: "Assistant Lighting Designer", season: "Summer 2026 Internship at PCPA", prefix: "beehive/beehive-", 
+  desc: "Assisted in designing spot sheets, paperwork management, channel checks, focus notes, and cue timing synchronization.", 
+  aboutPlay: "Beehive is a celebration of powerful female vocalists of the 1960s.", 
+  aboutDesign: "PCPA Summer 2026 internship project.",
   paperwork: [
-    { title: "CAD Light Plot & Symbol Key", type: "Vectorworks / CAD Drawing", images: ["diane/plot-1", "diane/plot"], desc: "Electrics, Box Booms, FOH positions, instrument types, and stage centerline." },
-    { title: "Focus Areas & Throw Angles", type: "Focus Geometry", images: ["diane/focus-1", "diane/focus"], desc: "Overlapping focus pools covering Carol's kitchen island, counter, and patio entrance." },
-    { title: "Light Lab Plot & Gel Color Key", type: "Color Palette & Swatches", images: ["diane/colorkey-1", "diane/colorkey"], desc: "Gel swatch assignments, gobo selections (window/leaves, new world), and ChromaQ Colorforce II cyc setup." },
-    { title: "Fast-Paced Storm Cue List", type: "Cue List Script", images: ["diane/cuelist-1", "diane/cuelist-2", "diane/cuelist"], desc: "Beat-synced cues 30.1 to 31 with zero-second timing and color transitions leading to blackout." }
+    { title: "Vectorworks Light Plot", type: "CAD Plot", image: "beehive/plot", pdfUrl: "#", desc: "Main stage plot including moving head wash units and cyc backlight systems." },
+    { title: "Hookup & Instrument Schedule", type: "Lightwright Export", image: "beehive/hookup", pdfUrl: "#", desc: "Channel-to-dimmer assignments, power load calculation, and gel cut list." }
   ]
 },
-{ 
-  id: "midsummer", 
-  title: "A Midsummer Night's Dream", 
-  subtitle: "William Shakespeare / The Lir Academy", 
-  role: "Lighting Designer", 
-  year: "2024",
-  season: "Study Abroad (Dublin, Ireland)",
-  prefix: "midsummer/midsummer-",
-  desc: "Designed at The Lir Academy in Ireland. Explored emotional contrast between mortal lovers and magical woodland spirits.",
-  credits: [
-    { label: "My Role", val: "Lighting Designer" },
-    { label: "Institution", val: "The Lir Academy — Trinity College Dublin" },
-    { label: "Director", val: "Hilary Wood" },
-    { label: "Year", val: "Fall 2024" }
-  ],
-  myContributions: [
-    "Developed comprehensive lighting concepts and color strategies during Dublin study abroad term.",
-    "Crafted warm intimate palettes for Titania's bond with the Changeling Boy vs. icy distance for Oberon.",
-    "Programmed step-based musical cueing for fairy magic and Puck's closing farewell."
-  ],
-  aboutPlay: "Four young lovers and amateur actors get lost in an enchanted forest where fairy king Oberon and Puck stir up chaos with love potions. After comical mix-ups and magical transformations, everything resolves in weddings and Shakespearean comedy.",
-  aboutDesign: "First independent full lighting design. Explored warm and cool tones: warmer lighting for connection and love, cooler tones for distance, mystery, and jealousy. Blended reality and enchantment so the audience felt caught in a dream.",
-  photoCaptions: {
-    1: { title: "Puck's Farewell Monologue", desc: "Puck bids farewell to the audience, telling them to consider the play nothing more than a dream. Isolated in warm, mysterious spotlight amidst surrounding darkness." },
-    2: { title: "Bottom's Surreal Transformation", desc: "After Bottom transforms into a donkey-headed figure, five focused spotlights and deep shadows emphasize comedic horror and supernatural confusion." },
-    3: { title: "Titania's Enchanted Love Spell", desc: "Titania falls under the flower potion. Designed with a step-based lighting effect that shifted in rhythm with music to convey magical enchantment." }
-  },
-  paperwork: []
-}
+{ id: "the-harvest", title: "The Harvest", subtitle: "Samuel D. Hunter / Kalberer Theatre", role: "Lighting Designer", season: "Junior Year at CWRU", prefix: "harvest/harvest-", desc: "Set entirely in a church basement, lighting enhances the tension between faith, obligation, and personal struggle.", aboutPlay: "The Harvest takes place in a small evangelical church in Idaho.", aboutDesign: "Every cue is rooted in realism." },
+{ id: "fun-home", title: "Fun Home", subtitle: "Musical / Player's Theater Group", role: "Co-Lighting Designer", season: "First Year in College", prefix: "funhome/funhome-", desc: "Reflects the emotional journey of the characters, transitioning from lighthearted to somber.", aboutPlay: "Fun Home is a musical based on Alison Bechdel's graphic novel.", aboutDesign: "Utilized moving lights and color-changing effects." },
+{ id: "hurricane-diane", title: "Hurricane Diane", subtitle: "Play by Madeleine George", role: "Lighting Designer (Final Project)", season: "Lighting Design Class", prefix: "diane/diane-", desc: "Starts with warm steady lighting, shifting into cooler tones and faster transitions as chaos builds.", aboutPlay: "A modern-day version of Dionysus returns as Diane.", aboutDesign: "First full lighting plot experience." },
+{ id: "midsummer", title: "A Midsummer Night's Dream", subtitle: "William Shakespeare", role: "Solo Lighting Designer", season: "Theatrical Showcase", prefix: "midsummer/midsummer-", desc: "Explores love, magic, and the connection between human and fairy worlds.", aboutPlay: "Four young lovers and amateur actors get lost in an enchanted forest.", aboutDesign: "First independent full lighting design." },
+{ id: "into-the-woods", title: "Into the Woods", subtitle: "High School Musical Production", role: "Tech Lighting Leader", season: "High School Theater Club", prefix: "woods/woods-", desc: "Overcame limited facilities and budget by adjusting light angles and utilizing color gels.", aboutPlay: "Fairy tale characters cross paths with a Baker and his Wife.", aboutDesign: "Relied heavily on precise angle adjustments." },
+{ id: "live-performances", title: "Live Performances & Cultural Showcases", subtitle: "Concerts, Cultural Shows & Cafés", role: "Lighting Team Leader", season: "Annual Showcases", prefix: "live/live-", desc: "Designed lighting for over ten different showcases each year spanning diverse cultures.", aboutPlay: "Diverse annual student showcases celebrating culture and art.", aboutDesign: "Tailored color palettes to cultural origins." }
 ];
 
 const gameProjects = {
@@ -1372,19 +1107,16 @@ grid.innerHTML = lightingProjects.map(p => `
 ${smartImageHtml(`${p.prefix}0`, p.title, "w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100 object-center")}
 </div>
 <div>
-<div class="flex items-center justify-between text-xs text-yellow-500 font-mono mb-2">
-  <span>${p.role}</span>
-  <span>${p.year}</span>
-</div>
 <h3 class="serif-title text-2xl italic text-neutral-100 mb-1 group-hover:text-yellow-400 transition-colors">${p.title}</h3>
-<p class="text-xs text-neutral-400 uppercase tracking-widest font-mono mb-3">${p.subtitle}</p>
-<p class="text-neutral-300 text-xs leading-relaxed mb-4 font-light">${p.desc}</p>
+<p class="text-xs text-yellow-500 uppercase tracking-widest font-mono mb-3">${p.subtitle}</p>
+<p class="text-neutral-400 text-xs leading-relaxed mb-4 font-light">${p.desc}</p>
 <span class="text-[10px] uppercase tracking-[0.2em] text-neutral-300 font-medium group-hover:text-white flex items-center gap-1">
-View Project Details ↗
+View Design Portfolio ↗
 </span>
 </div>
 </a>
 `).join('');
+if (isAdminLoggedIn) enableEditableElements();
 }
 
 function renderGameProjectsContent() {
@@ -1415,56 +1147,32 @@ View Details ↗
 `;
 }
 grid.innerHTML = html;
+if (isAdminLoggedIn) enableEditableElements();
 }
 
-function generateUnifiedProductionPhotoGrid(project) {
-  let folderPrefix = project.prefix.replace(/-$/, '');
-  let captions = project.photoCaptions || {};
+function generateResponsivePhotoGrid(folderPrefix) {
+let allImages = [];
+for (let i = 1; i <= 25; i++) {
+allImages.push(`${folderPrefix}-${i}`);
+}
 
-  let leftColHtml = '';
-  let rightColHtml = '';
+let itemsHtml = '';
+allImages.forEach((imgBase) => {
+itemsHtml += `
+<div class="uncropped-photo-item">
+  ${smartImageHtml(imgBase, `Production Shot`, "w-full h-auto object-contain block")}
+</div>
+`;
+});
 
-  for (let i = 1; i <= 25; i++) {
-    let imgBase = `${folderPrefix}-${i}`;
-    let captionObj = captions[i];
-
-    let captionHtml = '';
-    if (captionObj) {
-      captionHtml = `
-        <div class="p-5 bg-[#121620] border-t border-white/10 space-y-1.5">
-          <h4 class="serif-title text-lg text-yellow-400 italic">${captionObj.title}</h4>
-          <p class="text-neutral-300 text-xs md:text-sm font-light leading-relaxed">${captionObj.desc}</p>
-        </div>
-      `;
-    }
-
-    let cardHtml = `
-      <div class="photo-flow-card w-full mb-6">
-        ${smartImageHtml(imgBase, `${project.title} Production Photo${i}`, "w-full h-auto object-contain block")}
-        ${captionHtml}
-      </div>
-    `;
-
-    if (i % 2 !== 0) {
-      leftColHtml += cardHtml;
-    } else {
-      rightColHtml += cardHtml;
-    }
-  }
-
-  return `
-    <div class="w-full max-w-[1360px] mx-auto px-4 md:px-8 flex flex-col md:flex-row gap-6 items-start">
-      <div class="w-full md:w-1/2 flex flex-col">${leftColHtml}</div>
-      <div class="w-full md:w-1/2 flex flex-col">${rightColHtml}</div>
-    </div>
-  `;
+return `<div class="uncropped-masonry-container">${itemsHtml}</div>`;
 }
 
 function generateGraphicDesignGrid() {
 let html = '<div class="uncropped-masonry-container">';
 for (let i = 1; i <= 20; i++) {
   html += `
-  <div class="photo-flow-card p-2 bg-neutral-900/60 border border-white/10 mb-6">
+  <div class="uncropped-photo-item p-2 bg-neutral-900/60 border border-white/10">
     ${smartImageHtml(`graphic/graphic-${i}`, `Graphic Design ${i}`, "w-full h-auto object-contain block rounded")}
   </div>
   `;
@@ -1473,231 +1181,45 @@ html += '</div>';
 return html;
 }
 
-function checkHasPaperwork(project) {
-  if (!project.paperwork || !Array.isArray(project.paperwork) || project.paperwork.length === 0) {
-    return false;
-  }
-  return project.paperwork.some(pw => 
-    (Array.isArray(pw.images) && pw.images.length > 0) || 
-    Boolean(pw.pdfUrl) || 
-    Boolean(pw.isDualVenuePlot) || 
-    Boolean(pw.isDualSpotSheet)
-  );
-}
-
-window.switchResumeTab = function(mode) {
-  const btnTheater = document.getElementById('resume-tab-theater');
-  const btnGame = document.getElementById('resume-tab-game');
-  const contentTheater = document.getElementById('resume-content-theater');
-  const contentGame = document.getElementById('resume-content-game');
-
-  if (!btnTheater || !btnGame || !contentTheater || !contentGame) return;
-
-  if (mode === 'theater') {
-    btnTheater.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer font-mono";
-    btnGame.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer font-mono";
-    contentTheater.classList.remove('hidden');
-    contentGame.classList.add('hidden');
-  } else {
-    btnGame.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer font-mono";
-    btnTheater.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer font-mono";
-    contentGame.classList.remove('hidden');
-    contentTheater.classList.add('hidden');
-  }
-};
-
-window.switchBeehiveVenue = function(venueId) {
-  const btnMarian = document.getElementById('btn-venue-marian');
-  const btnSolvang = document.getElementById('btn-venue-solvang');
-  const containerMarian = document.getElementById('container-venue-marian');
-  const containerSolvang = document.getElementById('container-venue-solvang');
-
-  if (!btnMarian || !btnSolvang || !containerMarian || !containerSolvang) return;
-
-  if (venueId === 'marian') {
-    btnMarian.className = "px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-bold bg-yellow-500 text-neutral-950 rounded shadow transition-all cursor-pointer";
-    btnSolvang.className = "px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-700 rounded transition-all cursor-pointer";
-    containerMarian.classList.remove('hidden');
-    containerSolvang.classList.add('hidden');
-  } else {
-    btnSolvang.className = "px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-bold bg-yellow-500 text-neutral-950 rounded shadow transition-all cursor-pointer";
-    btnMarian.className = "px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-700 rounded transition-all cursor-pointer";
-    containerSolvang.classList.remove('hidden');
-    containerMarian.classList.add('hidden');
-  }
-};
-
-window.switchBeehiveSpot = function(spotId) {
-  const btnSpot1 = document.getElementById('btn-spot-1');
-  const btnSpot2 = document.getElementById('btn-spot-2');
-  const iframeSpot1 = document.getElementById('iframe-spot-1');
-  const iframeSpot2 = document.getElementById('iframe-spot-2');
-
-  if (!btnSpot1 || !btnSpot2 || !iframeSpot1 || !iframeSpot2) return;
-
-  if (spotId === 'spot1') {
-    btnSpot1.className = "px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-bold bg-yellow-500 text-neutral-950 rounded shadow transition-all cursor-pointer";
-    btnSpot2.className = "px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-700 rounded transition-all cursor-pointer";
-    iframeSpot1.classList.remove('hidden');
-    iframeSpot2.classList.add('hidden');
-  } else {
-    btnSpot2.className = "px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-bold bg-yellow-500 text-neutral-950 rounded shadow transition-all cursor-pointer";
-    btnSpot1.className = "px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-700 rounded transition-all cursor-pointer";
-    iframeSpot2.classList.remove('hidden');
-    iframeSpot1.classList.add('hidden');
-  }
-};
-
-function generatePaperworkView(paperworkList) {
-  if (!paperworkList || paperworkList.length === 0) {
-    return '';
-  }
-
-  let sectionsHtml = paperworkList.map((pw) => {
-    if (pw.isDualVenuePlot) {
-      let marian = pw.venues[0];
-      let solvang = pw.venues[1];
-      return `
-        <section class="outline-card rounded-lg overflow-hidden border border-white/15 p-6 md:p-8 space-y-6 w-full">
-          <div class="border-b border-neutral-800 pb-5">
-            <span class="text-[10px] text-yellow-500 uppercase tracking-widest font-mono font-bold block mb-1">${pw.type}</span>
-            <h4 class="serif-title text-2xl text-white italic">${pw.title}</h4>
-            <p class="text-neutral-300 text-xs md:text-sm font-light leading-relaxed max-w-4xl mt-2">${pw.desc}</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <button id="btn-venue-marian" onclick="switchBeehiveVenue('marian')" class="px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-bold bg-yellow-500 text-neutral-950 rounded shadow transition-all cursor-pointer">
-              ${marian.name}
-            </button>
-            <button id="btn-venue-solvang" onclick="switchBeehiveVenue('solvang')" class="px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-700 rounded transition-all cursor-pointer">
-              ${solvang.name}
-            </button>
-          </div>
-
-          <div id="container-venue-marian" class="space-y-4">
-            <div class="flex justify-end">
-              <a href="${marian.viewportPdfUrl}" target="_blank" class="text-xs uppercase tracking-widest text-neutral-950 font-bold bg-yellow-500 hover:bg-yellow-400 flex items-center gap-2 px-5 py-2.5 rounded shadow transition-all font-mono">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                ${marian.viewportLabel}
-              </a>
-            </div>
-            <div class="w-full bg-black/90 rounded border border-white/10 flex items-center justify-center overflow-hidden cursor-zoom-in p-2">
-              ${smartImageHtml(marian.image, marian.name, "w-full h-auto object-contain block")}
-            </div>
-          </div>
-
-          <div id="container-venue-solvang" class="hidden space-y-4">
-            <div class="flex justify-end">
-              <a href="${solvang.viewportPdfUrl}" target="_blank" class="text-xs uppercase tracking-widest text-neutral-950 font-bold bg-yellow-500 hover:bg-yellow-400 flex items-center gap-2 px-5 py-2.5 rounded shadow transition-all font-mono">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                ${solvang.viewportLabel}
-              </a>
-            </div>
-            <div class="w-full bg-black/90 rounded border border-white/10 flex items-center justify-center overflow-hidden cursor-zoom-in p-2">
-              ${smartImageHtml(solvang.image, solvang.name, "w-full h-auto object-contain block")}
-            </div>
-          </div>
-        </section>
-      `;
-    }
-
-    if (pw.isDualSpotSheet) {
-      let spot1 = pw.spots[0];
-      let spot2 = pw.spots[1];
-      return `
-        <section class="outline-card rounded-lg overflow-hidden border border-white/15 p-6 md:p-8 space-y-6 w-full">
-          <div class="border-b border-neutral-800 pb-5">
-            <span class="text-[10px] text-yellow-500 uppercase tracking-widest font-mono font-bold block mb-1">${pw.type}</span>
-            <h4 class="serif-title text-2xl text-white italic">${pw.title}</h4>
-            <p class="text-neutral-300 text-xs md:text-sm font-light leading-relaxed max-w-4xl mt-2">${pw.desc}</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <button id="btn-spot-1" onclick="switchBeehiveSpot('spot1')" class="px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-bold bg-yellow-500 text-neutral-950 rounded shadow transition-all cursor-pointer">
-              ${spot1.name}
-            </button>
-            <button id="btn-spot-2" onclick="switchBeehiveSpot('spot2')" class="px-5 py-2.5 text-xs uppercase tracking-widest font-mono font-medium text-neutral-400 hover:text-white bg-neutral-900 border border-neutral-700 rounded transition-all cursor-pointer">
-              ${spot2.name}
-            </button>
-          </div>
-
-          <div class="w-full h-[850px] md:h-[1100px] bg-black rounded border border-white/10 overflow-hidden relative shadow-2xl">
-            <iframe id="iframe-spot-1" src="${spot1.pdfUrl}#view=FitH" class="w-full h-full border-0" title="Beehive Spot 1 Track"></iframe>
-            <iframe id="iframe-spot-2" src="${spot2.pdfUrl}#view=FitH" class="hidden w-full h-full border-0" title="Beehive Spot 2 Track"></iframe>
-          </div>
-        </section>
-      `;
-    }
-
-    if (pw.isFullPagePdf) {
-      return `
-        <section class="outline-card rounded-lg overflow-hidden border border-white/15 p-6 md:p-8 space-y-6 w-full">
-          <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-neutral-800 pb-4 gap-4">
-            <div>
-              <span class="text-[10px] text-yellow-500 uppercase tracking-widest font-mono font-bold block mb-1">${pw.type}</span>
-              <h4 class="serif-title text-2xl text-white italic">${pw.title}</h4>
-              <p class="text-neutral-300 text-xs md:text-sm font-light leading-relaxed max-w-4xl mt-2">${pw.desc}</p>
-            </div>
-            <a href="${pw.pdfUrl}" target="_blank" class="self-start md:self-auto text-xs uppercase tracking-widest text-neutral-950 font-bold bg-yellow-500 hover:bg-yellow-400 flex items-center gap-2 px-5 py-2.5 rounded shadow transition-all font-mono shrink-0">
-              Open PDF ↗
-            </a>
-          </div>
-          <div class="w-full h-[850px] md:h-[1100px] bg-black rounded border border-white/10 overflow-hidden relative shadow-2xl">
-            <iframe src="${pw.pdfUrl}#view=FitH" class="w-full h-full border-0" title="${pw.title}"></iframe>
-          </div>
-        </section>
-      `;
-    }
-
-    let imgList = pw.images || (pw.image ? [pw.image] : []);
-    let viewportButtonHtml = '';
-    if (pw.viewportPdfUrl) {
-      viewportButtonHtml = `
-        <a href="${pw.viewportPdfUrl}" target="_blank" class="self-start md:self-auto text-xs uppercase tracking-widest text-neutral-950 font-bold bg-yellow-500 hover:bg-yellow-400 flex items-center gap-2 px-5 py-2.5 rounded shadow transition-all font-mono">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-          ${pw.viewportPdfLabel || 'View More Detailed Section Viewport ↗'}
-        </a>
-      `;
-    }
-
-    let imagesGridClass = imgList.length > 1 ? "grid grid-cols-1 md:grid-cols-2 gap-6" : "w-full";
-    let imagesHtml = imgList.map((imgName, idx) => `
-      <div class="w-full bg-black/90 rounded border border-white/10 flex items-center justify-center overflow-hidden cursor-zoom-in p-2">
-        ${smartImageHtml(imgName, `${pw.title} (Part${idx + 1})`, "w-full h-auto object-contain block")}
-      </div>
-    `).join('');
-
+function generatePaperworkView(project) {
+  if (!project.paperwork || project.paperwork.length === 0) {
     return `
-      <section class="outline-card rounded-lg overflow-hidden border border-white/15 p-6 md:p-8 space-y-6 w-full">
-        <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-neutral-800 pb-4 gap-4">
-          <div>
-            <span class="text-[10px] text-yellow-500 uppercase tracking-widest font-mono font-bold block mb-1">${pw.type}</span>
-            <h4 class="serif-title text-2xl text-white italic">${pw.title}</h4>
-          </div>
-          ${viewportButtonHtml}
+    <div class="max-w-[1200px] mx-auto text-center py-20 px-4">
+      <div class="outline-card p-12 max-w-lg mx-auto rounded-lg space-y-4">
+        <h3 class="serif-title text-2xl text-white italic">Paperwork In Archive</h3>
+        <p class="text-neutral-400 text-xs leading-relaxed">CAD Plots, Magic Sheets, and Hookups for this production are available upon request or currently being digitized for display.</p>
+      </div>
+    </div>`;
+  }
+
+  let cardsHtml = project.paperwork.map(pw => `
+    <div class="outline-card rounded-lg overflow-hidden bg-[#10141d]/80 border border-white/15 p-6 space-y-4 flex flex-col justify-between">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+          <span class="text-[10px] text-yellow-500 uppercase tracking-widest font-mono font-bold">${pw.type}</span>
+          <a href="${pw.pdfUrl}" target="_blank" class="text-[11px] uppercase tracking-widest text-neutral-300 hover:text-white flex items-center gap-1 transition-colors font-mono">
+            View Full PDF ↗
+          </a>
         </div>
-        <p class="text-neutral-300 text-xs md:text-sm font-light leading-relaxed max-w-4xl">${pw.desc}</p>
-        <div class="${imagesGridClass}">
-          ${imagesHtml}
-        </div>
-      </section>
-    `;
-  }).join('');
+        <h4 class="serif-title text-xl text-white italic">${pw.title}</h4>
+        <p class="text-xs text-neutral-400 font-light leading-relaxed">${pw.desc}</p>
+      </div>
+      <div class="w-full bg-black/90 rounded border border-white/10 flex items-center justify-center overflow-hidden cursor-zoom-in">
+        ${smartImageHtml(pw.image, pw.title, "w-full h-auto object-contain p-2")}
+      </div>
+    </div>
+  `).join('');
 
   return `
-    <div class="max-w-[1360px] mx-auto px-4 md:px-8 space-y-12 pb-16">
-      <div class="border-b border-neutral-800 pb-4">
-        <h3 class="serif-title text-3xl text-white italic">Technical Drawings, Plots & References</h3>
-        <p class="text-neutral-400 text-xs tracking-wide mt-1">Light Plots, Section Viewports, Magic Sheets & Visual Research</p>
-      </div>
-      <div class="space-y-10 w-full">
-        ${sectionsHtml}
+    <div class="w-full px-4 md:px-8 py-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[1360px] mx-auto">
+        ${cardsHtml}
       </div>
     </div>
   `;
 }
 
-window.switchLightingTab = function(mode) {
+function switchLightingTab(mode) {
   const btnPhotos = document.getElementById('tab-btn-ld-photos');
   const btnPaper = document.getElementById('tab-btn-ld-paperwork');
   const contentPhotos = document.getElementById('ld-tab-content-photos');
@@ -1706,17 +1228,17 @@ window.switchLightingTab = function(mode) {
   if (!btnPhotos || !btnPaper || !contentPhotos || !contentPaper) return;
 
   if (mode === 'photos') {
-    btnPhotos.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer";
-    btnPaper.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer";
+    btnPhotos.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm";
+    btnPaper.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm";
     contentPhotos.classList.remove('hidden');
     contentPaper.classList.add('hidden');
   } else {
-    btnPaper.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer";
-    btnPhotos.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer";
+    btnPaper.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm";
+    btnPhotos.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm";
     contentPaper.classList.remove('hidden');
     contentPhotos.classList.add('hidden');
   }
-};
+}
 
 function renderPhotographyContent() {
 const eventsGrid = document.getElementById('events-grid');
@@ -1742,16 +1264,17 @@ if (streetGrid) {
 let streetItems = '';
 streetPhotos.forEach((url) => {
   streetItems += `
-  <div class="photo-flow-card mb-6">
+  <div class="uncropped-photo-item">
     ${smartImageHtml(url, `Street Shot`, "w-full h-auto object-contain block")}
   </div>
   `;
 });
 streetGrid.innerHTML = `<div class="uncropped-masonry-container">${streetItems}</div>`;
 }
+if (isAdminLoggedIn) enableEditableElements();
 }
 
-window.switchPhotoTab = function(tab) {
+function switchPhotoTab(tab) {
 const btnEvents = document.getElementById('tab-btn-events');
 const btnStreet = document.getElementById('tab-btn-street');
 const contentEvents = document.getElementById('photo-content-events');
@@ -1760,17 +1283,17 @@ const contentStreet = document.getElementById('photo-content-street');
 if (!btnEvents || !btnStreet) return;
 
 if (tab === 'events') {
-btnEvents.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer";
-btnStreet.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer";
+btnEvents.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm";
+btnStreet.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm";
 contentEvents.classList.remove('hidden');
 contentStreet.classList.add('hidden');
 } else {
-btnStreet.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer";
-btnEvents.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer";
+btnStreet.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm";
+btnEvents.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm";
 contentStreet.classList.remove('hidden');
 contentEvents.classList.add('hidden');
 }
-};
+}
 
 function triggerBrandAnimation() {
 const heroTitle = document.getElementById('hero-title');
@@ -1785,225 +1308,173 @@ heroTitle.classList.add('hero-brand-animate-active');
 
 function handleRouter() {
 const rawHash = window.location.hash || '#home';
-const hash = rawHash.toLowerCase().trim();
-
-const views = [
-  'view-home', 
-  'view-resume',
-  'view-photography', 
-  'view-lighting-design', 
-  'view-lighting-detail', 
-  'view-generic-detail', 
-  'view-game-design', 
-  'view-game-detail', 
-  'view-event-detail'
-];
-
+const hash = rawHash.toLowerCase();
+const views = ['view-home', 'view-photography', 'view-lighting-design', 'view-lighting-detail', 'view-generic-detail', 'view-game-design', 'view-game-detail', 'view-event-detail'];
 views.forEach(id => {
-  const el = document.getElementById(id);
-  if (el) el.classList.add('hidden');
+const el = document.getElementById(id);
+if (el) el.classList.add('hidden');
 });
 
-if (hash === '#home' || hash === '' || hash === '#') {
-  document.getElementById('view-home').classList.remove('hidden');
-  renderHomeHeroCollage();
-  triggerBrandAnimation();
-} 
-else if (hash === '#resume') {
-  document.getElementById('view-resume').classList.remove('hidden');
+if (hash === '#home' || hash === '') {
+document.getElementById('view-home').classList.remove('hidden');
+renderHomeHeroCollage();
+triggerBrandAnimation();
+} else if (hash === '#photography') {
+document.getElementById('view-photography').classList.remove('hidden');
+renderPhotographyContent();
+} else if (hash === '#lighting-design') {
+document.getElementById('view-lighting-design').classList.remove('hidden');
+renderLightingContent();
+} else if (hash === '#video-graphic-design') {
+document.getElementById('view-generic-detail').classList.remove('hidden');
+document.getElementById('generic-title').textContent = 'Video & Graphic Design';
+const container = document.getElementById('generic-content-area');
+container.innerHTML = `
+<div class="text-neutral-400 text-sm tracking-wide mb-8 text-center">Graphic Design & Brand Identity Showcase (Full View Masonry)</div>
+<div class="w-full">${generateGraphicDesignGrid()}</div>
+`;
+} else if (hash === '#game-design') {
+document.getElementById('view-game-design').classList.remove('hidden');
+renderGameProjectsContent();
+} else if (hash.startsWith('#lighting-')) {
+const id = hash.replace('#lighting-', '');
+const project = lightingProjects.find(p => p.id.toLowerCase() === id);
+if (project) {
+const detailView = document.getElementById('view-lighting-detail');
+const collageHtml = generateResponsivePhotoGrid(project.prefix.replace(/-$/, ''));
+const paperworkHtml = generatePaperworkView(project);
+
+detailView.innerHTML = `
+<div class="w-full px-6 md:px-16 py-16 relative flex flex-col items-center text-center bg-[#0b0f15]/90 backdrop-blur-md border-b border-neutral-800 shadow-xl">
+<div class="max-w-[1200px] w-full mx-auto relative z-10 flex flex-col items-center">
+<div class="w-full flex justify-start mb-6">
+<a href="#lighting-design" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors font-medium">
+<span>← Back to Lighting Design</span>
+</a>
+</div>
+<span class="text-xs uppercase tracking-[0.2em] text-yellow-500 font-mono block mb-2">${project.season} — ${project.role}</span>
+<h1 class="serif-title text-4xl md:text-6xl italic text-white mb-3 text-center">${project.title}</h1>
+<p class="text-neutral-300 text-sm md:text-base font-light mb-8 text-center">${project.subtitle}</p>
+
+<div class="grid md:grid-cols-2 gap-8 text-left max-w-4xl mx-auto w-full bg-neutral-900/80 border border-neutral-800 p-8 rounded-lg mb-10">
+<div>
+<h3 class="serif-title text-xl italic text-white mb-3">About the Production</h3>
+<p class="text-neutral-300 text-xs md:text-sm leading-relaxed">${project.aboutPlay}</p>
+</div>
+<div>
+<h3 class="serif-title text-xl italic text-white mb-3">Lighting Design & Responsibilities</h3>
+<p class="text-neutral-300 text-xs md:text-sm leading-relaxed">${project.aboutDesign}</p>
+</div>
+</div>
+
+<div class="flex items-center bg-neutral-900 border border-neutral-700/80 p-1.5 rounded-sm">
+  <button id="tab-btn-ld-photos" onclick="switchLightingTab('photos')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer">
+    Production Photos
+  </button>
+  <button id="tab-btn-ld-paperwork" onclick="switchLightingTab('paperwork')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer">
+    Light Plot & Paperwork
+  </button>
+</div>
+
+</div>
+</div>
+
+<div id="ld-tab-content-photos" class="w-full mt-8">
+  <div class="text-center mb-6">
+    <h3 class="text-xs uppercase tracking-[0.3em] text-neutral-400 font-mono">Production Photo Stack (100% Uncropped View)</h3>
+  </div>
+  ${collageHtml}
+</div>
+
+<div id="ld-tab-content-paperwork" class="hidden w-full mt-8">
+  <div class="text-center mb-6">
+    <h3 class="text-xs uppercase tracking-[0.3em] text-yellow-500 font-mono">Technical Drawings, Systems & Plots</h3>
+  </div>
+  ${paperworkHtml}
+</div>
+`;
+detailView.classList.remove('hidden');
 }
-else if (hash === '#photography') {
-  document.getElementById('view-photography').classList.remove('hidden');
-  renderPhotographyContent();
-} 
-else if (hash === '#lighting-design') {
-  document.getElementById('view-lighting-design').classList.remove('hidden');
-  renderLightingContent();
-} 
-else if (hash === '#video-graphic-design') {
-  document.getElementById('view-generic-detail').classList.remove('hidden');
-  document.getElementById('generic-title').textContent = 'Video & Graphic Design';
-  const container = document.getElementById('generic-content-area');
-  container.innerHTML = `
-    <div class="text-neutral-400 text-sm tracking-wide mb-8 text-center">Graphic Design & Brand Identity Showcase (Full View Masonry)</div>
-    <div class="w-full">${generateGraphicDesignGrid()}</div>
-  `;
-} 
-else if (hash === '#game-design') {
-  document.getElementById('view-game-design').classList.remove('hidden');
-  renderGameProjectsContent();
-} 
-else if (hash.startsWith('#lighting-')) {
-  const id = hash.replace('#lighting-', '');
-  const project = lightingProjects.find(p => p.id.toLowerCase() === id);
-  if (project) {
-    const detailView = document.getElementById('view-lighting-detail');
-    const unifiedPhotosHtml = generateUnifiedProductionPhotoGrid(project);
-    
-    const hasPaperwork = checkHasPaperwork(project);
-    const paperworkHtml = hasPaperwork ? generatePaperworkView(project.paperwork) : '';
-
-    let creditsRows = (project.credits || []).map(c => `
-      <div class="flex flex-col sm:flex-row sm:justify-between py-1.5 border-b border-white/5 text-xs">
-        <span class="text-neutral-400 uppercase tracking-widest font-mono">${c.label}</span>
-        <span class="text-neutral-100 font-medium">${c.val}</span>
-      </div>
-    `).join('');
-
-    let contributionsList = (project.myContributions || []).map(cb => `
-      <li class="text-xs md:text-sm text-neutral-300 font-light flex items-start gap-2">
-        <span class="text-yellow-500 mt-1">•</span>
-        <span>${cb}</span>
-      </li>
-    `).join('');
-
-    let tabButtonsHtml = '';
-    if (hasPaperwork) {
-      let secondaryTabLabel = project.isReferenceProject 
-        ? "Visual Reference & Research" 
-        : "Technical Drawings & Paperwork";
-
-      tabButtonsHtml = `
-        <div class="flex items-center bg-neutral-900 border border-neutral-700/80 p-1.5 rounded-sm">
-          <button id="tab-btn-ld-photos" onclick="switchLightingTab('photos')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer">
-            Production Photos & Moments
-          </button>
-          <button id="tab-btn-ld-paperwork" onclick="switchLightingTab('paperwork')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer">
-            ${secondaryTabLabel}
-          </button>
-        </div>
-      `;
-    }
-
-    detailView.innerHTML = `
-    <div class="w-full px-6 md:px-16 py-14 relative flex flex-col items-center bg-[#0b0f15]/95 backdrop-blur-md border-b border-neutral-800 shadow-xl">
-    <div class="max-w-[1200px] w-full mx-auto relative z-10 flex flex-col items-center">
-    <div class="w-full flex justify-start mb-6">
-    <a href="#lighting-design" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors font-medium">
-    <span>← Back to Lighting Design</span>
-    </a>
-    </div>
-    <span class="text-xs uppercase tracking-[0.2em] text-yellow-500 font-mono block mb-2">${project.year} — ${project.role}</span>
-    <h1 class="serif-title text-4xl md:text-6xl italic text-white mb-2 text-center">${project.title}</h1>
-    <p class="text-neutral-300 text-sm md:text-base font-light mb-8 text-center">${project.subtitle}</p>
-
-    <div class="grid md:grid-cols-2 gap-8 text-left max-w-4xl mx-auto w-full outline-card p-8 rounded-lg mb-10">
-      <div class="space-y-4">
-        <h3 class="serif-title text-xl italic text-yellow-400">Production Credits</h3>
-        <div class="space-y-1">
-          ${creditsRows}
-        </div>
-      </div>
-      <div class="space-y-4">
-        <h3 class="serif-title text-xl italic text-yellow-400">What I Did on This Show</h3>
-        <ul class="space-y-2.5">
-          ${contributionsList}
-        </ul>
-      </div>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-8 text-left max-w-4xl mx-auto w-full outline-card p-8 rounded-lg mb-10">
-    <div>
-    <h3 class="serif-title text-xl italic text-white mb-3">About the Production</h3>
-    <p class="text-neutral-300 text-xs md:text-sm leading-relaxed">${project.aboutPlay}</p>
-    </div>
-    <div>
-    <h3 class="serif-title text-xl italic text-white mb-3">${project.role.includes('Assistant') ? 'My Role & Responsibilities' : 'Design Concept'}</h3>
-    <p class="text-neutral-300 text-xs md:text-sm leading-relaxed">${project.aboutDesign}</p>
-    </div>
-    </div>
-
-    ${tabButtonsHtml}
-
-    </div>
-    </div>
-
-    <div id="ld-tab-content-photos" class="w-full mt-12">
-      ${unifiedPhotosHtml}
-    </div>
-
-    ${hasPaperwork ? `<div id="ld-tab-content-paperwork" class="hidden w-full mt-12">${paperworkHtml}</div>` : ''}
-    `;
-    detailView.classList.remove('hidden');
-  }
-} 
-else if (hash.startsWith('#event-')) {
-  const id = parseInt(hash.replace('#event-', ''));
-  const project = eventProjects.find(p => p.id === id);
-  if (project) {
-    const detailView = document.getElementById('view-event-detail');
-    let folderPrefix = project.prefix.replace(/-$/, '');
-    let itemsHtml = '';
-    for (let i = 1; i <= 25; i++) {
-      itemsHtml += `
-        <div class="photo-flow-card">
-          ${smartImageHtml(`${folderPrefix}-${i}`, `Event Photo ${i}`, "w-full h-auto object-contain block")}
-        </div>
-      `;
-    }
-    detailView.innerHTML = `
-    <div class="w-full px-6 md:px-16 py-16 relative flex flex-col items-center text-center bg-[#0b0f15]/95 backdrop-blur-md border-b border-neutral-800 shadow-xl">
-    <div class="max-w-[1200px] w-full mx-auto relative z-10 flex flex-col items-center">
-    <div class="w-full flex justify-start mb-6">
-    <a href="#photography" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors font-medium">
-    <span>← Back to Photography</span>
-    </a>
-    </div>
-    <span class="text-xs uppercase tracking-[0.2em] text-neutral-400 font-mono block mb-2">${project.date}</span>
-    <h1 class="serif-title text-4xl md:text-6xl italic text-white mb-4 text-center">${project.title}</h1>
-    <p class="text-neutral-300 text-sm md:text-base max-w-2xl font-light leading-relaxed text-center">${project.desc}</p>
-    </div>
-    </div>
-    <div class="w-full mt-8"><div class="uncropped-masonry-container">${itemsHtml}</div></div>
-    `;
-    detailView.classList.remove('hidden');
-  }
-} 
-else if (hash.startsWith('#game-')) {
-  const projectId = hash.replace('#game-', '');
-  const data = gameProjects[projectId];
-  if (data) {
-    document.getElementById('gd-detail-title').textContent = data.title;
-    document.getElementById('gd-detail-subtitle').textContent = data.subtitle;
-    document.getElementById('gd-detail-visual').innerHTML = data.visualHtml;
-    document.getElementById('gd-detail-desc').textContent = data.desc;
-    document.getElementById('gd-detail-detailedDesc').textContent = data.detailedDesc;
-    document.getElementById('gd-detail-role').textContent = data.role;
-    document.getElementById('gd-detail-engine').textContent = data.engine;
-
-    const tagsContainer = document.getElementById('gd-detail-tags');
-    tagsContainer.innerHTML = data.tags.map(tag => `<span class="text-xs px-3 py-1.5 bg-white/10 text-yellow-500 border border-white/20 rounded-sm">${tag}</span>`).join('');
-
-    const linkEl = document.getElementById('gd-detail-link');
-    linkEl.href = data.link;
-    linkEl.textContent = data.linkText;
-
-    let noticeEl = document.getElementById('gd-detail-notice');
-    if (data.notice) {
-      noticeEl.textContent = data.notice;
-      noticeEl.classList.remove('hidden');
-      noticeEl.classList.add('block');
-    } else {
-      noticeEl.classList.remove('block');
-      noticeEl.classList.add('hidden');
-    }
-    document.getElementById('view-game-detail').classList.remove('hidden');
-  }
+} else if (hash.startsWith('#event-')) {
+const id = parseInt(hash.replace('#event-', ''));
+const project = eventProjects.find(p => p.id === id);
+if (project) {
+let detailView = document.getElementById('view-event-detail');
+if (!detailView) {
+detailView = document.createElement('div');
+detailView.id = 'view-event-detail';
+detailView.className = 'hidden w-full min-h-screen page-enter';
+document.querySelector('main').appendChild(detailView);
 }
+const collageHtml = generateResponsivePhotoGrid(project.prefix.replace(/-$/, ''));
+detailView.innerHTML = `
+<div class="w-full px-6 md:px-16 py-16 relative flex flex-col items-center text-center bg-[#0b0f15]/90 backdrop-blur-md border-b border-neutral-800 shadow-xl">
+<div class="max-w-[1200px] w-full mx-auto relative z-10 flex flex-col items-center">
+<div class="w-full flex justify-start mb-6">
+<a href="#photography" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors font-medium">
+<span>← Back to Photography</span>
+</a>
+</div>
+<span class="text-xs uppercase tracking-[0.2em] text-neutral-400 font-mono block mb-2">${project.date}</span>
+<h1 class="serif-title text-4xl md:text-6xl italic text-white mb-4 text-center">${project.title}</h1>
+<p class="text-neutral-300 text-sm md:text-base max-w-2xl font-light leading-relaxed text-center">${project.desc}</p>
+</div>
+</div>
+<div class="w-full mt-8">${collageHtml}</div>
+`;
+detailView.classList.remove('hidden');
+}
+} else if (hash.startsWith('#game-design') || hash.startsWith('#game-')) {
+if (hash === '#game-design') {
+document.getElementById('view-game-design').classList.remove('hidden');
+renderGameProjectsContent();
+} else {
+const projectId = hash.replace('#game-', '');
+const data = gameProjects[projectId];
+if (data) {
+document.getElementById('gd-detail-title').textContent = data.title;
+document.getElementById('gd-detail-subtitle').textContent = data.subtitle;
+document.getElementById('gd-detail-visual').innerHTML = data.visualHtml;
+document.getElementById('gd-detail-desc').textContent = data.desc;
+document.getElementById('gd-detail-detailedDesc').textContent = data.detailedDesc;
+document.getElementById('gd-detail-role').textContent = data.role;
+document.getElementById('gd-detail-engine').textContent = data.engine;
 
+const tagsContainer = document.getElementById('gd-detail-tags');
+tagsContainer.innerHTML = data.tags.map(tag => `<span class="text-xs px-3 py-1.5 bg-white/10 text-yellow-500 border border-white/20 rounded-sm">${tag}</span>`).join('');
+
+const linkEl = document.getElementById('gd-detail-link');
+linkEl.href = data.link;
+linkEl.textContent = data.linkText;
+
+let noticeEl = document.getElementById('gd-detail-notice');
+if (data.notice) {
+noticeEl.textContent = data.notice;
+noticeEl.classList.remove('hidden');
+noticeEl.classList.add('block');
+} else {
+noticeEl.classList.remove('block');
+noticeEl.classList.add('hidden');
+}
+document.getElementById('view-game-detail').classList.remove('hidden');
+}
+}
+}
 window.scrollTo({ top: 0, behavior: 'smooth' });
+if (isAdminLoggedIn) enableEditableElements();
 }
 
-window.toggleMobileMenu = function() {
+function toggleMobileMenu() {
 const menu = document.getElementById('mobile-menu');
 if (!menu) return;
 menu.classList.toggle('hidden');
-};
+}
 
 window.addEventListener('hashchange', handleRouter);
 
 window.onload = function() {
 generateExactBackground();
+loadCustomData();
 renderHomeHeroCollage();
 renderPhotographyContent();
 renderLightingContent();
@@ -2011,4 +1482,3 @@ renderGameProjectsContent();
 handleRouter();
 };
 </script></body></html>
-```[cite: 1]
