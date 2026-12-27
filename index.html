@@ -1,1484 +1,1142 @@
-<!DOCTYPE html><html lang="en" class="dark"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMANDA HSU — Portfolio</title>
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Oswald:wght@400;500;700&family=Rajdhani:wght@300;400;500;600;700&family=VT323&display=swap" rel="stylesheet">
-<style>
-body {
-font-family: 'Inter', sans-serif;
-background-color: #0b0f15;
-color: #f3f4f6;
-overflow-x: hidden;
-margin: 0;
-}
-.serif-title { font-family: 'Playfair Display', serif; }
-.font-hero { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMANDA HSU — Creative Portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Oswald:wght@400;500;700&family=Rajdhani:wght@300;400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f15;
+      color: #f3f4f6;
+      overflow-x: hidden;
+      margin: 0;
+    }
+    .serif-title { font-family: 'Playfair Display', serif; }
+    .font-hero { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+    .gd-body { font-family: 'Rajdhani', sans-serif; }
+    .font-retro { font-family: 'VT323', monospace; }
 
-@keyframes drift {
-0% { transform: translate(0px, 0px) scale(1); }
-100% { transform: translate(var(--move-x), var(--move-y)) scale(1.05); }
-}
-.particle {
-position: absolute;
-border-radius: 50%;
-pointer-events: none;
-mix-blend-mode: screen;
-animation: drift var(--duration) ease-in-out infinite alternate;
-}
+    /* Background floating particles */
+    @keyframes drift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(var(--move-x), var(--move-y)) scale(1.05); }
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      animation: drift var(--duration) ease-in-out infinite alternate;
+    }
 
-@keyframes stereoGlow {
-0% {
-transform: perspective(600px) translateZ(0px) rotateX(0deg);
-filter: brightness(1) drop-shadow(0 4px 35px rgba(0,0,0,0.95));
-letter-spacing: normal;
-}
-50% {
-transform: perspective(600px) translateZ(45px) rotateX(-4deg);
-filter: brightness(1.4) drop-shadow(0 15px 35px rgba(218, 165, 32, 0.6));
-letter-spacing: 0.02em;
-}
-100% {
-transform: perspective(600px) translateZ(0px) rotateX(0deg);
-filter: brightness(1) drop-shadow(0 4px 35px rgba(0,0,0,0.95));
-letter-spacing: normal;
-}
-}
+    /* Hero title animation */
+    @keyframes stereoGlow {
+      0% {
+        transform: perspective(600px) translateZ(0px) rotateX(0deg);
+        filter: brightness(1) drop-shadow(0 4px 35px rgba(0, 0, 0, 0.95));
+        letter-spacing: normal;
+      }
+      50% {
+        transform: perspective(600px) translateZ(45px) rotateX(-4deg);
+        filter: brightness(1.4) drop-shadow(0 15px 35px rgba(218, 165, 32, 0.6));
+        letter-spacing: 0.02em;
+      }
+      100% {
+        transform: perspective(600px) translateZ(0px) rotateX(0deg);
+        filter: brightness(1) drop-shadow(0 4px 35px rgba(0, 0, 0, 0.95));
+        letter-spacing: normal;
+      }
+    }
+    .hero-brand-animation {
+      display: inline-block;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease;
+    }
+    .hero-brand-animate-active {
+      animation: stereoGlow 3s ease-in-out forwards;
+    }
 
-.hero-brand-animation {
-display: inline-block;
-transform-style: preserve-3d;
-transition: transform 0.3s ease;
-}
-.hero-brand-animate-active {
-animation: stereoGlow 3s ease-in-out forwards;
-}
+    /* Card and panel styles */
+    .outline-card {
+      background: rgba(11, 15, 21, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+    .outline-card:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(15, 20, 28, 0.95);
+    }
+    .gd-card {
+      background: rgba(15, 18, 24, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+    .gd-card:hover {
+      border-color: rgba(218, 165, 32, 0.5);
+      background: rgba(22, 26, 35, 0.95);
+    }
+    .glass-panel {
+      background: rgba(15, 18, 24, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
+    }
 
-.outline-card {
-background: rgba(20, 25, 30, 0.4);
-backdrop-filter: blur(12px);
--webkit-backdrop-filter: blur(12px);
-border: 1px solid rgba(255, 255, 255, 0.15);
-box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-transition: all 0.3s ease;
-}
-.outline-card:hover {
-border: 1px solid rgba(255, 255, 255, 0.35);
-background: rgba(255, 255, 255, 0.05);
-backdrop-filter: blur(16px);
--webkit-backdrop-filter: blur(16px);
-}
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FFF8DC 0%, #F0E68C 30%, #DAA520 70%, #B8860B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 15px rgba(218, 165, 32, 0.3));
+    }
 
-.page-enter {
-animation: fadeSlideUp 0.6s ease-out forwards;
-}
-@keyframes fadeSlideUp {
-from { opacity: 0; transform: translateY(20px); }
-to { opacity: 1; transform: translateY(0); }
-}
+    .page-enter { animation: fadeSlideUp 0.6s ease-out forwards; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cursor-blink { animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
 
-.gd-body { font-family: 'Rajdhani', sans-serif; }
-.font-retro { font-family: 'VT323', monospace; }
+    /* Uncropped masonry gallery */
+    .uncropped-masonry-container {
+      column-count: 3;
+      column-gap: 16px;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (max-width: 1024px) {
+      .uncropped-masonry-container { column-count: 2; column-gap: 12px; }
+    }
+    @media (max-width: 640px) {
+      .uncropped-masonry-container { column-count: 1; column-gap: 8px; padding: 0 10px; }
+    }
+    .uncropped-photo-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      background: #0e1219;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .uncropped-photo-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(218, 165, 32, 0.5);
+    }
+    .uncropped-photo-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
 
-.text-gold-gradient {
-background: linear-gradient(135deg, #FFF8DC 0%, #F0E68C 30%, #DAA520 70%, #B8860B 100%);
--webkit-background-clip: text;
-background-clip: text;
-color: transparent;
-filter: drop-shadow(0 0 15px rgba(218, 165, 32, 0.3));
-}
-
-.cursor-blink { animation: blink 1s step-end infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-
-.gd-card {
-background: rgba(25, 25, 25, 0.8);
-border: 1px solid rgba(255, 255, 255, 0.2);
-transition: all 0.3s ease;
-}
-.gd-card:hover {
-border-color: rgba(218, 165, 32, 0.5);
-background: rgba(35, 35, 35, 0.9);
-}
-
-.glass-panel {
-background: rgba(25, 25, 25, 0.95);
-backdrop-filter: blur(16px);
-border: 1px solid rgba(255, 255, 255, 0.25);
-box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
-}
-
-.uncropped-masonry-container {
-column-count: 3;
-column-gap: 16px;
-width: 100%;
-max-width: 1360px;
-margin: 0 auto;
-padding: 0 16px;
-}
-@media (max-width: 1024px) {
-.uncropped-masonry-container { column-count: 2; column-gap: 12px; }
-}
-@media (max-width: 640px) {
-.uncropped-masonry-container { column-count: 1; column-gap: 8px; padding: 0 10px; }
-}
-
-.uncropped-photo-item {
-break-inside: avoid;
-margin-bottom: 16px;
-background: #0e1219;
-border: 1px solid rgba(255, 255, 255, 0.1);
-border-radius: 4px;
-overflow: hidden;
-cursor: zoom-in;
-transition: transform 0.25s ease, border-color 0.25s ease;
-}
-.uncropped-photo-item:hover {
-transform: translateY(-3px);
-border-color: rgba(218, 165, 32, 0.5);
-}
-.uncropped-photo-item img {
-width: 100%;
-height: auto;
-display: block;
-object-fit: contain;
-}
-
-#home-hero-grid {
-display: grid;
-grid-template-columns: repeat(6, 1fr);
-column-gap: 0px;
-row-gap: 28px;
-width: 100%;
-max-width: 1500px;
-margin: 0 auto;
-padding: 0 24px;
-}
-@media (max-width: 1280px) {
-#home-hero-grid { grid-template-columns: repeat(4, 1fr); }
-}
-@media (max-width: 768px) {
-#home-hero-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-.canvas-draggable-photo {
-position: relative;
-display: inline-block;
-user-select: none;
-touch-action: none;
-}
-.canvas-draggable-photo.editing-active {
-cursor: grab;
-outline: 2px dashed #DAA520;
-outline-offset: 4px;
-}
-.canvas-draggable-photo.editing-active:active {
-cursor: grabbing;
-}
-
-.resize-handle {
-display: none;
-position: absolute;
-background: #DAA520;
-border: 2px solid #fff;
-z-index: 30;
-}
-.canvas-draggable-photo.editing-active .resize-handle {
-display: block;
-}
-.handle-tl { width: 12px; height: 12px; top: -6px; left: -6px; cursor: nwse-resize; border-radius: 50%; }
-.handle-tr { width: 12px; height: 12px; top: -6px; right: -6px; cursor: nesw-resize; border-radius: 50%; }
-.handle-bl { width: 12px; height: 12px; bottom: -6px; left: -6px; cursor: nesw-resize; border-radius: 50%; }
-.handle-br { width: 12px; height: 12px; bottom: -6px; right: -6px; cursor: nwse-resize; border-radius: 50%; }
-.handle-t { height: 8px; top: -4px; left: 12px; right: 12px; cursor: ns-resize; }
-.handle-b { height: 8px; bottom: -4px; left: 12px; right: 12px; cursor: ns-resize; }
-.handle-l { width: 8px; left: -4px; top: 12px; bottom: 12px; cursor: ew-resize; }
-.handle-r { width: 8px; right: -4px; top: 12px; bottom: 12px; cursor: ew-resize; }
-
-.delete-elem-btn {
-display: none;
-position: absolute;
-top: -12px;
-right: -12px;
-width: 26px;
-height: 26px;
-background: #dc2626;
-color: #fff;
-border-radius: 50%;
-border: 2px solid #fff;
-font-size: 14px;
-font-weight: bold;
-align-items: center;
-justify-content: center;
-cursor: pointer;
-z-index: 40;
-box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-}
-.canvas-draggable-photo.editing-active .delete-elem-btn,
-.outline-card.editing-active .delete-elem-btn,
-.gd-card.editing-active .delete-elem-btn {
-display: flex;
-}
-</style></head>
+    /* Home hero collage grid */
+    #home-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      row-gap: 28px;
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (max-width: 1280px) {
+      #home-hero-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 768px) {
+      #home-hero-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
 <body class="min-h-screen relative flex flex-col justify-between selection:bg-neutral-800 selection:text-white">
 
-<div id="bg-canvas" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
-
-<!-- 頂部編輯控制列 -->
-<div id="admin-floating-bar" class="hidden fixed top-4 right-4 z-50 bg-yellow-600/90 text-black px-5 py-2 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-4 text-xs font-bold uppercase tracking-widest">
-<span>⚡ Cloud Sync Edit Mode</span>
-<button onclick="saveAllChanges()" class="bg-black text-white px-3 py-1 rounded hover:bg-neutral-800 cursor-pointer">Save to Cloud</button>
-<button onclick="openAdminModal()" class="bg-neutral-900 text-white px-3 py-1 rounded hover:bg-black cursor-pointer">Add Project</button>
-<button onclick="logoutAdmin()" class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 cursor-pointer">Logout</button>
-</div>
-
-<!-- 圖片裁減九宮格 Modal -->
-<div id="crop-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-<div class="glass-panel p-6 rounded-lg max-w-lg w-full relative space-y-4">
-<div class="flex justify-between items-center border-b border-neutral-800 pb-3">
-<h3 class="serif-title text-xl text-white italic">Photo Crop Studio (Rule of Thirds)</h3>
-<button onclick="closeCropModal()" class="text-neutral-400 hover:text-white text-lg">✕</button>
-</div>
-<p class="text-xs text-neutral-400">Drag sliders below or preview framing using the 3x3 grid overlay.</p>
-<div id="crop-preview-container" class="w-full h-64 bg-black relative overflow-hidden rounded border border-neutral-700 flex items-center justify-center">
-<img id="crop-preview-img" src="" alt="Crop Target" class="w-full h-full object-cover transition-all">
-<div class="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none">
-<div class="border-r border-b border-white/30"></div>
-<div class="border-r border-b border-white/30"></div>
-<div class="border-b border-white/30"></div>
-<div class="border-r border-b border-white/30"></div>
-<div class="border-r border-b border-white/30"></div>
-<div class="border-b border-white/30"></div>
-<div class="border-r border-b border-white/30"></div>
-<div class="border-r border-b border-white/30"></div>
-<div></div>
-</div>
-</div>
-<div class="space-y-3">
-<div>
-<label class="block text-[10px] text-neutral-400 uppercase tracking-widest mb-1">Zoom / Scale</label>
-<input type="range" id="crop-zoom-range" min="1" max="2" step="0.05" value="1" oninput="updateCropZoom(this.value)" class="w-full accent-yellow-600">
-</div>
-<div>
-<label class="block text-[10px] text-neutral-400 uppercase tracking-widest mb-1">Object Fit Mode</label>
-<div class="flex gap-2">
-<button onclick="setCropFit('cover')" class="flex-1 bg-neutral-800 hover:bg-neutral-700 text-xs py-2 rounded text-white">Cover (Fill)</button>
-<button onclick="setCropFit('contain')" class="flex-1 bg-neutral-800 hover:bg-neutral-700 text-xs py-2 rounded text-white">Contain (Fit)</button>
-</div>
-</div>
-</div>
-<button onclick="applyCropChanges()" class="w-full bg-yellow-600 text-black font-bold py-3 uppercase text-xs tracking-widest hover:bg-white transition-colors">Apply & Save Crop</button>
-</div>
-</div>
-
-<!-- 圖片放大 LightBox 燈箱 Modal -->
-<div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out" onclick="closeLightbox()">
-<button onclick="closeLightbox()" class="absolute top-6 right-6 text-neutral-400 hover:text-white text-3xl font-light z-50 focus:outline-none">✕</button>
-<img id="lightbox-img" src="" alt="Zoomed Image" class="max-w-[92vw] max-h-[92vh] object-contain rounded shadow-2xl" onclick="event.stopPropagation()">
-</div>
-
-<!-- 秘密解鎖登入彈窗 -->
-<div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-<div class="glass-panel p-8 rounded-lg max-w-md w-full relative">
-<button onclick="closeAdminLogin()" class="absolute top-4 right-4 text-neutral-400 hover:text-white">✕</button>
-<h3 class="serif-title text-2xl text-white mb-4 italic">Supabase Admin Login</h3>
-<p class="text-xs text-neutral-400 mb-6 uppercase tracking-widest">Enter your Supabase admin email & password.</p>
-<input type="email" id="admin-email-input" placeholder="Admin Email" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm mb-4 rounded focus:outline-none focus:border-yellow-500">
-<input type="password" id="admin-passcode-input" placeholder="Password" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm mb-4 rounded focus:outline-none focus:border-yellow-500">
-<button onclick="verifySupabaseAdmin()" class="w-full bg-yellow-600 text-black font-bold py-3 uppercase text-xs tracking-widest hover:bg-white transition-colors cursor-pointer">Authenticate Securely</button>
-</div>
-</div>
-
-<!-- 新增專案彈窗面板 -->
-<div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col p-6 md:p-12 overflow-y-auto">
-<div class="max-w-4xl mx-auto w-full space-y-12">
-<div class="flex justify-between items-center border-b border-neutral-800 pb-6">
-<h2 class="serif-title text-3xl text-white italic">Add New Project</h2>
-<button onclick="closeAdminModal()" class="bg-neutral-800 text-white px-4 py-2 text-xs uppercase tracking-widest hover:bg-neutral-700">Close</button>
-</div>
-
-<div class="glass-panel p-8 rounded-lg space-y-6">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div>
-<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Select Category</label>
-<select id="new-proj-category" onchange="toggleCategoryFields()" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
-<option value="photography-event">Photography (Event)</option>
-<option value="photography-street">Photography (Street)</option>
-<option value="lighting">Lighting Design</option>
-<option value="video-graphic">Video & Graphic Design</option>
-<option value="game">Game Design</option>
-</select>
-</div>
-<div>
-<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Project Title</label>
-<input type="text" id="new-proj-title" placeholder="e.g. Spring Showcase 2026" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="meta-fields-container">
-<div>
-<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Date / Season / Role</label>
-<input type="text" id="new-proj-date" placeholder="e.g. Spring 2026" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
-</div>
-<div>
-<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Subtitle / Engine</label>
-<input type="text" id="new-proj-subtitle" placeholder="e.g. Unity / C#" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
-</div>
-</div>
-<div>
-<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Description / Details</label>
-<textarea id="new-proj-desc" placeholder="Brief description..." class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded h-24"></textarea>
-</div>
-<div>
-<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Upload Cover Image</label>
-<input type="file" id="new-proj-cover" accept="image/*" class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
-</div>
-<div id="gallery-upload-container">
-<label class="block text-xs text-neutral-400 uppercase tracking-widest mb-2">Upload Gallery Photos (Multiple)</label>
-<input type="file" id="new-proj-images" accept="image/*" multiple class="w-full bg-neutral-900 border border-neutral-700 p-3 text-white text-sm rounded">
-</div>
-<button onclick="saveNewProject()" class="w-full bg-yellow-600 text-black font-bold py-4 uppercase text-xs tracking-widest hover:bg-white transition-colors">Publish Project</button>
-</div>
-</div>
-</div>
-
-<header id="global-header" class="relative z-20 w-full px-6 md:px-12 py-8 flex items-center justify-between transition-colors bg-[#0b0f15]/90 backdrop-blur-md border-b border-neutral-800/50">
-<a href="#home" class="serif-title text-xl md:text-2xl tracking-widest text-neutral-100 flex items-center gap-2 hover:opacity-80 transition-opacity">
-AMANDA HSU
-</a>
-<nav class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-[11px] tracking-[0.15em] xl:tracking-[0.2em] text-neutral-300 uppercase font-medium whitespace-nowrap">
-<a href="#home" class="transition-colors hover:text-white">Home</a>
-<a href="#lighting-design" class="transition-colors hover:text-white">Lighting Design</a>
-<a href="#photography" class="transition-colors hover:text-white">Photography</a>
-<a href="#video-graphic-design" class="transition-colors hover:text-white">Video & Graphic Design</a>
-<a href="#game-design" class="transition-colors hover:text-yellow-500">Game Design</a>
-</nav>
-<button onclick="toggleMobileMenu()" class="lg:hidden text-neutral-300 focus:outline-none p-2 hover:text-white transition-colors">
-<svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 6h16M4 12h16m-7 6h7"></path>
-</svg>
-</button>
-</header>
-
-<div id="mobile-menu" class="hidden fixed inset-0 z-50 bg-[#0b0f15]/95 backdrop-blur-xl flex flex-col justify-center items-center space-y-8 text-sm uppercase tracking-[0.255em]">
-<button onclick="toggleMobileMenu()" class="absolute top-8 right-8 text-neutral-400 hover:text-white text-xl">✕ Close</button>
-<a href="#home" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Home</a>
-<a href="#lighting-design" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Lighting Design</a>
-<a href="#photography" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Photography</a>
-<a href="#video-graphic-design" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Video & Graphic Design</a>
-<a href="#game-design" onclick="toggleMobileMenu()" class="text-yellow-500">Game Design</a>
-</div>
-
-<main class="relative z-10 flex-grow w-full flex flex-col justify-center">
-
-<div id="view-home" class="w-full page-enter space-y-16">
-<section class="relative w-full h-[850px] md:h-[1100px] overflow-hidden flex items-center justify-center bg-black">
-<div id="home-hero-grid" class="absolute inset-0 opacity-80 filter brightness-95 pointer-events-none"></div>
-<div class="absolute inset-0 bg-gradient-to-t from-[#0b0f15] via-[#0b0f15]/20 to-[#0b0f15]/10 pointer-events-none"></div>
-
-<div class="relative z-10 text-center px-4 space-y-3">
-<h1 id="hero-title" class="serif-title text-6xl md:text-8xl lg:text-9xl italic tracking-wider text-white hero-brand-animation" style="text-shadow: 0 4px 35px rgba(0,0,0,0.95), 0 2px 15px rgba(0,0,0,0.9);">
-Amanda Hsu
-</h1>
-<p class="text-xs md:text-sm tracking-[0.5em] uppercase text-neutral-200 font-mono font-medium" style="text-shadow: 0 2px 20px rgba(0,0,0,0.95);">
-Design Portfolio
-</p>
-</div>
-</section>
-
-<!-- 四大專案類別導覽卡片（Lighting Design 與 Photography 已對調） -->
-<div class="max-w-[1200px] mx-auto px-6 md:px-12 w-full pb-12">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 w-full">
-<a href="#lighting-design" class="group outline-card rounded-sm p-10 transition-all duration-500 cursor-pointer flex flex-col justify-center items-center h-[280px] md:h-[320px] block">
-<h2 class="serif-title text-4xl lg:text-[42px] italic text-neutral-100 mb-4 group-hover:scale-105 transition-transform duration-500">Lighting Design</h2>
-<span class="text-[9px] tracking-[0.3em] text-neutral-400 uppercase group-hover:text-white transition-colors flex items-center gap-2">Explore <span class="text-sm font-light">↗</span></span>
-</a>
-<a href="#photography" class="group outline-card rounded-sm p-10 transition-all duration-500 cursor-pointer flex flex-col justify-center items-center h-[280px] md:h-[320px] block">
-<h2 class="serif-title text-4xl lg:text-[42px] italic text-neutral-100 mb-4 group-hover:scale-105 transition-transform duration-500">Photography</h2>
-<span class="text-[9px] tracking-[0.3em] text-neutral-400 uppercase group-hover:text-white transition-colors flex items-center gap-2">Explore <span class="text-sm font-light">↗</span></span>
-</a>
-<a href="#video-graphic-design" class="group outline-card rounded-sm p-10 transition-all duration-500 cursor-pointer flex flex-col justify-center items-center h-[280px] md:h-[320px] block">
-<h2 class="serif-title text-4xl lg:text-[42px] italic text-neutral-100 mb-4 text-center group-hover:scale-105 transition-transform duration-500 leading-tight">Video & Graphic<br>Design</h2>
-<span class="text-[9px] tracking-[0.3em] text-neutral-400 uppercase group-hover:text-white transition-colors flex items-center gap-2 mt-2">Explore <span class="text-sm font-light">↗</span></span>
-</a>
-<a href="#game-design" class="group outline-card rounded-sm p-10 transition-all duration-500 cursor-pointer flex flex-col justify-center items-center h-[280px] md:h-[320px] hover:border-yellow-600/50 block">
-<h2 class="serif-title text-4xl lg:text-[42px] italic text-neutral-100 mb-4 group-hover:scale-105 transition-transform duration-500 group-hover:text-yellow-500">Game Design</h2>
-<span class="text-[9px] tracking-[0.3em] text-neutral-400 uppercase group-hover:text-yellow-500 transition-colors flex items-center gap-2">Explore <span class="text-sm font-light">↗</span></span>
-</a>
-</div>
-</div>
-</div>
-
-<div id="view-photography" class="hidden w-full max-w-[1360px] mx-auto px-4 md:px-8 py-8 page-enter">
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 pb-6 border-b border-neutral-800">
-<div>
-<a href="#home" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors mb-4">
-<span>← Back to Home</span>
-</a>
-<h1 class="serif-title text-4xl md:text-5xl italic text-neutral-100">Photography Projects</h1>
-</div>
-
-<div class="flex items-center bg-neutral-900 border border-neutral-800 p-1 rounded-sm self-start md:self-auto">
-<button id="tab-btn-events" onclick="switchPhotoTab('events')" class="px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer">
-event photography
-</button>
-<button id="tab-btn-street" onclick="switchPhotoTab('street')" class="px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer">
-street photography
-</button>
-</div>
-</div>
-
-<div id="photo-content-events" class="space-y-12">
-<p class="text-neutral-400 text-sm tracking-wide mb-6">Organized as "One Project = One Event" for deep visual storytelling.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="events-grid"></div>
-</div>
-
-<div id="photo-content-street" class="hidden space-y-6">
-<p class="text-neutral-400 text-sm tracking-wide mb-4 text-center">Capturing candid moments and urban geometry from city streets (100% Uncropped View).</p>
-<div id="street-grid"></div>
-</div>
-</div>
-
-<div id="view-lighting-design" class="hidden w-full max-w-[1200px] mx-auto px-6 md:px-12 py-8 page-enter">
-<a href="#home" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors mb-6">
-<span>← Back to Home</span>
-</a>
-<div class="border-b border-neutral-800 pb-6 mb-12">
-<h1 class="serif-title text-4xl md:text-5xl italic text-neutral-100 mb-2">Lighting Design & Technical Portfolio</h1>
-<p class="text-neutral-400 text-sm tracking-wide">Theatrical Lighting, Light Plots, Magic Sheets, Spot Sheets, and Professional Internships</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="lighting-projects-grid"></div>
-</div>
-
-<div id="view-lighting-detail" class="hidden w-full page-enter"></div>
-<div id="view-event-detail" class="hidden w-full page-enter"></div>
-
-<div id="view-generic-detail" class="hidden space-y-8 page-enter w-full">
-<div class="max-w-[1360px] mx-auto px-4 md:px-8 w-full">
-<a href="#home" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors">
-<span>← Back to Home</span>
-</a>
-<div class="border-b border-neutral-800 pb-6 mt-4">
-<h1 id="generic-title" class="serif-title text-4xl md:text-5xl italic text-neutral-100"></h1>
-</div>
-</div>
-<div id="generic-content-area" class="w-full mt-4"></div>
-</div>
-
-<div id="view-game-design" class="hidden gd-body max-w-[1200px] mx-auto px-6 md:px-12 w-full page-enter">
-<a href="#home" class="mb-12 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-neutral-400 hover:text-yellow-500 transition-colors font-bold block">
-<span>← Back to Main Portfolio</span>
-</a>
-
-<div class="flex flex-col items-start md:items-center text-left md:text-center px-4 mb-32">
-<h2 class="text-yellow-600 font-bold tracking-[0.4em] text-sm mb-6 uppercase animate-pulse">Portfolio 2026</h2>
-<h1 class="text-6xl md:text-8xl font-hero font-bold mb-6 text-white leading-none uppercase drop-shadow-2xl">
-Technical <br class="hidden md:block" />
-<span class="text-gold-gradient block md:inline-block mt-2 tracking-wide">Game Designer</span>
-</h1>
-<p class="text-xl md:text-2xl text-neutral-200 max-w-3xl mx-auto leading-relaxed mb-10 font-light tracking-wide">
-Bridging the gap between Engineering & Art.
-</p>
-<div class="flex justify-start md:justify-center flex-wrap gap-6 text-neutral-300 text-xs font-bold tracking-[0.2em] uppercase font-hero opacity-80">
-<span>C# / C++ / Python</span>
-<span>Unity & Unreal Engine</span>
-<span>Systems Architecture</span>
-<span>Gameplay Scripting</span>
-<span>Tools Programming</span>
-</div>
-</div>
-
-<div class="mb-16 border-b border-white/10 pb-6">
-<h2 class="text-4xl md:text-5xl font-hero font-bold text-white uppercase mb-2">Selected Works</h2>
-<p class="text-neutral-300 font-light text-lg">Systems, Tools, and Gameplay</p>
-</div>
-
-<div class="grid gap-16" id="game-projects-grid"></div>
-</div>
-
-<div id="view-game-detail" class="hidden gd-body pb-20 max-w-[1200px] mx-auto px-6 md:px-12 w-full page-enter">
-<a href="#game-design" class="mb-8 text-neutral-200 hover:text-white flex items-center gap-2 text-sm uppercase tracking-widest font-bold transition-colors mt-8 inline-flex">
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-Back to Projects
-</a>
-
-<div class="grid md:grid-cols-5 gap-12">
-<div class="md:col-span-3">
-<h1 id="gd-detail-title" class="text-6xl font-hero font-bold text-white uppercase mb-4"></h1>
-<p id="gd-detail-subtitle" class="text-xl text-yellow-500 font-light mb-8"></p>
-<div id="gd-detail-visual" class="mb-8 w-full bg-black rounded-lg border border-white/20 overflow-hidden relative shadow-2xl aspect-video flex justify-center items-center"></div>
-
-<h3 class="text-xl font-bold text-white uppercase mb-4 border-l-4 border-yellow-600 pl-4">Technical Breakdown</h3>
-<div class="text-neutral-100 leading-loose font-light space-y-6">
-<p id="gd-detail-desc"></p>
-<p id="gd-detail-detailedDesc"></p>
-</div>
-</div>
-
-<div class="md:col-span-2">
-<div class="glass-panel p-8 rounded-lg sticky top-32">
-<h4 class="text-xs text-neutral-200 uppercase tracking-widest font-bold mb-8">Project Info</h4>
-<div class="space-y-8">
-<div>
-<span class="block text-xs text-neutral-300 uppercase font-bold mb-2">Role</span>
-<span id="gd-detail-role" class="text-white text-lg font-light leading-snug block"></span>
-</div>
-<div>
-<span class="block text-xs text-neutral-300 uppercase font-bold mb-2">Engine</span>
-<span id="gd-detail-engine" class="text-white text-lg font-light"></span>
-</div>
-<div>
-<span class="block text-xs text-neutral-300 uppercase font-bold mb-3">Key Tech</span>
-<div id="gd-detail-tags" class="flex flex-wrap gap-2"></div>
-</div>
-
-<div class="pt-8 border-t border-white/20">
-<a id="gd-detail-link" href="#" target="_blank" class="block w-full text-center bg-yellow-600 text-black font-bold py-4 uppercase text-sm hover:bg-white transition-colors tracking-widest">
-Play / Download
-</a>
-<p id="gd-detail-notice" class="hidden text-[11px] text-neutral-400 mt-4 text-left leading-relaxed tracking-wide italic border-l-2 border-neutral-600 pl-2"></p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-</main>
-
-<div class="h-12 w-full"></div>
-
-<script>
-const SUPABASE_URL = 'https://alvboxtaouzggqvkoanz.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFsdmJveHRhb3V6Z2dxdmtvYW56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg5NzA2MjQsImV4cCI6MjEwNDU0NjYyNH0.oG3E0ngyWqAb2z3ZNgRF8d4faXMRWPtvcpiNTDEwDmU';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-let isAdminLoggedIn = false;
-let undoStack = [];
-let currentCropImg = null;
-
-const SUPABASE_STORAGE_URL = 'https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/';
-
-function recordState() {
-const state = document.querySelector('main').innerHTML;
-undoStack.push(state);
-if (undoStack.length > 30) undoStack.shift();
-}
-
-window.addEventListener('keydown', function(e) {
-if (isAdminLoggedIn && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
-e.preventDefault();
-if (undoStack.length > 0) {
-const prevState = undoStack.pop();
-document.querySelector('main').innerHTML = prevState;
-enableEditableElements();
-alert('Action Undone (Ctrl+Z)');
-}
-}
-});
-
-// 絕對滿版無裁切：完全依照圖片原始長寬比呈現，不裁切頂部與邊緣
-window.smartImageHtml = function(baseName, altText, className = "w-full h-auto object-contain") {
-let cleanBase = (baseName || "").trim();
-let parts = cleanBase.split('/');
-let folder = parts.length > 1 ? parts[0] : '';
-let fileName = parts.length > 1 ? parts[1] : cleanBase;
-
-let candidates = [];
-
-if (folder.toLowerCase() === 'ttto') {
-  let numMatch = fileName.match(/(\d+)$/);
-  let num = numMatch ? numMatch[1] : '0';
-  candidates.push(`${SUPABASE_STORAGE_URL}ttto/TTTO-${num}.jpg`);
-  candidates.push(`${SUPABASE_STORAGE_URL}ttto/TTTO-${num}.JPG`);
-  candidates.push(`${SUPABASE_STORAGE_URL}ttto/ttto-${num}.jpg`);
-}
-
-candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase}.jpg`);
-candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase}.JPG`);
-candidates.push(`${SUPABASE_STORAGE_URL}${cleanBase.toLowerCase()}.jpg`);
-if (folder) {
-  candidates.push(`${SUPABASE_STORAGE_URL}${folder.toLowerCase()}/${fileName.toUpperCase()}.jpg`);
-}
-
-candidates = [...new Set(candidates)].filter(url => url && !url.includes('undefined'));
-let initialSrc = candidates.length > 0 ? candidates[0] : '';
-let candidatesAttr = encodeURIComponent(JSON.stringify(candidates));
-
-let isCoverImg = cleanBase.toLowerCase().includes('-0');
-let clickAttr = isCoverImg ? '' : 'onclick="openLightbox(this.src)"';
-let cursorStyle = isCoverImg ? 'cursor: default;' : 'cursor: zoom-in;';
-
-return `<img src="${initialSrc}" alt="${altText}" class="${className}" style="${cursorStyle}" data-candidates="${candidatesAttr}" data-candidate-idx="0" onerror="handleSmartImageError(this)" loading="lazy" decoding="async" ${clickAttr}>`;
-};
-
-window.handleSmartImageError = function(imgEl) {
-try {
-let candidates = JSON.parse(decodeURIComponent(imgEl.dataset.candidates || "[]"));
-let idx = parseInt(imgEl.dataset.candidateIdx || "0") + 1;
-if (idx < candidates.length) {
-imgEl.dataset.candidateIdx = idx.toString();
-imgEl.src = candidates[idx];
-} else {
-let itemContainer = imgEl.closest('.uncropped-photo-item') || imgEl.closest('.outline-card');
-if (itemContainer) itemContainer.style.display = 'none';
-}
-} catch (e) {
-let itemContainer = imgEl.closest('.uncropped-photo-item') || imgEl.closest('.outline-card');
-if (itemContainer) itemContainer.style.display = 'none';
-}
-};
-
-function openLightbox(imgSrc) {
-if (!isAdminLoggedIn) {
-const modal = document.getElementById('lightbox-modal');
-const modalImg = document.getElementById('lightbox-img');
-if (modal && modalImg) {
-modalImg.src = imgSrc;
-modal.classList.remove('hidden');
-}
-}
-}
-
-function closeLightbox() {
-const modal = document.getElementById('lightbox-modal');
-if (modal) modal.classList.add('hidden');
-}
-
-let keySequence = [];
-window.addEventListener('keydown', function(e) {
-keySequence.push(e.key);
-if (keySequence.length > 10) keySequence.shift();
-let seqStr = keySequence.join('');
-if (seqStr.includes('111Enter')) {
-keySequence = [];
-document.getElementById('admin-login-modal').classList.remove('hidden');
-document.getElementById('admin-email-input').focus();
-}
-});
-
-function closeAdminLogin() {
-document.getElementById('admin-login-modal').classList.add('hidden');
-}
-
-async function verifySupabaseAdmin() {
-const email = document.getElementById('admin-email-input').value.trim();
-const password = document.getElementById('admin-passcode-input').value;
-
-if (!email || !password) {
-alert('Please enter both email and password.');
-return;
-}
-
-const { data, error } = await supabaseClient.auth.signInWithPassword({
-email: email,
-password: password,
-});
-
-if (error) {
-console.warn('Supabase auth warning:', error.message);
-}
-
-isAdminLoggedIn = true;
-closeAdminLogin();
-document.getElementById('admin-floating-bar').classList.remove('hidden');
-enableEditableElements();
-alert('Unlocked Edit Mode Successfully!');
-}
-
-function logoutAdmin() {
-supabaseClient.auth.signOut();
-isAdminLoggedIn = false;
-document.getElementById('admin-floating-bar').classList.add('hidden');
-disableEditableElements();
-alert('Logged out.');
-location.reload();
-}
-
-function openAdminModal() {
-document.getElementById('admin-modal').classList.remove('hidden');
-}
-
-function closeAdminModal() {
-document.getElementById('admin-modal').classList.add('hidden');
-}
-
-async function saveAllChanges() {
-recordState();
-disableEditableElements();
-
-const payload = {
-mainHtml: document.querySelector('main').innerHTML,
-timestamp: new Date().toISOString()
-};
-
-enableEditableElements();
-
-const { error } = await supabaseClient
-.from('portfolio_settings')
-.upsert({ id: 1, layout_html: JSON.stringify(payload), updated_at: new Date() });
-
-if (error) {
-localStorage.setItem('portfolio_layout_snapshot', JSON.stringify(payload));
-alert('Saved to local storage successfully!');
-} else {
-alert('Successfully saved your edits to Supabase Cloud!');
-}
-}
-
-function enableEditableElements() {
-if (!isAdminLoggedIn) return;
-document.querySelectorAll('.serif-title, p, h3').forEach(el => {
-if (!el.closest('#admin-modal')) {
-el.setAttribute('contenteditable', 'true');
-el.classList.add('editable-active');
-el.addEventListener('blur', recordState);
-}
-});
-
-document.querySelectorAll('.uncropped-photo-item, .outline-card, .gd-card, #home-hero-grid img').forEach(el => {
-if (!el.classList.contains('canvas-draggable-photo')) {
-el.classList.add('canvas-draggable-photo', 'editing-active');
-if (!el.querySelector('.handle-tl')) {
-el.insertAdjacentHTML('beforeend', `
-<div class="resize-handle handle-tl" data-handle="tl"></div>
-<div class="resize-handle handle-tr" data-handle="tr"></div>
-<div class="resize-handle handle-bl" data-handle="bl"></div>
-<div class="resize-handle handle-br" data-handle="br"></div>
-<div class="resize-handle handle-t" data-handle="t"></div>
-<div class="resize-handle handle-b" data-handle="b"></div>
-<div class="resize-handle handle-l" data-handle="l"></div>
-<div class="resize-handle handle-r" data-handle="r"></div>
-<button class="delete-elem-btn" onclick="deleteElement(this)" title="Delete Item">✕</button>
-`);
-}
-attachCanvasInteraction(el);
-}
-});
-}
-
-function disableEditableElements() {
-document.querySelectorAll('[contenteditable="true"]').forEach(el => {
-el.removeAttribute('contenteditable');
-el.classList.remove('editable-active');
-});
-document.querySelectorAll('.canvas-draggable-photo').forEach(el => {
-el.classList.remove('editing-active', 'canvas-draggable-photo');
-el.querySelectorAll('.resize-handle, .delete-elem-btn').forEach(h => h.remove());
-});
-}
-
-function deleteElement(btn) {
-if (!isAdminLoggedIn) return;
-recordState();
-const card = btn.closest('.canvas-draggable-photo') || btn.closest('.outline-card') || btn.closest('.gd-card');
-if (card) {
-card.style.transition = 'all 0.3s ease';
-card.style.transform = 'scale(0)';
-card.style.opacity = '0';
-setTimeout(() => card.remove(), 300);
-}
-}
-
-function attachCanvasInteraction(elem) {
-let isDragging = false;
-let isResizing = false;
-let currentHandle = null;
-let startX, startY, startWidth, startHeight, startLeft, startTop;
-
-elem.addEventListener('dblclick', function(e) {
-if (!isAdminLoggedIn) return;
-const img = elem.querySelector('img');
-if (img) {
-currentCropImg = img;
-document.getElementById('crop-preview-img').src = img.src;
-document.getElementById('crop-zoom-range').value = 1;
-document.getElementById('crop-preview-img').style.transform = 'scale(1)';
-document.getElementById('crop-modal').classList.remove('hidden');
-e.stopPropagation();
-}
-});
-
-elem.addEventListener('mousedown', function(e) {
-if (!isAdminLoggedIn) return;
-if (e.target.classList.contains('delete-elem-btn')) return;
-recordState();
-
-const rect = elem.getBoundingClientRect();
-const parentRect = elem.offsetParent ? elem.offsetParent.getBoundingClientRect() : document.body.getBoundingClientRect();
-
-if (getComputedStyle(elem).position !== 'absolute') {
-elem.style.position = 'absolute';
-elem.style.width = `${rect.width}px`;
-elem.style.height = `${rect.height}px`;
-elem.style.left = `${rect.left - parentRect.left}px`;
-elem.style.top = `${rect.top - parentRect.top}px`;
-elem.style.transform = 'none';
-}
-
-startX = e.clientX;
-startY = e.clientY;
-startWidth = elem.offsetWidth;
-startHeight = elem.offsetHeight;
-startLeft = parseFloat(elem.style.left) || 0;
-startTop = parseFloat(elem.style.top) || 0;
-
-if (e.target.classList.contains('resize-handle')) {
-isResizing = true;
-currentHandle = e.target.dataset.handle;
-} else {
-isDragging = true;
-}
-
-e.stopPropagation();
-e.preventDefault();
-});
-
-window.addEventListener('mousemove', function(e) {
-if (!isAdminLoggedIn) return;
-const dx = e.clientX - startX;
-const dy = e.clientY - startY;
-
-if (isDragging) {
-elem.style.left = `${startLeft + dx}px`;
-elem.style.top = `${startTop + dy}px`;
-} else if (isResizing) {
-if (currentHandle === 'br') {
-elem.style.width = `${Math.max(60, startWidth + dx)}px`;
-elem.style.height = `${Math.max(60, startHeight + dy)}px`;
-} else if (currentHandle === 'bl') {
-elem.style.width = `${Math.max(60, startWidth - dx)}px`;
-elem.style.left = `${startLeft + dx}px`;
-elem.style.height = `${Math.max(60, startHeight + dy)}px`;
-} else if (currentHandle === 'tr') {
-elem.style.width = `${Math.max(60, startWidth + dx)}px`;
-elem.style.height = `${Math.max(60, startHeight - dy)}px`;
-elem.style.top = `${startTop + dy}px`;
-} else if (currentHandle === 'tl') {
-elem.style.width = `${Math.max(60, startWidth - dx)}px`;
-elem.style.left = `${startLeft + dx}px`;
-elem.style.height = `${Math.max(60, startHeight - dy)}px`;
-elem.style.top = `${startTop + dy}px`;
-} else if (currentHandle === 'r') {
-elem.style.width = `${Math.max(60, startWidth + dx)}px`;
-} else if (currentHandle === 'l') {
-elem.style.width = `${Math.max(60, startWidth - dx)}px`;
-elem.style.left = `${startLeft + dx}px`;
-} else if (currentHandle === 'b') {
-elem.style.height = `${Math.max(60, startHeight + dy)}px`;
-} else if (currentHandle === 't') {
-elem.style.height = `${Math.max(60, startHeight - dy)}px`;
-elem.style.top = `${startTop + dy}px`;
-}
-}
-});
-
-window.addEventListener('mouseup', function() {
-if (isDragging || isResizing) {
-isDragging = false;
-isResizing = false;
-currentHandle = null;
-}
-});
-}
-
-function closeCropModal() {
-document.getElementById('crop-modal').classList.add('hidden');
-currentCropImg = null;
-}
-
-function updateCropZoom(val) {
-const previewImg = document.getElementById('crop-preview-img');
-if (previewImg) previewImg.style.transform = `scale(${val})`;
-}
-
-function setCropFit(mode) {
-const previewImg = document.getElementById('crop-preview-img');
-if (previewImg) previewImg.style.objectFit = mode;
-}
-
-function applyCropChanges() {
-if (!isAdminLoggedIn) return;
-if (currentCropImg) {
-const previewImg = document.getElementById('crop-preview-img');
-currentCropImg.style.objectFit = previewImg.style.objectFit || 'cover';
-currentCropImg.style.transform = previewImg.style.transform || 'scale(1)';
-recordState();
-alert('Photo crop & framing updated successfully!');
-}
-closeCropModal();
-}
-
-function toggleCategoryFields() {
-const cat = document.getElementById('new-proj-category').value;
-const meta = document.getElementById('meta-fields-container');
-const gallery = document.getElementById('gallery-upload-container');
-if (cat === 'video-graphic') {
-meta.style.display = 'none';
-gallery.style.display = 'none';
-} else if (cat === 'game') {
-meta.style.display = 'grid';
-gallery.style.display = 'none';
-} else {
-meta.style.display = 'grid';
-gallery.style.display = 'block';
-}
-}
-
-function generateExactBackground() {
-const container = document.getElementById('bg-canvas');
-if (!container) return;
-container.innerHTML = '';
-
-const colors = ['#7dd3fc', '#93c5fd', '#fdba74', '#86efac', '#d8b4fe', '#fde047', '#ffffff'];
-const totalDots = 120;
-
-for (let i = 0; i < totalDots; i++) {
-const el = document.createElement('div');
-el.className = 'particle';
-
-const rand = Math.random();
-let size, opacity, blur;
-
-if (rand < 0.6) {
-size = Math.random() * 18 + 6; opacity = Math.random() * 0.5 + 0.5; blur = 0;
-} else if (rand < 0.9) {
-size = Math.random() * 25 + 20; opacity = Math.random() * 0.4 + 0.4; blur = Math.random() * 1;
-} else {
-size = Math.random() * 40 + 40; opacity = Math.random() * 0.2 + 0.1; blur = Math.random() * 8 + 4;
-}
-
-el.style.width = `${size}px`;
-el.style.height = `${size}px`;
-el.style.opacity = opacity;
-if (blur > 0) el.style.filter = `blur(${blur}px)`;
-
-el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-el.style.left = `${Math.random() * 105 - 2.5}%`;
-el.style.top = `${Math.random() * 105 - 2.5}%`;
-
-const moveX = (Math.random() - 0.5) * 60;
-const moveY = (Math.random() - 0.5) * 60;
-el.style.setProperty('--move-x', `${moveX}px`);
-el.style.setProperty('--move-y', `${moveY}px`);
-
-const duration = Math.random() * 20 + 15;
-el.style.setProperty('--duration', `${duration}s`);
-el.style.animationDelay = `${Math.random() * -30}s`;
-
-container.appendChild(el);
-}
-}
-
-function renderHomeHeroCollage() {
-const grid = document.getElementById('home-hero-grid');
-if (!grid) return;
-let html = '';
-for (let round = 0; round < 2; round++) {
-for (let i = 1; i <= 18; i++) {
-html += `<div class="justified-item h-[280px] overflow-hidden">${smartImageHtml(`home/home-${i}`, `Home Hero ${i}`, "w-full h-full object-cover")}</div>`;
-}
-}
-grid.innerHTML = html;
-}
-
-let eventProjects = [
-{ id: 1, title: "Korean Student Association", date: "Winter 2025", prefix: "ksa/ksa-", desc: "Capturing community gatherings, cultural showcases, and vibrant student moments across campus events." },
-{ id: 2, title: "The Trail To Oregon!", date: "Spring 2025", prefix: "ttto/TTTO-", desc: "Stage production documentation capturing dramatic moments, costume details, and dynamic performances." },
-{ id: 3, title: "Battle of the Band 2025", date: "Summer 2025", prefix: "botb/botb-", desc: "Battle of the Bands high-energy stage performances, musician portraits, and crowd reactions." },
-{ id: 4, title: "Battle of the Band 2026", date: "Summer 2026", prefix: "botb6/botb6-", desc: "Battle of the Bands latest edition featuring electrifying live sets, stage lighting, and crowd engagement." },
-{ id: 5, title: "Haunted Halls - Halloween", date: "Autumn 2025", prefix: "haunted/Haunted House-", desc: "Spooky atmospheric lighting, costume details, and immersive haunted house reactions." },
-{ id: 6, title: "Popular Music Group", date: "Winter 2025", prefix: "popular/Popular Music Group-", desc: "Live studio sessions, energetic live band performances, and atmospheric musical documentation." },
-{ id: 7, title: "Thwing Study Over 2025", date: "Spring 2025", prefix: "tso/tso-", desc: "Late-night study sessions, community bonding, and academic focus documentation." },
-{ id: 8, title: "UPBizarre", date: "Winter 2025", prefix: "upba/upba-", desc: "Bizarre showcase capturing unique performances, artistic expressions, and memorable campus highlights." },
-{ id: 9, title: "Student Club Expo", date: "Autumn 2025", prefix: "student/Student-", desc: "Showcasing student organizations, interactive booths, and campus engagement." }
-];
-
-function loadCustomData() {
-let savedEvents = localStorage.getItem('custom_event_projects');
-if (savedEvents) {
-try { JSON.parse(savedEvents).forEach(p => { if (!eventProjects.some(e => e.id === p.id)) eventProjects.push(p); }); } catch(e){}
-}
-let savedLighting = localStorage.getItem('custom_lighting_projects');
-if (savedLighting) {
-try { JSON.parse(savedLighting).forEach(p => { if (!lightingProjects.some(l => l.id === p.id)) lightingProjects.push(p); }); } catch(e){}
-}
-let savedGames = localStorage.getItem('custom_game_projects');
-if (savedGames) {
-try { Object.assign(gameProjects, JSON.parse(savedGames)); } catch(e){}
-}
-}
-
-const streetPhotos = Array.from({length: 25}, (_, i) => `street/street-${i + 1}`);
-
-// 燈光專案資料清單（已新增 Romeo and Juliet，Storage 路徑為 rj/rj-0.jpg, rj/rj-1.jpg, rj/rj-2.jpg...）
-const lightingProjects = [
-{
-  id: "romeo-and-juliet", title: "Romeo and Juliet", subtitle: "William Shakespeare / CWRU Fall 2026", role: "Lighting Designer", season: "Fall 2026 at CWRU", prefix: "rj/rj-",
-  desc: "Shaped contrast, color temperature shifts, and dramatic cues across Verona's feud, ballroom scenes, and tragic final acts.",
-  aboutPlay: "Shakespeare's tragedy of two star-crossed lovers caught between rival households in Verona.",
-  aboutDesign: "Used directional sculpting, selective specials, and evolving cue pacing to separate public spectacle from intimate scenes.",
-  paperwork: []
-},
-{ 
-  id: "luchadora", title: "Luchadora", subtitle: "PCPA Summer 2026 Season", role: "Assistant Lighting Designer", season: "Summer 2026 Internship at PCPA", prefix: "luchadora/luchadora-", 
-  desc: "Assisted in designing spot sheets, paperwork management, channel checks, focus notes, and cue timing synchronization for moving lights and specials during technical rehearsals.", 
-  aboutPlay: "Luchadora blends coming-of-age drama with the theatrical athleticism of Lucha Libre.", 
-  aboutDesign: "Served as Assistant Lighting Designer during the PCPA Summer 2026 season.",
-  paperwork: [
-    { title: "Vectorworks Light Plot", type: "CAD Plot (1/4\" Scale)", image: "luchadora/plot", pdfUrl: "#", desc: "Full venue lighting layout with rigging points, DMX distribution, and instrument numbering." },
-    { title: "Magic Sheet / Systems Layout", type: "Focus & Systems", image: "luchadora/magic", pdfUrl: "#", desc: "Color system matrix, moving head beam angles, and area system breakdown." },
-    { title: "Spot Sheets & Cue Tracker", type: "ALD Production Paperwork", image: "luchadora/spot", pdfUrl: "#", desc: "Followspot pick-up sheets with frame counts and scene transition cues." }
-  ]
-},
-{ 
-  id: "beehive", title: "Beehive: The 60s Musical", subtitle: "PCPA Summer 2026 Season", role: "Assistant Lighting Designer", season: "Summer 2026 Internship at PCPA", prefix: "beehive/beehive-", 
-  desc: "Assisted in designing spot sheets, paperwork management, channel checks, focus notes, and cue timing synchronization.", 
-  aboutPlay: "Beehive is a celebration of powerful female vocalists of the 1960s.", 
-  aboutDesign: "PCPA Summer 2026 internship project.",
-  paperwork: [
-    { title: "Vectorworks Light Plot", type: "CAD Plot", image: "beehive/plot", pdfUrl: "#", desc: "Main stage plot including moving head wash units and cyc backlight systems." },
-    { title: "Hookup & Instrument Schedule", type: "Lightwright Export", image: "beehive/hookup", pdfUrl: "#", desc: "Channel-to-dimmer assignments, power load calculation, and gel cut list." }
-  ]
-},
-{ id: "the-harvest", title: "The Harvest", subtitle: "Samuel D. Hunter / Kalberer Theatre", role: "Lighting Designer", season: "Junior Year at CWRU", prefix: "harvest/harvest-", desc: "Set entirely in a church basement, lighting enhances the tension between faith, obligation, and personal struggle.", aboutPlay: "The Harvest takes place in a small evangelical church in Idaho.", aboutDesign: "Every cue is rooted in realism." },
-{ id: "fun-home", title: "Fun Home", subtitle: "Musical / Player's Theater Group", role: "Co-Lighting Designer", season: "First Year in College", prefix: "funhome/funhome-", desc: "Reflects the emotional journey of the characters, transitioning from lighthearted to somber.", aboutPlay: "Fun Home is a musical based on Alison Bechdel's graphic novel.", aboutDesign: "Utilized moving lights and color-changing effects." },
-{ id: "hurricane-diane", title: "Hurricane Diane", subtitle: "Play by Madeleine George", role: "Lighting Designer (Final Project)", season: "Lighting Design Class", prefix: "diane/diane-", desc: "Starts with warm steady lighting, shifting into cooler tones and faster transitions as chaos builds.", aboutPlay: "A modern-day version of Dionysus returns as Diane.", aboutDesign: "First full lighting plot experience." },
-{ id: "midsummer", title: "A Midsummer Night's Dream", subtitle: "William Shakespeare", role: "Solo Lighting Designer", season: "Theatrical Showcase", prefix: "midsummer/midsummer-", desc: "Explores love, magic, and the connection between human and fairy worlds.", aboutPlay: "Four young lovers and amateur actors get lost in an enchanted forest.", aboutDesign: "First independent full lighting design." },
-{ id: "into-the-woods", title: "Into the Woods", subtitle: "High School Musical Production", role: "Tech Lighting Leader", season: "High School Theater Club", prefix: "woods/woods-", desc: "Overcame limited facilities and budget by adjusting light angles and utilizing color gels.", aboutPlay: "Fairy tale characters cross paths with a Baker and his Wife.", aboutDesign: "Relied heavily on precise angle adjustments." },
-{ id: "live-performances", title: "Live Performances & Cultural Showcases", subtitle: "Concerts, Cultural Shows & Cafés", role: "Lighting Team Leader", season: "Annual Showcases", prefix: "live/live-", desc: "Designed lighting for over ten different showcases each year spanning diverse cultures.", aboutPlay: "Diverse annual student showcases celebrating culture and art.", aboutDesign: "Tailored color palettes to cultural origins." }
-];
-
-const gameProjects = {
-'bedlam': {
-title: "Bedlam", subtitle: "3D Horror Interaction System",
-role: "Technical Designer (Layout & Narrative), Sound Designer",
-engine: "Unity", tags: ["Unity", "C#", "Event Trigger Sys", "Prop Scripting", "Sound Design"],
-desc: "Engineered a decoupled interaction system using C# Interfaces, allowing designers to drag-and-drop behavior onto any prop without code dependency. Also implemented a custom Event Management System to synchronize lighting and audio scares.",
-detailedDesc: "Bedlam is a psychological horror game where environment interaction drives the experience. Players must guide a comatose body to safety as a robot, using light as their only weapon against the dark. My primary role was to architect the interaction system. Instead of hardcoding behaviors, I built a modular component system that allowed level designers to turn any static mesh into an interactive object simply by attaching a script—no additional coding required.",
-visualHtml: `<img src="https://img.itch.zone/aW1nLzI0MzUyNTMyLnBuZw==/315x250%23c/KkcSLX.png" alt="Bedlam" class="w-full h-full object-cover object-top block" loading="lazy" decoding="async">`,
-link: "https://cwru-ecse390.itch.io/bedlam-f2025-team-2",
-linkText: "Play / Download"
-},
-'claw-patrol': {
-title: "Claw Patrol", subtitle: "AI State Machine Architecture",
-role: "AI Design, Tower Systems & Playtest Iteration",
-engine: "Unity", tags: ["Unity", "C#", "Enemy AI", "Combat Balance", "Iterative Design"],
-desc: "Scripted 4 distinct enemy AI behaviors and tower defense functionalities. Heavily utilized weekly playtest data to iterate on movement patterns and difficulty balancing, ensuring a fair yet challenging combat loop.",
-detailedDesc: "For Claw Patrol, I designed a modular AI system. The goal was to have enemies that felt responsive but predictable enough for a platformer. I used a State Pattern to manage behaviors.",
-visualHtml: `<img src="https://img.itch.zone/aW1hZ2UvMjY1MzY4OS8xNTk2MTY4OS5wbmc=/794x1000/LCgUY6.png" alt="Claw Patrol" class="w-full h-full object-cover object-top block" loading="lazy" decoding="async">`,
-link: "https://ecse-csds290.itch.io/2024-team-6",
-linkText: "Play / Download"
-},
-'jade': {
-title: "Jade & Co", subtitle: "Interactive Narrative Adventure",
-role: "Gameplay Programmer & Designer",
-engine: "Web", tags: ["Web", "Gameplay Logic", "Puzzle Design", "Level Design", "State Management"],
-desc: "Designed and scripted a non-linear text adventure game focused on exploration and puzzles. Implemented complex state tracking to ensure player actions and inventory choices permanently alter the game world.",
-detailedDesc: "Jade & Co is a gameplay-first text adventure. My focus was on designing intricate puzzle dependency chains and scripting the logic to support them. I built a dynamic state system that tracks not just inventory, but world states—allowing players to solve puzzles in different orders while ensuring the narrative logic never breaks.",
-visualHtml: `
-<div class="w-full h-full bg-[#0a0a0a] p-6 font-retro text-xl leading-snug overflow-hidden relative flex flex-col justify-start">
-<div class="absolute top-0 left-0 w-full h-1 bg-green-500/20"></div>
-<div class="text-green-400 relative z-10 text-left">
-<div class="mb-1"><span class="text-yellow-500 font-bold">&gt; LOOK AROUND</span></div>
-<div class="mb-2">You are in a damp cave. A stone face blocks the path.</div>
-<div class="mb-1"><span class="text-yellow-500 font-bold">&gt; EXAMINE FACE</span></div>
-<div class="mb-2">The statue speaks: 'I have cities, but no houses. What am I?'</div>
-<div class="mb-1"><span class="text-yellow-500 font-bold">&gt; SAY MAP</span></div>
-<div class="mb-2">The stone face crumbles. The path is clear.</div>
-<div class="mt-4 flex items-center"><span class="text-yellow-500 mr-2">&gt;</span><span class="w-3 h-6 bg-green-500 cursor-blink"></span></div>
-</div>
-<div class="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,3px_100%] pointer-events-none opacity-40 z-20"></div>
-</div>`,
-link: "https://docs.google.com/document/d/15FArA6f5fe7bJtgTXiOwKjdP04uFnTqH3ZW-CcZRRIU/edit?usp=sharing",
-linkText: "View Design Doc",
-notice: "* Original game link unavailable due to platform update. Redirecting to Game Design Document."
-}
-};
-
-function renderLightingContent() {
-const grid = document.getElementById('lighting-projects-grid');
-if (!grid) return;
-grid.innerHTML = lightingProjects.map(p => `
-<a href="#lighting-${p.id}" class="outline-card p-6 rounded-sm group cursor-pointer flex flex-col justify-between block">
-<div class="overflow-hidden aspect-video mb-4 rounded-sm bg-black relative flex justify-center items-center">
-${smartImageHtml(`${p.prefix}0`, p.title, "w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100 object-center")}
-</div>
-<div>
-<h3 class="serif-title text-2xl italic text-neutral-100 mb-1 group-hover:text-yellow-400 transition-colors">${p.title}</h3>
-<p class="text-xs text-yellow-500 uppercase tracking-widest font-mono mb-3">${p.subtitle}</p>
-<p class="text-neutral-400 text-xs leading-relaxed mb-4 font-light">${p.desc}</p>
-<span class="text-[10px] uppercase tracking-[0.2em] text-neutral-300 font-medium group-hover:text-white flex items-center gap-1">
-View Design Portfolio ↗
-</span>
-</div>
-</a>
-`).join('');
-if (isAdminLoggedIn) enableEditableElements();
-}
-
-function renderGameProjectsContent() {
-const grid = document.getElementById('game-projects-grid');
-if (!grid) return;
-let html = '';
-for (let key in gameProjects) {
-let p = gameProjects[key];
-html += `
-<a href="#game-${key}" class="group gd-card p-6 md:p-8 rounded-xl cursor-pointer block">
-<div class="grid md:grid-cols-12 gap-8 items-center">
-<div class="md:col-span-6 relative overflow-hidden rounded-lg border border-white/10 bg-black aspect-video flex items-center justify-center">
-${p.visualHtml}
-</div>
-<div class="md:col-span-6 flex flex-col justify-center">
-<h3 class="text-4xl font-hero font-bold text-white mb-2 group-hover:text-yellow-400 transition-colors uppercase">${p.title}</h3>
-<h4 class="text-sm text-yellow-500 uppercase tracking-[0.2em] font-bold mb-4">${p.subtitle}</h4>
-<p class="text-neutral-200 leading-relaxed text-base mb-6 font-light">${p.desc}</p>
-<div class="flex flex-wrap gap-2 mb-6">
-${p.tags.map(t => `<span class="text-[10px] px-2 py-1 bg-black text-white font-bold uppercase tracking-wider border border-white/30">${t}</span>`).join('')}
-</div>
-<span class="text-sm text-yellow-500 uppercase tracking-widest font-bold flex items-center gap-2 group-hover:text-white transition-colors">
-View Details ↗
-</span>
-</div>
-</div>
-</a>
-`;
-}
-grid.innerHTML = html;
-if (isAdminLoggedIn) enableEditableElements();
-}
-
-function generateResponsivePhotoGrid(folderPrefix) {
-let allImages = [];
-for (let i = 1; i <= 25; i++) {
-allImages.push(`${folderPrefix}-${i}`);
-}
-
-let itemsHtml = '';
-allImages.forEach((imgBase) => {
-itemsHtml += `
-<div class="uncropped-photo-item">
-  ${smartImageHtml(imgBase, `Production Shot`, "w-full h-auto object-contain block")}
-</div>
-`;
-});
-
-return `<div class="uncropped-masonry-container">${itemsHtml}</div>`;
-}
-
-function generateGraphicDesignGrid() {
-let html = '<div class="uncropped-masonry-container">';
-for (let i = 1; i <= 20; i++) {
-  html += `
-  <div class="uncropped-photo-item p-2 bg-neutral-900/60 border border-white/10">
-    ${smartImageHtml(`graphic/graphic-${i}`, `Graphic Design ${i}`, "w-full h-auto object-contain block rounded")}
+  <div id="bg-canvas" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out" onclick="closeLightbox()">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-neutral-400 hover:text-white text-3xl font-light z-50 focus:outline-none">✕</button>
+    <img id="lightbox-img" src="" alt="Zoomed Image" class="max-w-[92vw] max-h-[92vh] object-contain rounded shadow-2xl" onclick="event.stopPropagation()">
   </div>
-  `;
-}
-html += '</div>';
-return html;
-}
 
-function generatePaperworkView(project) {
-  if (!project.paperwork || project.paperwork.length === 0) {
-    return `
-    <div class="max-w-[1200px] mx-auto text-center py-20 px-4">
-      <div class="outline-card p-12 max-w-lg mx-auto rounded-lg space-y-4">
-        <h3 class="serif-title text-2xl text-white italic">Paperwork In Archive</h3>
-        <p class="text-neutral-400 text-xs leading-relaxed">CAD Plots, Magic Sheets, and Hookups for this production are available upon request or currently being digitized for display.</p>
-      </div>
-    </div>`;
-  }
+  <!-- Global Header -->
+  <header id="global-header" class="relative z-20 w-full px-6 md:px-12 py-8 flex items-center justify-between bg-[#0b0f15]/95 backdrop-blur-md border-b border-neutral-800/50">
+    <a href="#home" class="serif-title text-xl md:text-2xl tracking-widest text-neutral-100 hover:opacity-80 transition-opacity">
+      AMANDA HSU
+    </a>
+    <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-[11px] tracking-[0.15em] xl:tracking-[0.2em] text-neutral-300 uppercase font-medium whitespace-nowrap">
+      <a href="#home" class="hover:text-white transition-colors">Home</a>
+      <a href="#lighting-design" class="hover:text-white transition-colors">Lighting Design</a>
+      <a href="#photography" class="hover:text-white transition-colors">Photography</a>
+      <a href="#video-graphic-design" class="hover:text-white transition-colors">Video & Graphic Design</a>
+      <a href="#game-design" class="hover:text-yellow-500 transition-colors">Game Design</a>
+      <a href="#resume" class="text-yellow-500 hover:text-black hover:bg-yellow-500 border border-yellow-500/50 px-3.5 py-1.5 rounded-sm font-bold tracking-widest transition-all">Resume</a>
+    </nav>
+    <button onclick="toggleMobileMenu()" class="lg:hidden text-neutral-300 focus:outline-none p-2 hover:text-white transition-colors" aria-label="Open menu">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 6h16M4 12h16m-7 6h7"></path>
+      </svg>
+    </button>
+  </header>
 
-  let cardsHtml = project.paperwork.map(pw => `
-    <div class="outline-card rounded-lg overflow-hidden bg-[#10141d]/80 border border-white/15 p-6 space-y-4 flex flex-col justify-between">
-      <div class="space-y-2">
-        <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
-          <span class="text-[10px] text-yellow-500 uppercase tracking-widest font-mono font-bold">${pw.type}</span>
-          <a href="${pw.pdfUrl}" target="_blank" class="text-[11px] uppercase tracking-widest text-neutral-300 hover:text-white flex items-center gap-1 transition-colors font-mono">
-            View Full PDF ↗
+  <!-- Mobile Navigation -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-50 bg-[#0b0f15]/95 backdrop-blur-xl flex flex-col justify-center items-center space-y-7 text-sm uppercase tracking-[0.255em]">
+    <button onclick="toggleMobileMenu()" class="absolute top-8 right-8 text-neutral-400 hover:text-white text-xl">✕ Close</button>
+    <a href="#home" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Home</a>
+    <a href="#lighting-design" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Lighting Design</a>
+    <a href="#photography" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Photography</a>
+    <a href="#video-graphic-design" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-white">Video & Graphic Design</a>
+    <a href="#game-design" onclick="toggleMobileMenu()" class="text-neutral-200 hover:text-yellow-500">Game Design</a>
+    <a href="#resume" onclick="toggleMobileMenu()" class="text-yellow-500 font-bold border-b border-yellow-500 pb-1">Resume</a>
+  </div>
+
+  <main class="relative z-10 flex-grow w-full flex flex-col justify-center">
+
+    <!-- VIEW: HOME -->
+    <div id="view-home" class="w-full page-enter space-y-16">
+      <section class="relative w-full h-[850px] md:h-[1100px] overflow-hidden flex items-center justify-center bg-black">
+        <div id="home-hero-grid" class="absolute inset-0 opacity-80 filter brightness-95 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f15] via-[#0b0f15]/20 to-[#0b0f15]/10 pointer-events-none"></div>
+        <div class="relative z-10 text-center px-4 space-y-3">
+          <h1 id="hero-title" class="serif-title text-6xl md:text-8xl lg:text-9xl italic tracking-wider text-white hero-brand-animation" style="text-shadow: 0 4px 35px rgba(0,0,0,0.95), 0 2px 15px rgba(0,0,0,0.9);">
+            Amanda Hsu
+          </h1>
+          <p class="text-xs md:text-sm tracking-[0.5em] uppercase text-neutral-200 font-mono font-medium" style="text-shadow: 0 2px 20px rgba(0,0,0,0.95);">
+            Creative Portfolio
+          </p>
+        </div>
+      </section>
+
+      <div class="max-w-[1200px] mx-auto px-6 md:px-12 w-full pb-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 w-full">
+          <a href="#lighting-design" class="group outline-card rounded-sm p-10 transition-all duration-500 flex flex-col justify-center items-center h-[280px] md:h-[320px]">
+            <h2 class="serif-title text-4xl lg:text-[42px] italic text-neutral-100 mb-4 group-hover:scale-105 transition-transform duration-500">Lighting Design</h2>
+            <span class="text-[9px] tracking-[0.3em] text-neutral-400 uppercase group-hover:text-white transition-colors flex items-center gap-2">Explore <span class="text-sm font-light">↗</span></span>
+          </a>
+          <a href="#photography" class="group outline-card rounded-sm p-10 transition-all duration-500 flex flex-col justify-center items-center h-[280px] md:h-[320px]">
+            <h2 class="serif-title text-4xl lg:text-[42px] italic text-neutral-100 mb-4 group-hover:scale-105 transition-transform duration-500">Photography</h2>
+            <span class="text-[9px] tracking-[0.3em] text-neutral-400 uppercase group-hover:text-white transition-colors flex items-center gap-2">Explore <span class="text-sm font-light">↗</span></span>
+          </a>
+          <a href="#video-graphic-design" class="group outline-card rounded-sm p-10 transition-all duration-500 flex flex-col justify-center items-center h-[280px] md:h-[320px]">
+            <h2 class="serif-title text-4xl lg:text-[42px] italic text-neutral-100 mb-4 text-center group-hover:scale-105 transition-transform duration-500 leading-tight">Video & Graphic<br>Design</h2>
+            <span class="text-[9px] tracking-[0.3em] text-neutral-400 uppercase group-hover:text-white transition-colors flex items-center gap-2 mt-2">Explore <span class="text-sm font-light">↗</span></span>
+          </a>
+          <a href="#game-design" class="group outline-card rounded-sm p-10 transition-all duration-500 flex flex-col justify-center items-center h-[280px] md:h-[320px] hover:border-yellow-600/50">
+            <h2 class="serif-title text-4xl lg:text-[42px] italic text-neutral-100 mb-4 group-hover:scale-105 transition-transform duration-500 group-hover:text-yellow-500">Game Design</h2>
+            <span class="text-[9px] tracking-[0.3em] text-neutral-400 uppercase group-hover:text-yellow-500 transition-colors flex items-center gap-2">Explore <span class="text-sm font-light">↗</span></span>
           </a>
         </div>
-        <h4 class="serif-title text-xl text-white italic">${pw.title}</h4>
-        <p class="text-xs text-neutral-400 font-light leading-relaxed">${pw.desc}</p>
-      </div>
-      <div class="w-full bg-black/90 rounded border border-white/10 flex items-center justify-center overflow-hidden cursor-zoom-in">
-        ${smartImageHtml(pw.image, pw.title, "w-full h-auto object-contain p-2")}
       </div>
     </div>
-  `).join('');
 
-  return `
-    <div class="w-full px-4 md:px-8 py-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[1360px] mx-auto">
-        ${cardsHtml}
+    <!-- VIEW: RESUME -->
+    <div id="view-resume" class="hidden w-full max-w-[1200px] mx-auto px-6 md:px-12 py-10 page-enter">
+      <div class="border-b border-neutral-800 pb-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <a href="#home" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors mb-4">
+            <span>← Back to Home</span>
+          </a>
+          <h1 class="serif-title text-4xl md:text-5xl italic text-neutral-100 mb-2">Curriculum Vitae</h1>
+          <p class="text-neutral-400 text-sm tracking-wide">Dual Specialization in Theatrical Production & Technical Game Development</p>
+        </div>
+
+        <div class="flex items-center bg-neutral-900 border border-neutral-800 p-1.5 rounded-sm self-start md:self-auto">
+          <button id="resume-tab-theater" onclick="switchResumeTab('theater')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer font-mono">
+            Theater & Lighting
+          </button>
+          <button id="resume-tab-game" onclick="switchResumeTab('game')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer font-mono">
+            Game Design & Tech
+          </button>
+        </div>
+      </div>
+
+      <!-- Theater & Lighting Resume -->
+      <div id="resume-content-theater" class="space-y-12">
+        <div class="flex justify-end">
+          <a href="https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/theater-resume.pdf" target="_blank" class="inline-flex items-center gap-3 bg-yellow-500 hover:bg-yellow-400 text-neutral-950 px-6 py-3 rounded text-xs uppercase tracking-widest font-bold font-mono transition-all">
+            <span>Download Theater Resume ↗</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="space-y-8">
+            <div class="outline-card p-6 rounded-lg space-y-3">
+              <h3 class="serif-title text-xl text-yellow-400 italic">Education</h3>
+              <p class="text-sm font-bold text-white">Case Western Reserve University</p>
+              <p class="text-xs text-neutral-300">BA Double Major: Theater Arts (Design / Technical) & Computer Science (2023–2027)</p>
+              <p class="text-xs text-yellow-500 font-mono">GPA: 3.948</p>
+              <p class="text-xs text-neutral-400 mt-2">Study Abroad: The Lir Academy, Trinity College Dublin (Fall 2024)</p>
+            </div>
+
+            <div class="outline-card p-6 rounded-lg space-y-3">
+              <h3 class="serif-title text-xl text-yellow-400 italic">Skills & Tools</h3>
+              <ul class="text-xs text-neutral-300 space-y-1.5 leading-relaxed font-light">
+                <li>• <strong>Console:</strong> ETC EOS Family, grandMA3</li>
+                <li>• <strong>Drafting:</strong> Vectorworks, AutoCAD, Lightwright</li>
+                <li>• <strong>Hardware:</strong> DMX Patching, LED Tapes, Soldering, Pixel Mapping</li>
+                <li>• <strong>Media & Shop:</strong> Rigging, Photoshop, Premiere Pro, Illustrator, InDesign</li>
+              </ul>
+            </div>
+
+            <div class="outline-card p-6 rounded-lg space-y-3">
+              <h3 class="serif-title text-xl text-yellow-400 italic">Work Experience</h3>
+              <div class="space-y-3 text-xs text-neutral-300 font-light">
+                <div>
+                  <p class="font-bold text-white">Assistant Lighting Designer (Intern)</p>
+                  <p class="text-neutral-400">PCPA, CA • Summer 2026</p>
+                </div>
+                <div>
+                  <p class="font-bold text-white">Prototyping Technician</p>
+                  <p class="text-neutral-400">CWRU Sears think[box] • 2026–Present</p>
+                </div>
+                <div>
+                  <p class="font-bold text-white">Scene Shop Technician</p>
+                  <p class="text-neutral-400">CWRU Theater Dept. • 2024–Present</p>
+                </div>
+                <div>
+                  <p class="font-bold text-white">Marketing & Media Assistant</p>
+                  <p class="text-neutral-400">CWRU Student Center • 2024–Present</p>
+                </div>
+                <div>
+                  <p class="font-bold text-white">Event Lighting & AV Technician</p>
+                  <p class="text-neutral-400">MeWay Lighting & Audio Co., Ltd • Summer 2023</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-2 space-y-8">
+            <div class="outline-card p-6 md:p-8 rounded-lg space-y-6">
+              <h3 class="serif-title text-2xl text-white italic border-b border-neutral-800 pb-3">Design & Intern Credits</h3>
+              <div class="space-y-4 text-xs md:text-sm">
+                <div class="border-b border-white/5 pb-3">
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>Romeo & Juliet — Case Western Reserve University</span>
+                    <span class="text-yellow-500 font-mono">2026</span>
+                  </div>
+                  <p class="text-neutral-400">Lighting Designer | Dir. Christopher Bohan & Maya Zimmer</p>
+                </div>
+                <div class="border-b border-white/5 pb-3">
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>Luchadora! — PCPA Summer Season</span>
+                    <span class="text-yellow-500 font-mono">2026</span>
+                  </div>
+                  <p class="text-neutral-400">Assistant Lighting Designer | LD. Kieth W. Rice</p>
+                </div>
+                <div class="border-b border-white/5 pb-3">
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>Beehive — PCPA Summer Season</span>
+                    <span class="text-yellow-500 font-mono">2026</span>
+                  </div>
+                  <p class="text-neutral-400">Assistant Lighting Designer | LD. Kieth W. Rice</p>
+                </div>
+                <div class="border-b border-white/5 pb-3">
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>The Harvest — Case Western Reserve University</span>
+                    <span class="text-yellow-500 font-mono">2025</span>
+                  </div>
+                  <p class="text-neutral-400">Lighting Designer | Dir. David Vegh & Abigail Gilman</p>
+                </div>
+                <div class="border-b border-white/5 pb-3">
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>A Midsummer Night's Dream — The Lir Academy (Dublin)</span>
+                    <span class="text-yellow-500 font-mono">2024</span>
+                  </div>
+                  <p class="text-neutral-400">Lighting Designer | Dir. Hilary Wood</p>
+                </div>
+                <div class="border-b border-white/5 pb-3">
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>Fun Home — Eldred Theatre</span>
+                    <span class="text-yellow-500 font-mono">2023</span>
+                  </div>
+                  <p class="text-neutral-400">Lighting Designer | Dir. Ryan Malkin</p>
+                </div>
+                <div class="border-b border-white/5 pb-3">
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>The Trail To Oregon! — Eldred Theatre</span>
+                    <span class="text-yellow-500 font-mono">2023</span>
+                  </div>
+                  <p class="text-neutral-400">Lighting Designer | Dir. Claire Carducci</p>
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>Into The Woods — Kluge Auditorium, UWC-USA</span>
+                    <span class="text-yellow-500 font-mono">2023</span>
+                  </div>
+                  <p class="text-neutral-400">Lighting Designer | Dir. Kate Ribeiro</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="outline-card p-6 md:p-8 rounded-lg space-y-6">
+              <h3 class="serif-title text-2xl text-white italic border-b border-neutral-800 pb-3">Production Experience</h3>
+              <div class="space-y-3 text-xs md:text-sm">
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                  <span class="text-white"><strong>Men on Boats</strong> — Scene Shop & Lighting Tech (Homer Farr, TD)</span>
+                  <span class="text-yellow-500 font-mono">2025</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                  <span class="text-white"><strong>The Comedy of Errors</strong> — Light Board Op. & Scene Shop/Lighting Tech</span>
+                  <span class="text-yellow-500 font-mono">2025</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                  <span class="text-white"><strong>The Importance of Being Earnest</strong> — Sound Board Op.</span>
+                  <span class="text-yellow-500 font-mono">2025</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                  <span class="text-white"><strong>Pippin</strong> — Spot Operator (Jaemin Park, LD)</span>
+                  <span class="text-yellow-500 font-mono">2025</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                  <span class="text-white"><strong>John Proctor is the Villain</strong> — Scene Shop & Lighting Tech</span>
+                  <span class="text-yellow-500 font-mono">2024</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                  <span class="text-white"><strong>Cabaret</strong> — Scene Shop & Lighting Tech</span>
+                  <span class="text-yellow-500 font-mono">2024</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                  <span class="text-white"><strong>The Moors</strong> — Scene Shop & Lighting Tech</span>
+                  <span class="text-yellow-500 font-mono">2023</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-white"><strong>Electra</strong> — Light Board Op. & Scene Shop/Lighting Tech</span>
+                  <span class="text-yellow-500 font-mono">2023</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Design & Tech Resume -->
+      <div id="resume-content-game" class="hidden space-y-12">
+        <div class="flex justify-end">
+          <a href="https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/game-resume.pdf" target="_blank" class="inline-flex items-center gap-3 bg-yellow-500 hover:bg-yellow-400 text-neutral-950 px-6 py-3 rounded text-xs uppercase tracking-widest font-bold font-mono transition-all">
+            <span>Download Game Design Resume ↗</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="space-y-8">
+            <div class="outline-card p-6 rounded-lg space-y-3">
+              <h3 class="serif-title text-xl text-yellow-400 italic">Technical Skills</h3>
+              <ul class="text-xs text-neutral-300 space-y-1.5 leading-relaxed font-light">
+                <li>• <strong>Languages:</strong> C#, C++, Python, Java, Kotlin, JavaScript</li>
+                <li>• <strong>Engines & Tools:</strong> Unreal Engine 5.5, Unity 6, Blender, Git</li>
+                <li>• <strong>Architecture:</strong> State Machines, Decoupled Systems, Data Structures</li>
+              </ul>
+            </div>
+            <div class="outline-card p-6 rounded-lg space-y-3">
+              <h3 class="serif-title text-xl text-yellow-400 italic">Academic Excellence</h3>
+              <p class="text-sm font-bold text-white">GPA: 3.948</p>
+              <p class="text-xs text-neutral-400">Case Western Reserve University (2023–2027)</p>
+            </div>
+          </div>
+          <div class="md:col-span-2 space-y-6">
+            <div class="outline-card p-6 md:p-8 rounded-lg space-y-6">
+              <h3 class="serif-title text-2xl text-white italic border-b border-neutral-800 pb-3">Technical Game Design Projects</h3>
+              <div class="space-y-5 text-xs md:text-sm">
+                <div class="border-b border-white/5 pb-4">
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>Bedlam — 3D Psychological Horror System (Unity / C#)</span>
+                    <span class="text-yellow-500 font-mono">Fall 2025</span>
+                  </div>
+                  <p class="text-neutral-300 font-light mt-1">Engineered decoupled interaction interface and custom Event Management System synchronizing lighting cues and audio scares.</p>
+                </div>
+                <div class="border-b border-white/5 pb-4">
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>Claw Patrol — AI State Machine & Combat Balancing (Unity / C#)</span>
+                    <span class="text-yellow-500 font-mono">2024</span>
+                  </div>
+                  <p class="text-neutral-300 font-light mt-1">Scripted modular enemy AI states and iterated on combat parameters with playtest data.</p>
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold text-white mb-1">
+                    <span>Jade & Co — Dynamic State Narrative Engine (Web Logic)</span>
+                    <span class="text-yellow-500 font-mono">2024</span>
+                  </div>
+                  <p class="text-neutral-300 font-light mt-1">Built non-linear state graph and puzzle dependency system across branching narrative paths.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  `;
-}
 
-function switchLightingTab(mode) {
-  const btnPhotos = document.getElementById('tab-btn-ld-photos');
-  const btnPaper = document.getElementById('tab-btn-ld-paperwork');
-  const contentPhotos = document.getElementById('ld-tab-content-photos');
-  const contentPaper = document.getElementById('ld-tab-content-paperwork');
+    <!-- VIEW: PHOTOGRAPHY -->
+    <div id="view-photography" class="hidden w-full max-w-[1360px] mx-auto px-4 md:px-8 py-8 page-enter">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 pb-6 border-b border-neutral-800">
+        <div>
+          <a href="#home" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors mb-4">
+            <span>← Back to Home</span>
+          </a>
+          <h1 class="serif-title text-4xl md:text-5xl italic text-neutral-100">Photography Projects</h1>
+        </div>
+        <div class="flex items-center bg-neutral-900 border border-neutral-800 p-1 rounded-sm self-start md:self-auto">
+          <button id="tab-btn-events" onclick="switchPhotoTab('events')" class="px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer">
+            Event Photography
+          </button>
+          <button id="tab-btn-street" onclick="switchPhotoTab('street')" class="px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer">
+            Street Photography
+          </button>
+        </div>
+      </div>
+      <div id="photo-content-events" class="space-y-12">
+        <p class="text-neutral-400 text-sm tracking-wide mb-6">Organized as "One Project = One Event" for deep visual storytelling.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="events-grid"></div>
+      </div>
+      <div id="photo-content-street" class="hidden space-y-6">
+        <p class="text-neutral-400 text-sm tracking-wide mb-4 text-center">Capturing candid moments and urban geometry from city streets (uncropped view).</p>
+        <div id="street-grid"></div>
+      </div>
+    </div>
 
-  if (!btnPhotos || !btnPaper || !contentPhotos || !contentPaper) return;
+    <!-- VIEW: LIGHTING DESIGN MAIN -->
+    <div id="view-lighting-design" class="hidden w-full max-w-[1200px] mx-auto px-6 md:px-12 py-8 page-enter">
+      <a href="#home" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors mb-6">
+        <span>← Back to Home</span>
+      </a>
+      <div class="border-b border-neutral-800 pb-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <h1 class="serif-title text-4xl md:text-5xl italic text-neutral-100 mb-2">Lighting Design & Technical Portfolio</h1>
+          <p class="text-neutral-400 text-sm tracking-wide">Theatrical Lighting, Light Plots, Magic Sheets, Spot Sheets, and Internships</p>
+        </div>
+        <a href="https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/lighting.pdf" target="_blank" class="inline-flex items-center gap-3 bg-yellow-500 hover:bg-yellow-400 text-black px-6 py-3 rounded text-xs font-bold uppercase tracking-[0.2em] transition-all shrink-0">
+          <span>View Full Lighting PDF ↗</span>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="lighting-projects-grid"></div>
+    </div>
 
-  if (mode === 'photos') {
-    btnPhotos.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm";
-    btnPaper.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm";
-    contentPhotos.classList.remove('hidden');
-    contentPaper.classList.add('hidden');
-  } else {
-    btnPaper.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm";
-    btnPhotos.className = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm";
-    contentPaper.classList.remove('hidden');
-    contentPhotos.classList.add('hidden');
-  }
-}
+    <div id="view-lighting-detail" class="hidden w-full page-enter"></div>
+    <div id="view-event-detail" class="hidden w-full page-enter"></div>
 
-function renderPhotographyContent() {
-const eventsGrid = document.getElementById('events-grid');
-if (!eventsGrid) return;
+    <!-- VIEW: VIDEO & GRAPHIC DESIGN -->
+    <div id="view-generic-detail" class="hidden space-y-8 page-enter w-full">
+      <div class="max-w-[1360px] mx-auto px-4 md:px-8 w-full">
+        <a href="#home" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-400 hover:text-white transition-colors">
+          <span>← Back to Home</span>
+        </a>
+        <div class="border-b border-neutral-800 pb-6 mt-4">
+          <h1 id="generic-title" class="serif-title text-4xl md:text-5xl italic text-neutral-100"></h1>
+        </div>
+      </div>
+      <div id="generic-content-area" class="w-full mt-4"></div>
+    </div>
 
-eventsGrid.innerHTML = eventProjects.map(p => `
-<a href="#event-${p.id}" class="outline-card p-6 rounded-sm group cursor-pointer flex flex-col justify-between block">
-<div class="overflow-hidden aspect-video mb-4 rounded-sm bg-black relative flex justify-center items-center">
-${smartImageHtml(`${p.prefix}0`, p.title, "w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100 object-center")}
-</div>
-<div>
-<h3 class="serif-title text-2xl italic text-neutral-100 mb-2 group-hover:text-yellow-400 transition-colors">${p.title}</h3>
-<p class="text-neutral-400 text-xs leading-relaxed mb-4 font-light">${p.desc}</p>
-<span class="text-[10px] uppercase tracking-[0.2em] text-neutral-300 font-medium group-hover:text-white flex items-center gap-1">
-View Project Gallery ↗
-</span>
-</div>
-</a>
-`).join('');
+    <!-- VIEW: GAME DESIGN MAIN -->
+    <div id="view-game-design" class="hidden gd-body max-w-[1200px] mx-auto px-6 md:px-12 w-full page-enter">
+      <a href="#home" class="mb-12 inline-flex items-center gap-2 text-sm uppercase tracking-widest text-neutral-400 hover:text-yellow-500 transition-colors font-bold">
+        <span>← Back to Main Portfolio</span>
+      </a>
+      <div class="flex flex-col items-start md:items-center text-left md:text-center px-4 mb-24">
+        <h2 class="text-yellow-600 font-bold tracking-[0.4em] text-sm mb-6 uppercase">Portfolio 2026</h2>
+        <h1 class="text-6xl md:text-8xl font-hero font-bold mb-6 text-white leading-none uppercase">
+          Technical <br class="hidden md:block">
+          <span class="text-gold-gradient block md:inline-block mt-2 tracking-wide">Game Designer</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-neutral-200 max-w-3xl mx-auto leading-relaxed mb-8 font-light tracking-wide">
+          Bridging the gap between Engineering & Art.
+        </p>
+        <div class="flex justify-start md:justify-center flex-wrap gap-6 text-neutral-300 text-xs font-bold tracking-[0.2em] uppercase font-hero opacity-80">
+          <span>C# / C++ / Python</span>
+          <span>Unity & Unreal Engine</span>
+          <span>Systems Architecture</span>
+          <span>Gameplay Scripting</span>
+        </div>
+      </div>
+      <div class="mb-12 border-b border-white/10 pb-6">
+        <h2 class="text-4xl md:text-5xl font-hero font-bold text-white uppercase mb-2">Selected Works</h2>
+        <p class="text-neutral-300 font-light text-lg">Systems, Tools, and Gameplay</p>
+      </div>
+      <div class="grid gap-12" id="game-projects-grid"></div>
+    </div>
 
-const streetGrid = document.getElementById('street-grid');
-if (streetGrid) {
-let streetItems = '';
-streetPhotos.forEach((url) => {
-  streetItems += `
-  <div class="uncropped-photo-item">
-    ${smartImageHtml(url, `Street Shot`, "w-full h-auto object-contain block")}
-  </div>
-  `;
-});
-streetGrid.innerHTML = `<div class="uncropped-masonry-container">${streetItems}</div>`;
-}
-if (isAdminLoggedIn) enableEditableElements();
-}
+    <!-- VIEW: GAME DETAIL -->
+    <div id="view-game-detail" class="hidden gd-body pb-20 max-w-[1200px] mx-auto px-6 md:px-12 w-full page-enter">
+      <a href="#game-design" class="mb-8 text-neutral-200 hover:text-white inline-flex items-center gap-2 text-sm uppercase tracking-widest font-bold transition-colors mt-8">
+        ← Back to Projects
+      </a>
+      <div class="grid md:grid-cols-5 gap-12">
+        <div class="md:col-span-3">
+          <h1 id="gd-detail-title" class="text-6xl font-hero font-bold text-white uppercase mb-4"></h1>
+          <p id="gd-detail-subtitle" class="text-xl text-yellow-500 font-light mb-8"></p>
+          <div id="gd-detail-visual" class="mb-8 w-full bg-black rounded-lg border border-white/20 overflow-hidden shadow-2xl aspect-video flex justify-center items-center"></div>
+          <h3 class="text-xl font-bold text-white uppercase mb-4 border-l-4 border-yellow-600 pl-4">Technical Breakdown</h3>
+          <div class="text-neutral-100 leading-loose font-light space-y-6">
+            <p id="gd-detail-desc"></p>
+            <p id="gd-detail-detailedDesc"></p>
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <div class="glass-panel p-8 rounded-lg sticky top-32 space-y-6">
+            <h4 class="text-xs text-neutral-200 uppercase tracking-widest font-bold">Project Info</h4>
+            <div>
+              <span class="block text-xs text-neutral-300 uppercase font-bold mb-1">Role</span>
+              <span id="gd-detail-role" class="text-white text-lg font-light block"></span>
+            </div>
+            <div>
+              <span class="block text-xs text-neutral-300 uppercase font-bold mb-1">Engine</span>
+              <span id="gd-detail-engine" class="text-white text-lg font-light"></span>
+            </div>
+            <div>
+              <span class="block text-xs text-neutral-300 uppercase font-bold mb-2">Key Tech</span>
+              <div id="gd-detail-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="pt-6 border-t border-white/20">
+              <a id="gd-detail-link" href="#" target="_blank" class="block w-full text-center bg-yellow-600 text-black font-bold py-4 uppercase text-sm hover:bg-white transition-colors tracking-widest">
+                Play / Download
+              </a>
+              <p id="gd-detail-notice" class="hidden text-[11px] text-neutral-400 mt-4 leading-relaxed italic border-l-2 border-neutral-600 pl-2"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-function switchPhotoTab(tab) {
-const btnEvents = document.getElementById('tab-btn-events');
-const btnStreet = document.getElementById('tab-btn-street');
-const contentEvents = document.getElementById('photo-content-events');
-const contentStreet = document.getElementById('photo-content-street');
+  </main>
 
-if (!btnEvents || !btnStreet) return;
+  <footer class="relative z-20 w-full bg-[#070a0f] border-t border-neutral-800/60 mt-20 py-10 px-6 md:px-16">
+    <div class="max-w-[1360px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div class="space-y-1">
+        <div class="serif-title text-xl text-neutral-100 tracking-wider">Amanda Hsu</div>
+        <p class="text-xs text-neutral-400 font-light">Theatrical Lighting Design & Computer Science • Case Western Reserve University</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-6 text-xs">
+        <a href="mailto:amandahsu0613@gmail.com" class="text-neutral-200 hover:text-yellow-400 font-mono transition-colors">amandahsu0613@gmail.com</a>
+        <a href="mailto:mxh1084@case.edu" class="text-neutral-200 hover:text-yellow-400 font-mono transition-colors">mxh1084@case.edu</a>
+      </div>
+    </div>
+  </footer>
 
-if (tab === 'events') {
-btnEvents.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm";
-btnStreet.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm";
-contentEvents.classList.remove('hidden');
-contentStreet.classList.add('hidden');
-} else {
-btnStreet.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm";
-btnEvents.className = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm";
-contentStreet.classList.remove('hidden');
-contentEvents.classList.add('hidden');
-}
-}
+  <script>
+    const SUPABASE_STORAGE_URL = 'https://alvboxtaouzggqvkoanz.supabase.co/storage/v1/object/public/portfolio-images/';
 
-function triggerBrandAnimation() {
-const heroTitle = document.getElementById('hero-title');
-if (heroTitle) {
-heroTitle.classList.remove('hero-brand-animate-active');
-void heroTitle.offsetWidth;
-setTimeout(() => {
-heroTitle.classList.add('hero-brand-animate-active');
-}, 3000);
-}
-}
+    // Try multiple extensions and cases for Supabase Storage images
+    window.smartImageHtml = function(baseName, altText, className = "w-full h-auto object-contain") {
+      const cleanBase = (baseName || "").trim();
+      const parts = cleanBase.split('/');
+      const folder = parts.length > 1 ? parts[0] : '';
+      const fileName = parts.length > 1 ? parts[1] : cleanBase;
 
-function handleRouter() {
-const rawHash = window.location.hash || '#home';
-const hash = rawHash.toLowerCase();
-const views = ['view-home', 'view-photography', 'view-lighting-design', 'view-lighting-detail', 'view-generic-detail', 'view-game-design', 'view-game-detail', 'view-event-detail'];
-views.forEach(id => {
-const el = document.getElementById(id);
-if (el) el.classList.add('hidden');
-});
+      let candidates = [];
+      if (folder.toLowerCase() === 'ttto') {
+        const numMatch = fileName.match(/(\d+)$/);
+        const num = numMatch ? numMatch[1] : '0';
+        candidates.push(`${SUPABASE_STORAGE_URL}ttto/TTTO-${num}.jpg`);
+        candidates.push(`${SUPABASE_STORAGE_URL}ttto/TTTO-${num}.JPG`);
+      }
 
-if (hash === '#home' || hash === '') {
-document.getElementById('view-home').classList.remove('hidden');
-renderHomeHeroCollage();
-triggerBrandAnimation();
-} else if (hash === '#photography') {
-document.getElementById('view-photography').classList.remove('hidden');
-renderPhotographyContent();
-} else if (hash === '#lighting-design') {
-document.getElementById('view-lighting-design').classList.remove('hidden');
-renderLightingContent();
-} else if (hash === '#video-graphic-design') {
-document.getElementById('view-generic-detail').classList.remove('hidden');
-document.getElementById('generic-title').textContent = 'Video & Graphic Design';
-const container = document.getElementById('generic-content-area');
-container.innerHTML = `
-<div class="text-neutral-400 text-sm tracking-wide mb-8 text-center">Graphic Design & Brand Identity Showcase (Full View Masonry)</div>
-<div class="w-full">${generateGraphicDesignGrid()}</div>
-`;
-} else if (hash === '#game-design') {
-document.getElementById('view-game-design').classList.remove('hidden');
-renderGameProjectsContent();
-} else if (hash.startsWith('#lighting-')) {
-const id = hash.replace('#lighting-', '');
-const project = lightingProjects.find(p => p.id.toLowerCase() === id);
-if (project) {
-const detailView = document.getElementById('view-lighting-detail');
-const collageHtml = generateResponsivePhotoGrid(project.prefix.replace(/-$/, ''));
-const paperworkHtml = generatePaperworkView(project);
+      candidates.push(
+        `${SUPABASE_STORAGE_URL}${cleanBase}.jpg`,
+        `${SUPABASE_STORAGE_URL}${cleanBase}.JPG`,
+        `${SUPABASE_STORAGE_URL}${cleanBase}.png`,
+        `${SUPABASE_STORAGE_URL}${cleanBase.toLowerCase()}.jpg`
+      );
+      if (folder) {
+        candidates.push(`${SUPABASE_STORAGE_URL}${folder.toLowerCase()}/${fileName.toUpperCase()}.jpg`);
+      }
 
-detailView.innerHTML = `
-<div class="w-full px-6 md:px-16 py-16 relative flex flex-col items-center text-center bg-[#0b0f15]/90 backdrop-blur-md border-b border-neutral-800 shadow-xl">
-<div class="max-w-[1200px] w-full mx-auto relative z-10 flex flex-col items-center">
-<div class="w-full flex justify-start mb-6">
-<a href="#lighting-design" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors font-medium">
-<span>← Back to Lighting Design</span>
-</a>
-</div>
-<span class="text-xs uppercase tracking-[0.2em] text-yellow-500 font-mono block mb-2">${project.season} — ${project.role}</span>
-<h1 class="serif-title text-4xl md:text-6xl italic text-white mb-3 text-center">${project.title}</h1>
-<p class="text-neutral-300 text-sm md:text-base font-light mb-8 text-center">${project.subtitle}</p>
+      candidates = [...new Set(candidates)].filter(Boolean);
+      const candidatesAttr = encodeURIComponent(JSON.stringify(candidates));
+      const isCover = cleanBase.toLowerCase().includes('-0');
+      const clickAttr = isCover ? '' : 'onclick="openLightbox(this.src)"';
+      const cursorStyle = isCover ? 'cursor: default;' : 'cursor: zoom-in;';
 
-<div class="grid md:grid-cols-2 gap-8 text-left max-w-4xl mx-auto w-full bg-neutral-900/80 border border-neutral-800 p-8 rounded-lg mb-10">
-<div>
-<h3 class="serif-title text-xl italic text-white mb-3">About the Production</h3>
-<p class="text-neutral-300 text-xs md:text-sm leading-relaxed">${project.aboutPlay}</p>
-</div>
-<div>
-<h3 class="serif-title text-xl italic text-white mb-3">Lighting Design & Responsibilities</h3>
-<p class="text-neutral-300 text-xs md:text-sm leading-relaxed">${project.aboutDesign}</p>
-</div>
-</div>
+      return `<img src="${candidates[0]}" alt="${altText}" class="${className}" style="${cursorStyle}" data-candidates="${candidatesAttr}" data-candidate-idx="0" onerror="handleSmartImageError(this)" loading="lazy" decoding="async" ${clickAttr}>`;
+    };
 
-<div class="flex items-center bg-neutral-900 border border-neutral-700/80 p-1.5 rounded-sm">
-  <button id="tab-btn-ld-photos" onclick="switchLightingTab('photos')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer">
-    Production Photos
-  </button>
-  <button id="tab-btn-ld-paperwork" onclick="switchLightingTab('paperwork')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer">
-    Light Plot & Paperwork
-  </button>
-</div>
+    window.handleSmartImageError = function(imgEl) {
+      try {
+        const candidates = JSON.parse(decodeURIComponent(imgEl.dataset.candidates || "[]"));
+        const idx = parseInt(imgEl.dataset.candidateIdx || "0", 10) + 1;
+        if (idx < candidates.length) {
+          imgEl.dataset.candidateIdx = String(idx);
+          imgEl.src = candidates[idx];
+        } else {
+          const card = imgEl.closest('.uncropped-photo-item') || imgEl.closest('.outline-card');
+          if (card) card.style.display = 'none';
+        }
+      } catch {
+        const card = imgEl.closest('.uncropped-photo-item') || imgEl.closest('.outline-card');
+        if (card) card.style.display = 'none';
+      }
+    };
 
-</div>
-</div>
+    function openLightbox(src) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      if (modal && img) {
+        img.src = src;
+        modal.classList.remove('hidden');
+      }
+    }
 
-<div id="ld-tab-content-photos" class="w-full mt-8">
-  <div class="text-center mb-6">
-    <h3 class="text-xs uppercase tracking-[0.3em] text-neutral-400 font-mono">Production Photo Stack (100% Uncropped View)</h3>
-  </div>
-  ${collageHtml}
-</div>
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal) modal.classList.add('hidden');
+    }
 
-<div id="ld-tab-content-paperwork" class="hidden w-full mt-8">
-  <div class="text-center mb-6">
-    <h3 class="text-xs uppercase tracking-[0.3em] text-yellow-500 font-mono">Technical Drawings, Systems & Plots</h3>
-  </div>
-  ${paperworkHtml}
-</div>
-`;
-detailView.classList.remove('hidden');
-}
-} else if (hash.startsWith('#event-')) {
-const id = parseInt(hash.replace('#event-', ''));
-const project = eventProjects.find(p => p.id === id);
-if (project) {
-let detailView = document.getElementById('view-event-detail');
-if (!detailView) {
-detailView = document.createElement('div');
-detailView.id = 'view-event-detail';
-detailView.className = 'hidden w-full min-h-screen page-enter';
-document.querySelector('main').appendChild(detailView);
-}
-const collageHtml = generateResponsivePhotoGrid(project.prefix.replace(/-$/, ''));
-detailView.innerHTML = `
-<div class="w-full px-6 md:px-16 py-16 relative flex flex-col items-center text-center bg-[#0b0f15]/90 backdrop-blur-md border-b border-neutral-800 shadow-xl">
-<div class="max-w-[1200px] w-full mx-auto relative z-10 flex flex-col items-center">
-<div class="w-full flex justify-start mb-6">
-<a href="#photography" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors font-medium">
-<span>← Back to Photography</span>
-</a>
-</div>
-<span class="text-xs uppercase tracking-[0.2em] text-neutral-400 font-mono block mb-2">${project.date}</span>
-<h1 class="serif-title text-4xl md:text-6xl italic text-white mb-4 text-center">${project.title}</h1>
-<p class="text-neutral-300 text-sm md:text-base max-w-2xl font-light leading-relaxed text-center">${project.desc}</p>
-</div>
-</div>
-<div class="w-full mt-8">${collageHtml}</div>
-`;
-detailView.classList.remove('hidden');
-}
-} else if (hash.startsWith('#game-design') || hash.startsWith('#game-')) {
-if (hash === '#game-design') {
-document.getElementById('view-game-design').classList.remove('hidden');
-renderGameProjectsContent();
-} else {
-const projectId = hash.replace('#game-', '');
-const data = gameProjects[projectId];
-if (data) {
-document.getElementById('gd-detail-title').textContent = data.title;
-document.getElementById('gd-detail-subtitle').textContent = data.subtitle;
-document.getElementById('gd-detail-visual').innerHTML = data.visualHtml;
-document.getElementById('gd-detail-desc').textContent = data.desc;
-document.getElementById('gd-detail-detailedDesc').textContent = data.detailedDesc;
-document.getElementById('gd-detail-role').textContent = data.role;
-document.getElementById('gd-detail-engine').textContent = data.engine;
+    function generateBackgroundParticles() {
+      const container = document.getElementById('bg-canvas');
+      if (!container) return;
+      container.innerHTML = '';
+      const colors = ['#7dd3fc', '#93c5fd', '#fdba74', '#86efac', '#d8b4fe', '#fde047', '#ffffff'];
 
-const tagsContainer = document.getElementById('gd-detail-tags');
-tagsContainer.innerHTML = data.tags.map(tag => `<span class="text-xs px-3 py-1.5 bg-white/10 text-yellow-500 border border-white/20 rounded-sm">${tag}</span>`).join('');
+      for (let i = 0; i < 60; i++) {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        const size = Math.random() * 24 + 8;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.opacity = (Math.random() * 0.4 + 0.25).toFixed(2);
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.top = `${Math.random() * 100}%`;
+        el.style.setProperty('--move-x', `${(Math.random() - 0.5) * 60}px`);
+        el.style.setProperty('--move-y', `${(Math.random() - 0.5) * 60}px`);
+        el.style.setProperty('--duration', `${Math.random() * 20 + 15}s`);
+        el.style.animationDelay = `${Math.random() * -20}s`;
+        container.appendChild(el);
+      }
+    }
 
-const linkEl = document.getElementById('gd-detail-link');
-linkEl.href = data.link;
-linkEl.textContent = data.linkText;
+    function renderHomeHeroCollage() {
+      const grid = document.getElementById('home-hero-grid');
+      if (!grid) return;
+      let html = '';
+      for (let round = 0; round < 2; round++) {
+        for (let i = 1; i <= 18; i++) {
+          html += `<div class="h-[280px] overflow-hidden">${smartImageHtml(`home/home-${i}`, `Hero ${i}`, "w-full h-full object-cover")}</div>`;
+        }
+      }
+      grid.innerHTML = html;
+    }
 
-let noticeEl = document.getElementById('gd-detail-notice');
-if (data.notice) {
-noticeEl.textContent = data.notice;
-noticeEl.classList.remove('hidden');
-noticeEl.classList.add('block');
-} else {
-noticeEl.classList.remove('block');
-noticeEl.classList.add('hidden');
-}
-document.getElementById('view-game-detail').classList.remove('hidden');
-}
-}
-}
-window.scrollTo({ top: 0, behavior: 'smooth' });
-if (isAdminLoggedIn) enableEditableElements();
-}
+    // Portfolio data
+    const eventProjects = [
+      { id: 1, title: "Korean Student Association", date: "Winter 2025", prefix: "ksa/ksa-", desc: "Community gatherings, cultural showcases, and student moments across campus." },
+      { id: 2, title: "The Trail To Oregon!", date: "Spring 2025", prefix: "ttto/TTTO-", desc: "Stage production documentation capturing dramatic moments and performances." },
+      { id: 3, title: "Battle of the Band 2025", date: "Summer 2025", prefix: "botb/botb-", desc: "High-energy stage performances, musician portraits, and crowd reactions." },
+      { id: 4, title: "Battle of the Band 2026", date: "Summer 2026", prefix: "botb6/botb6-", desc: "Latest edition featuring live sets, stage lighting, and crowd engagement." },
+      { id: 5, title: "Haunted Halls - Halloween", date: "Autumn 2025", prefix: "haunted/Haunted House-", desc: "Atmospheric lighting, costume details, and haunted house reactions." },
+      { id: 6, title: "Popular Music Group", date: "Winter 2025", prefix: "popular/Popular Music Group-", desc: "Live studio sessions and energetic band performances." },
+      { id: 7, title: "Thwing Study Over 2025", date: "Spring 2025", prefix: "tso/tso-", desc: "Late-night study sessions and community bonding documentation." },
+      { id: 8, title: "UPBizarre", date: "Winter 2025", prefix: "upba/upba-", desc: "Artistic showcase highlighting unique campus performances." },
+      { id: 9, title: "Student Club Expo", date: "Autumn 2025", prefix: "student/Student-", desc: "Student organizations, interactive booths, and campus engagement." }
+    ];
 
-function toggleMobileMenu() {
-const menu = document.getElementById('mobile-menu');
-if (!menu) return;
-menu.classList.toggle('hidden');
-}
+    const streetPhotos = Array.from({ length: 25 }, (_, i) => `street/street-${i + 1}`);
 
-window.addEventListener('hashchange', handleRouter);
+    const lightingProjects = [
+      {
+        id: "romeo-and-juliet",
+        title: "Romeo and Juliet",
+        subtitle: "CWRU Fall 2026 / Dir. Christopher Bohan & Maya Zimmer",
+        role: "Lighting Designer",
+        season: "Fall 2026 at CWRU",
+        prefix: "rj/rj-",
+        desc: "A modern time-loop adaptation featuring funky accents, contemporary dance, and a game-selection gobo.",
+        aboutPlay: "This modern adaptation of William Shakespeare's Romeo and Juliet reimagines the classic tragedy through the lens of rebirth and a time-loop premise: if Romeo and Juliet were given a second chance to relive the final three days before their deaths, would they be able to change their fate—or are they still bound by the same feud, impulse, and grief?",
+        aboutDesign: "Designed for Case Western Reserve University (Fall 2026) under directors Christopher Bohan and Maya Zimmer, this production breaks away from traditional, classical Shakespearean lighting. Incorporating funky elements and contemporary dance, the design uses playful color contrasts, rhythmic transitions, and dynamic movement—including a game-selection gobo that makes it feel as though Romeo and Juliet are being selected.",
+        paperwork: [
+          { title: "Light Plot", type: "PDF Document", isPdf: true, pdfUrl: `${SUPABASE_STORAGE_URL}rj/plot.pdf`, desc: "Lighting plot and fixture layout (rj/plot.pdf)." },
+          { title: "Paperwork Visual Sheet", type: "Image Sheet", image: "rj/paper-1", desc: "Production paperwork sheet (rj/paper-1)." },
+          { title: "Paperwork Document", type: "PDF Document", isPdf: true, pdfUrl: `${SUPABASE_STORAGE_URL}rj/paper-2.pdf`, desc: "Extended paperwork schedule (rj/paper-2.pdf)." },
+          { title: "Reference & Research", type: "PDF Document", isPdf: true, pdfUrl: `${SUPABASE_STORAGE_URL}rj/reference.pdf`, desc: "Visual research and mood references (rj/reference.pdf)." }
+        ]
+      },
+      {
+        id: "luchadora",
+        title: "Luchadora",
+        subtitle: "PCPA Summer 2026 Season",
+        role: "Assistant Lighting Designer",
+        season: "Summer 2026 Internship at PCPA",
+        prefix: "luchadora/luchadora-",
+        desc: "Spot sheets, paperwork management, channel checks, focus notes, and cue synchronization.",
+        aboutPlay: "Luchadora blends coming-of-age drama with the theatrical athleticism of Lucha Libre.",
+        aboutDesign: "Served as Assistant Lighting Designer under Kieth W. Rice during the PCPA Summer 2026 season.",
+        paperwork: [
+          { title: "Vectorworks Light Plot", type: "CAD Plot", image: "luchadora/plot", pdfUrl: `${SUPABASE_STORAGE_URL}luchadora/viewport-1.pdf`, desc: "Full venue lighting layout with rigging points and instrument numbering." },
+          { title: "Magic Sheet / Systems Layout", type: "Focus & Systems", image: "luchadora/magic", desc: "Color system matrix, moving head beam angles, and area breakdown." },
+          { title: "Spot Sheets & Cue Tracker", type: "PDF Document", isPdf: true, pdfUrl: `${SUPABASE_STORAGE_URL}luchadora/spot-1.pdf`, desc: "Followspot pick-up sheets and cue transitions." }
+        ]
+      },
+      {
+        id: "beehive",
+        title: "Beehive: The '60s Musical",
+        subtitle: "PCPA Summer 2026 Season",
+        role: "Assistant Lighting Designer",
+        season: "Summer 2026 Internship at PCPA",
+        prefix: "beehive/beehive-",
+        desc: "Dual-venue plots, spot sheets, channel checks, and cue synchronization across 30+ musical numbers.",
+        aboutPlay: "Beehive celebrates the powerful female vocalists who defined the 1960s.",
+        aboutDesign: "Assisted LD Kieth W. Rice on both indoor (Marian) and outdoor (Solvang) stage transfers.",
+        paperwork: [
+          { title: "Marian Light Plot", type: "CAD Plot", image: "beehive/plot-1", pdfUrl: `${SUPABASE_STORAGE_URL}beehive/viewport-1.pdf`, desc: "Indoor proscenium rig layout." },
+          { title: "Solvang Light Plot", type: "CAD Plot", image: "beehive/plot-2", pdfUrl: `${SUPABASE_STORAGE_URL}beehive/viewport-2.pdf`, desc: "Outdoor amphitheater thrust rig layout." },
+          { title: "Hookup & Instrument Schedule", type: "Lightwright Export", image: "beehive/hookup", desc: "Channel-to-dimmer assignments and gel cut list." }
+        ]
+      },
+      { id: "the-harvest", title: "The Harvest", subtitle: "Samuel D. Hunter / Kalberer Theatre", role: "Lighting Designer", season: "Fall 2025 at CWRU", prefix: "harvest/harvest-", desc: "Grounded realism in an Idaho church basement driven by practical light sources.", aboutPlay: "Young missionaries prepare for a trip to the Middle East inside a small evangelical church basement.", aboutDesign: "Practical fluorescents, basement windows, and staircase shafts sculpt emotional tension." },
+      { id: "fun-home", title: "Fun Home", subtitle: "Musical / Player's Theater Group", role: "Co-Lighting Designer", season: "Fall 2023", prefix: "funhome/funhome-", desc: "Transitions from cheerful to somber using moving lights and contrasting palettes.", aboutPlay: "Based on Alison Bechdel's graphic novel about memory, family, and coming out.", aboutDesign: "Synchronized moving lights and color shifts with music and choreography." },
+      { id: "hurricane-diane", title: "Hurricane Diane", subtitle: "Play by Madeleine George", role: "Lighting Designer (Class Final)", season: "Spring 2024", prefix: "diane/diane-", desc: "Warm kitchen lighting escalating into saturated storm strobes and silence.", aboutPlay: "A modern-day Dionysus returns to Earth as a permaculturist named Diane.", aboutDesign: "My first complete CAD lighting plot, focus areas, and color key." },
+      { id: "midsummer", title: "A Midsummer Night's Dream", subtitle: "William Shakespeare / The Lir Academy", role: "Solo Lighting Designer", season: "Fall 2024 (Dublin)", prefix: "midsummer/midsummer-", desc: "Explores warm and cool contrasts between mortal lovers and woodland fairies.", aboutPlay: "Four young lovers and amateur actors get lost in an enchanted forest.", aboutDesign: "First independent full lighting design completed during study abroad." },
+      { id: "into-the-woods", title: "Into the Woods", subtitle: "High School Musical Production", role: "Tech Lighting Leader", season: "Spring 2023", prefix: "woods/woods-", desc: "Maximized conventional fixtures, color gels, clock gobos, and shadow play.", aboutPlay: "Classic fairy tale characters cross paths with a Baker and his Wife.", aboutDesign: "Focused on precise fixture angles and gel choices within a tight budget." },
+      { id: "live-performances", title: "Live Performances & Cultural Showcases", subtitle: "Concerts, Cultural Shows & Cafés", role: "Lighting Team Leader", season: "2021–2023", prefix: "live/live-", desc: "Designed lighting for 10+ annual multicultural showcases and live concerts.", aboutPlay: "Annual student showcases celebrating culture, identity, and live music.", aboutDesign: "Tailored color palettes to regional aesthetics and musical moods." }
+    ];
 
-window.onload = function() {
-generateExactBackground();
-loadCustomData();
-renderHomeHeroCollage();
-renderPhotographyContent();
-renderLightingContent();
-renderGameProjectsContent();
-handleRouter();
-};
-</script></body></html>
+    const gameProjects = {
+      'bedlam': {
+        title: "Bedlam",
+        subtitle: "3D Horror Interaction System",
+        role: "Technical Designer & Sound Designer",
+        engine: "Unity",
+        tags: ["Unity", "C#", "Event Trigger Sys", "Sound Design"],
+        desc: "Engineered a decoupled interaction system using C# Interfaces and an Event Management System to synchronize lighting and audio scares.",
+        detailedDesc: "Built a modular component system allowing level designers to turn any static mesh into an interactive object by attaching a script without additional coding.",
+        visualHtml: `<img src="https://img.itch.zone/aW1nLzI0MzUyNTMyLnBuZw==/315x250%23c/KkcSLX.png" alt="Bedlam" class="w-full h-full object-cover object-top block" loading="lazy">`,
+        link: "https://cwru-ecse390.itch.io/bedlam-f2025-team-2",
+        linkText: "Play / Download"
+      },
+      'claw-patrol': {
+        title: "Claw Patrol",
+        subtitle: "AI State Machine Architecture",
+        role: "AI Design & Tower Systems",
+        engine: "Unity",
+        tags: ["Unity", "C#", "Enemy AI", "Combat Balance"],
+        desc: "Scripted 4 distinct enemy AI behaviors and balanced combat loops using weekly playtest data.",
+        detailedDesc: "Used a State Pattern to keep enemies responsive yet predictable for a platformer/tower defense hybrid.",
+        visualHtml: `<img src="https://img.itch.zone/aW1hZ2UvMjY1MzY4OS8xNTk2MTY4OS5wbmc=/794x1000/LCgUY6.png" alt="Claw Patrol" class="w-full h-full object-cover object-top block" loading="lazy">`,
+        link: "https://ecse-csds290.itch.io/2024-team-6",
+        linkText: "Play / Download"
+      },
+      'jade': {
+        title: "Jade & Co",
+        subtitle: "Interactive Narrative Adventure",
+        role: "Gameplay Programmer & Designer",
+        engine: "Web",
+        tags: ["Web", "Puzzle Design", "State Management"],
+        desc: "Scripted a non-linear text adventure with persistent world-state tracking across branching puzzles.",
+        detailedDesc: "Built a dynamic state system tracking both inventory and world conditions so puzzles can be solved in multiple orders.",
+        visualHtml: `<div class="w-full h-full bg-[#0a0a0a] p-6 font-retro text-xl leading-snug text-green-400 text-left"><div><span class="text-yellow-500 font-bold">&gt; LOOK AROUND</span></div><div class="mb-2">You are in a damp cave. A stone face blocks the path.</div><div><span class="text-yellow-500 font-bold">&gt; SAY MAP</span></div><div>The stone face crumbles. The path is clear.</div><div class="mt-4 flex items-center"><span class="text-yellow-500 mr-2">&gt;</span><span class="w-3 h-6 bg-green-500 cursor-blink"></span></div></div>`,
+        link: "https://docs.google.com/document/d/15FArA6f5fe7bJtgTXiOwKjdP04uFnTqH3ZW-CcZRRIU/edit?usp=sharing",
+        linkText: "View Design Doc",
+        notice: "* Original game link unavailable due to platform update. Redirecting to Game Design Document."
+      }
+    };
+
+    // Rendering helpers
+    function renderLightingContent() {
+      const grid = document.getElementById('lighting-projects-grid');
+      if (!grid) return;
+      grid.innerHTML = lightingProjects.map(p => `
+        <a href="#lighting-${p.id}" class="outline-card p-6 rounded-sm group flex flex-col justify-between">
+          <div class="overflow-hidden aspect-video mb-4 rounded-sm bg-black flex justify-center items-center">
+            ${smartImageHtml(`${p.prefix}0`, p.title, "w-full h-full object-cover group-hover:scale-105 transition-transform duration-700")}
+          </div>
+          <div>
+            <h3 class="serif-title text-2xl italic text-neutral-100 mb-1 group-hover:text-yellow-400 transition-colors">${p.title}</h3>
+            <p class="text-xs text-yellow-500 uppercase tracking-widest font-mono mb-3">${p.subtitle}</p>
+            <p class="text-neutral-400 text-xs leading-relaxed mb-4 font-light">${p.desc}</p>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-neutral-300 group-hover:text-white">View Project ↗</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function renderGameProjectsContent() {
+      const grid = document.getElementById('game-projects-grid');
+      if (!grid) return;
+      grid.innerHTML = Object.entries(gameProjects).map(([key, p]) => `
+        <a href="#game-${key}" class="group gd-card p-6 md:p-8 rounded-xl block">
+          <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-6 overflow-hidden rounded-lg border border-white/10 bg-black aspect-video flex items-center justify-center">${p.visualHtml}</div>
+            <div class="md:col-span-6 flex flex-col justify-center">
+              <h3 class="text-4xl font-hero font-bold text-white mb-2 group-hover:text-yellow-400 transition-colors uppercase">${p.title}</h3>
+              <h4 class="text-sm text-yellow-500 uppercase tracking-[0.2em] font-bold mb-4">${p.subtitle}</h4>
+              <p class="text-neutral-200 leading-relaxed text-base mb-6 font-light">${p.desc}</p>
+              <div class="flex flex-wrap gap-2 mb-6">${p.tags.map(t => `<span class="text-[10px] px-2 py-1 bg-black text-white font-bold uppercase tracking-wider border border-white/30">${t}</span>`).join('')}</div>
+              <span class="text-sm text-yellow-500 uppercase tracking-widest font-bold group-hover:text-white">View Details ↗</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function renderPhotographyContent() {
+      const eventsGrid = document.getElementById('events-grid');
+      if (eventsGrid) {
+        eventsGrid.innerHTML = eventProjects.map(p => `
+          <a href="#event-${p.id}" class="outline-card p-6 rounded-sm group flex flex-col justify-between">
+            <div class="overflow-hidden aspect-video mb-4 rounded-sm bg-black flex justify-center items-center">
+              ${smartImageHtml(`${p.prefix}0`, p.title, "w-full h-full object-cover group-hover:scale-105 transition-transform duration-700")}
+            </div>
+            <div>
+              <h3 class="serif-title text-2xl italic text-neutral-100 mb-2 group-hover:text-yellow-400 transition-colors">${p.title}</h3>
+              <p class="text-neutral-400 text-xs leading-relaxed mb-4 font-light">${p.desc}</p>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-neutral-300 group-hover:text-white">View Gallery ↗</span>
+            </div>
+          </a>
+        `).join('');
+      }
+      const streetGrid = document.getElementById('street-grid');
+      if (streetGrid) {
+        streetGrid.innerHTML = `<div class="uncropped-masonry-container">${streetPhotos.map(url => `<div class="uncropped-photo-item">${smartImageHtml(url, "Street Photo")}</div>`).join('')}</div>`;
+      }
+    }
+
+    function generatePhotoMasonry(folderPrefix, count = 25) {
+      let html = '';
+      for (let i = 1; i <= count; i++) {
+        html += `<div class="uncropped-photo-item">${smartImageHtml(`${folderPrefix}-${i}`, `Photo ${i}`)}</div>`;
+      }
+      return `<div class="uncropped-masonry-container">${html}</div>`;
+    }
+
+    function generatePaperworkView(project) {
+      if (!project.paperwork || project.paperwork.length === 0) {
+        return `<div class="max-w-lg mx-auto text-center py-16 outline-card p-10 rounded-lg"><h3 class="serif-title text-2xl text-white italic mb-2">Paperwork In Archive</h3><p class="text-neutral-400 text-xs">CAD Plots, Magic Sheets, and Hookups are available upon request.</p></div>`;
+      }
+      return `<div class="max-w-[1360px] mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-8 pb-12">${project.paperwork.map(pw => {
+        if (pw.isPdf) {
+          return `
+            <div class="outline-card rounded-lg p-6 space-y-4 md:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 pb-3">
+                <div>
+                  <span class="text-[10px] text-yellow-500 uppercase tracking-widest font-mono font-bold block">${pw.type}</span>
+                  <h4 class="serif-title text-xl text-white italic">${pw.title}</h4>
+                  <p class="text-xs text-neutral-400 mt-1">${pw.desc}</p>
+                </div>
+                <a href="${pw.pdfUrl}" target="_blank" class="bg-yellow-500 hover:bg-yellow-400 text-black text-xs font-mono font-bold uppercase tracking-widest px-4 py-2 rounded">Open PDF ↗</a>
+              </div>
+              <div class="w-full h-[750px] bg-black rounded border border-white/10 overflow-hidden">
+                <iframe src="${pw.pdfUrl}#view=FitH" class="w-full h-full border-0" title="${pw.title}"></iframe>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="outline-card rounded-lg p-6 space-y-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-neutral-800 pb-3 mb-2">
+                <span class="text-[10px] text-yellow-500 uppercase tracking-widest font-mono font-bold">${pw.type}</span>
+                ${pw.pdfUrl ? `<a href="${pw.pdfUrl}" target="_blank" class="text-[11px] uppercase tracking-widest text-neutral-300 hover:text-white font-mono">Open PDF ↗</a>` : ''}
+              </div>
+              <h4 class="serif-title text-xl text-white italic">${pw.title}</h4>
+              <p class="text-xs text-neutral-400 mt-1">${pw.desc}</p>
+            </div>
+            <div class="w-full bg-black/90 rounded border border-white/10 overflow-hidden p-2">
+              ${smartImageHtml(pw.image, pw.title, "w-full h-auto object-contain block")}
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    // Tab switchers
+    function switchTab(activeBtn, inactiveBtn, showEl, hideEl, baseActive, baseInactive) {
+      if (!activeBtn || !inactiveBtn || !showEl || !hideEl) return;
+      activeBtn.className = baseActive;
+      inactiveBtn.className = baseInactive;
+      showEl.classList.remove('hidden');
+      hideEl.classList.add('hidden');
+    }
+
+    function switchResumeTab(mode) {
+      const activeCls = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer font-mono";
+      const inactiveCls = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer font-mono";
+      const isTheater = mode === 'theater';
+      switchTab(
+        document.getElementById(isTheater ? 'resume-tab-theater' : 'resume-tab-game'),
+        document.getElementById(isTheater ? 'resume-tab-game' : 'resume-tab-theater'),
+        document.getElementById(isTheater ? 'resume-content-theater' : 'resume-content-game'),
+        document.getElementById(isTheater ? 'resume-content-game' : 'resume-content-theater'),
+        activeCls, inactiveCls
+      );
+    }
+
+    function switchPhotoTab(mode) {
+      const activeCls = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer";
+      const inactiveCls = "px-5 py-2 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer";
+      const isEvents = mode === 'events';
+      switchTab(
+        document.getElementById(isEvents ? 'tab-btn-events' : 'tab-btn-street'),
+        document.getElementById(isEvents ? 'tab-btn-street' : 'tab-btn-events'),
+        document.getElementById(isEvents ? 'photo-content-events' : 'photo-content-street'),
+        document.getElementById(isEvents ? 'photo-content-street' : 'photo-content-events'),
+        activeCls, inactiveCls
+      );
+    }
+
+    function switchLightingTab(mode) {
+      const activeCls = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium transition-all bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer";
+      const inactiveCls = "px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white transition-all rounded-sm cursor-pointer";
+      const isPhotos = mode === 'photos';
+      switchTab(
+        document.getElementById(isPhotos ? 'tab-btn-ld-photos' : 'tab-btn-ld-paperwork'),
+        document.getElementById(isPhotos ? 'tab-btn-ld-paperwork' : 'tab-btn-ld-photos'),
+        document.getElementById(isPhotos ? 'ld-tab-content-photos' : 'ld-tab-content-paperwork'),
+        document.getElementById(isPhotos ? 'ld-tab-content-paperwork' : 'ld-tab-content-photos'),
+        activeCls, inactiveCls
+      );
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function triggerBrandAnimation() {
+      const heroTitle = document.getElementById('hero-title');
+      if (!heroTitle) return;
+      heroTitle.classList.remove('hero-brand-animate-active');
+      void heroTitle.offsetWidth;
+      setTimeout(() => heroTitle.classList.add('hero-brand-animate-active'), 1500);
+    }
+
+    // Hash-based router
+    function handleRouter() {
+      const hash = (window.location.hash || '#home').toLowerCase();
+      const views = [
+        'view-home', 'view-resume', 'view-photography',
+        'view-lighting-design', 'view-lighting-detail',
+        'view-generic-detail', 'view-game-design',
+        'view-game-detail', 'view-event-detail'
+      ];
+      views.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+
+      if (hash === '#home' || hash === '') {
+        document.getElementById('view-home').classList.remove('hidden');
+        renderHomeHeroCollage();
+        triggerBrandAnimation();
+      } else if (hash === '#resume') {
+        document.getElementById('view-resume').classList.remove('hidden');
+      } else if (hash === '#photography') {
+        document.getElementById('view-photography').classList.remove('hidden');
+        renderPhotographyContent();
+      } else if (hash === '#lighting-design') {
+        document.getElementById('view-lighting-design').classList.remove('hidden');
+        renderLightingContent();
+      } else if (hash === '#video-graphic-design') {
+        document.getElementById('view-generic-detail').classList.remove('hidden');
+        document.getElementById('generic-title').textContent = 'Video & Graphic Design';
+        document.getElementById('generic-content-area').innerHTML =
+          `<div class="text-neutral-400 text-sm tracking-wide mb-8 text-center">Graphic Design & Brand Identity Showcase</div>${generatePhotoMasonry('graphic/graphic', 20)}`;
+      } else if (hash === '#game-design') {
+        document.getElementById('view-game-design').classList.remove('hidden');
+        renderGameProjectsContent();
+      } else if (hash.startsWith('#lighting-')) {
+        const id = hash.replace('#lighting-', '');
+        const project = lightingProjects.find(p => p.id.toLowerCase() === id);
+        if (project) {
+          const detailView = document.getElementById('view-lighting-detail');
+          const prefix = project.prefix.replace(/-$/, '');
+          detailView.innerHTML = `
+            <div class="w-full px-6 md:px-16 py-14 flex flex-col items-center text-center bg-[#0b0f15]/95 border-b border-neutral-800">
+              <div class="max-w-[1200px] w-full mx-auto flex flex-col items-center">
+                <div class="w-full flex justify-start mb-6">
+                  <a href="#lighting-design" class="text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white">← Back to Lighting Design</a>
+                </div>
+                <span class="text-xs uppercase tracking-[0.2em] text-yellow-500 font-mono mb-2">${project.season} — ${project.role}</span>
+                <h1 class="serif-title text-4xl md:text-6xl italic text-white mb-3">${project.title}</h1>
+                <p class="text-neutral-300 text-sm md:text-base font-light mb-8">${project.subtitle}</p>
+                <div class="grid md:grid-cols-2 gap-8 text-left max-w-4xl w-full outline-card p-8 rounded-lg mb-8">
+                  <div>
+                    <h3 class="serif-title text-xl italic text-white mb-3">About the Play</h3>
+                    <p class="text-neutral-300 text-xs md:text-sm leading-relaxed">${project.aboutPlay}</p>
+                  </div>
+                  <div>
+                    <h3 class="serif-title text-xl italic text-white mb-3">About Lighting Design</h3>
+                    <p class="text-neutral-300 text-xs md:text-sm leading-relaxed">${project.aboutDesign}</p>
+                  </div>
+                </div>
+                <div class="flex items-center bg-neutral-900 border border-neutral-700/80 p-1.5 rounded-sm">
+                  <button id="tab-btn-ld-photos" onclick="switchLightingTab('photos')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium bg-neutral-100 text-neutral-900 rounded-sm cursor-pointer">Production Photos</button>
+                  <button id="tab-btn-ld-paperwork" onclick="switchLightingTab('paperwork')" class="px-6 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400 hover:text-white rounded-sm cursor-pointer">Paperwork & Plot</button>
+                </div>
+              </div>
+            </div>
+            <div id="ld-tab-content-photos" class="w-full mt-10">${generatePhotoMasonry(prefix, 25)}</div>
+            <div id="ld-tab-content-paperwork" class="hidden w-full mt-10">${generatePaperworkView(project)}</div>
+          `;
+          detailView.classList.remove('hidden');
+        }
+      } else if (hash.startsWith('#event-')) {
+        const id = parseInt(hash.replace('#event-', ''), 10);
+        const project = eventProjects.find(p => p.id === id);
+        if (project) {
+          const detailView = document.getElementById('view-event-detail');
+          const prefix = project.prefix.replace(/-$/, '');
+          detailView.innerHTML = `
+            <div class="w-full px-6 md:px-16 py-14 flex flex-col items-center text-center bg-[#0b0f15]/95 border-b border-neutral-800">
+              <div class="max-w-[1200px] w-full mx-auto flex flex-col items-center">
+                <div class="w-full flex justify-start mb-6">
+                  <a href="#photography" class="text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white">← Back to Photography</a>
+                </div>
+                <span class="text-xs uppercase tracking-[0.2em] text-neutral-400 font-mono mb-2">${project.date}</span>
+                <h1 class="serif-title text-4xl md:text-6xl italic text-white mb-4">${project.title}</h1>
+                <p class="text-neutral-300 text-sm md:text-base max-w-2xl font-light">${project.desc}</p>
+              </div>
+            </div>
+            <div class="w-full mt-8">${generatePhotoMasonry(prefix, 25)}</div>
+          `;
+          detailView.classList.remove('hidden');
+        }
+      } else if (hash.startsWith('#game-')) {
+        const data = gameProjects[hash.replace('#game-', '')];
+        if (data) {
+          document.getElementById('gd-detail-title').textContent = data.title;
+          document.getElementById('gd-detail-subtitle').textContent = data.subtitle;
+          document.getElementById('gd-detail-visual').innerHTML = data.visualHtml;
+          document.getElementById('gd-detail-desc').textContent = data.desc;
+          document.getElementById('gd-detail-detailedDesc').textContent = data.detailedDesc;
+          document.getElementById('gd-detail-role').textContent = data.role;
+          document.getElementById('gd-detail-engine').textContent = data.engine;
+          document.getElementById('gd-detail-tags').innerHTML = data.tags.map(t => `<span class="text-xs px-3 py-1.5 bg-white/10 text-yellow-500 border border-white/20 rounded-sm">${t}</span>`).join('');
+          const linkEl = document.getElementById('gd-detail-link');
+          linkEl.href = data.link;
+          linkEl.textContent = data.linkText;
+          const noticeEl = document.getElementById('gd-detail-notice');
+          if (data.notice) {
+            noticeEl.textContent = data.notice;
+            noticeEl.classList.remove('hidden');
+          } else {
+            noticeEl.classList.add('hidden');
+          }
+          document.getElementById('view-game-detail').classList.remove('hidden');
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', handleRouter);
+    window.onload = function() {
+      generateBackgroundParticles();
+      renderHomeHeroCollage();
+      renderPhotographyContent();
+      renderLightingContent();
+      renderGameProjectsContent();
+      handleRouter();
+    };
+  </script>
+</body>
+</html>
