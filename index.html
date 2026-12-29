@@ -853,32 +853,45 @@
       return 3;
     }
 
+    // 照編號一批抓 4 張，遇到缺號就停止，不再往後找
+    let gallerySeq = 0;
     function buildBalancedGallery(items, altPrefix = 'Photo') {
-      const colCount = getGalleryColCount();
-      const cols = Array.from({ length: colCount }, () => []);
-      const heights = new Array(colCount).fill(0);
+      const id = `gallery-${++gallerySeq}`;
+      setTimeout(() => loadGallery(document.getElementById(id), items, altPrefix, 0), 0);
+      return `<div class="balanced-gallery" id="${id}"></div>`;
+    }
 
-      items.forEach((item, idx) => {
-        const baseName = typeof item === 'string' ? item : item.src;
-        // Estimate vertical weight so portrait shots do not over-extend one column
-        const weight = (typeof item === 'object' && item.ratio) ? item.ratio : 0.72;
-        let minIdx = 0;
-        for (let i = 1; i < colCount; i++) {
-          if (heights[i] < heights[minIdx]) minIdx = i;
-        }
-        cols[minIdx].push(`
-          <div class="uncropped-photo-item" data-gallery-item="1">
-            ${smartImageHtml(baseName, `${altPrefix} ${idx + 1}`)}
-          </div>
-        `);
-        heights[minIdx] += weight;
+    function loadGallery(box, items, altPrefix, start) {
+      // 已經換頁（相簿被移除）就不繼續抓
+      if (!box || !box.isConnected || start >= items.length) return;
+      const batch = items.slice(start, start + 4);
+      const results = [];
+      let left = batch.length;
+
+      batch.forEach((baseName, k) => {
+        const card = document.createElement('div');
+        card.className = 'uncropped-photo-item';
+        card.hidden = true;
+        card.innerHTML = smartImageHtml(baseName, `${altPrefix} ${start + k + 1}`);
+        const img = card.querySelector('img');
+        img.loading = 'eager';
+        results[k] = { card, ok: false };
+
+        const done = ok => {
+          results[k].ok = ok;
+          if (--left > 0) return;
+          const missing = results.findIndex(r => !r.ok);
+          const keep = missing === -1 ? results : results.slice(0, missing);
+          results.slice(keep.length).forEach(r => r.card.remove());
+          keep.forEach(r => { r.card.hidden = false; });
+          window.dispatchEvent(new Event('resize')); // 重新排版
+          if (missing === -1) loadGallery(box, items, altPrefix, start + 4);
+        };
+        img.addEventListener('load', () => done(true));
+        // 所有副檔名都失敗時，handleSmartImageError 會把卡片設為 display:none
+        img.addEventListener('error', () => { if (card.style.display === 'none') done(false); });
+        box.appendChild(card);
       });
-
-      return `
-        <div class="balanced-gallery">
-          ${cols.map(cards => `<div class="balanced-col">${cards.join('')}</div>`).join('')}
-        </div>
-      `;
     }
 
     function generatePhotoMasonry(folderPrefix, count = 25) {
@@ -1169,10 +1182,6 @@
     window.addEventListener('hashchange', handleRouter);
     window.onload = function() {
       generateBackgroundParticles();
-      renderHomeHeroCollage();
-      renderPhotographyContent();
-      renderLightingContent();
-      renderGameProjectsContent();
       handleRouter();
     };
   </script>
@@ -1200,8 +1209,8 @@
     items.forEach(function (el) {
       el.style.order = num(el);
       var img = el.querySelector('img');
-      if (!img || el.style.display === 'none') return;
-      img.loading = 'eager';
+      if (!img || el.hidden || el.style.display === 'none') return;
+      img.style.aspectRatio = 'auto 3 / 2'; // 載入前先佔位，保留延遲載入
       var s = getComputedStyle(el);
       var chrome = parseFloat(s.paddingLeft) + parseFloat(s.paddingRight) +
                    parseFloat(s.borderLeftWidth) + parseFloat(s.borderRightWidth);
