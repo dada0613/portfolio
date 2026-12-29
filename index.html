@@ -881,6 +881,45 @@
       `;
     }
 
+    // 先向 Supabase 要資料夾的檔案清單，只抓真的存在的照片
+    const storageClient = window.supabase && window.supabase.createClient('https://alvboxtaouzggqvkoanz.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFsdmJveHRhb3V6Z2dxdmtvYW56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg5NzA2MjQsImV4cCI6MjEwNDU0NjYyNH0.oG3E0ngyWqAb2z3ZNgRF8d4faXMRWPtvcpiNTDEwDmU');
+    const renderAllSlots = buildBalancedGallery; // 拿不到清單時的備用做法
+    let listedSeq = 0;
+
+    buildBalancedGallery = function (items, altPrefix = 'Photo') {
+      const id = `listed-${++listedSeq}`;
+      setTimeout(() => fillGallery(id, items, altPrefix), 0);
+      return `<div id="${id}"></div>`;
+    };
+
+    async function fillGallery(id, items, altPrefix) {
+      const [folder, stem] = items[0].replace(/\d+$/, '').split('/');
+      let photos = [];
+      try {
+        const { data, error } = await storageClient.storage.from('portfolio-images').list(folder, { limit: 1000 });
+        if (!error && data) {
+          const lower = stem.toLowerCase();
+          photos = data.map(f => {
+            const name = f.name.toLowerCase();
+            const m = name.startsWith(lower) && name.slice(lower.length).match(/^(\d+)\.(jpe?g|png|webp)$/);
+            return m ? { n: Number(m[1]), file: f.name } : null;
+          }).filter(p => p && p.n > 0).sort((a, b) => a.n - b.n); // 0 是封面
+        }
+      } catch (e) { console.warn('讀取檔案清單失敗', e); }
+
+      const box = document.getElementById(id);
+      if (!box) return; // 使用者已經換頁
+      if (!photos.length) {
+        console.warn(`拿不到 ${folder} 的清單，改用逐一嘗試`);
+        box.innerHTML = renderAllSlots(items, altPrefix);
+        return;
+      }
+      box.innerHTML = `<div class="balanced-gallery">${photos.map(p => `
+        <div class="uncropped-photo-item">
+          <img src="${SUPABASE_STORAGE_URL}${encodeURIComponent(folder)}/${encodeURIComponent(p.file)}" alt="${altPrefix} ${p.n}" class="w-full h-auto object-contain block" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+        </div>`).join('')}</div>`;
+    }
+
     function generatePhotoMasonry(folderPrefix, count = 25) {
       const items = Array.from({ length: count }, (_, i) => `${folderPrefix}-${i + 1}`);
       return buildBalancedGallery(items, 'Production Photo');
